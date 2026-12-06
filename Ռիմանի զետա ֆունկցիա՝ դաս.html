@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ռիմանի զետա ֆունկցիա՝ դաս</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#0e0f13);--panel:light-dark(#f1f2f5,#16181f);--line:light-dark(#d9dbe2,#2a2d38);--ink:light-dark(#15161b,#ecebe6);--mute:light-dark(#585b6a,#9a9caa);--cy:light-dark(#0a7f8f,#43d3e0);--mg:light-dark(#c8236b,#ff4f9a);--gd:light-dark(#9a6f00,#e8c766);--eqbg:light-dark(#ffffff,#0a0b0e);--onacc:light-dark(#ffffff,#06222e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-mode=light]{color-scheme:light;--bg:#fbfbf9;--panel:#f1f2f5;--line:#d9dbe2;--ink:#15161b;--mute:#585b6a;--cy:#0a7f8f;--mg:#c8236b;--gd:#9a6f00;--eqbg:#ffffff;--onacc:#ffffff}
+body[data-mode=dark]{color-scheme:dark;--bg:#0e0f13;--panel:#16181f;--line:#2a2d38;--ink:#ecebe6;--mute:#9a9caa;--cy:#43d3e0;--mg:#ff4f9a;--gd:#e8c766;--eqbg:#0a0b0e;--onacc:#06222e}
+html:has(body[data-mode=light]){background:#fbfbf9}html:has(body[data-mode=dark]){background:#0e0f13}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(27px,3.2vw,36px)}h3{font-size:21px;margin-top:1.2em}
+h2 small{display:block;font:600 14px Inter,sans-serif;color:var(--cy);margin-bottom:6px}
+p,li{max-width:70ch}p{margin:.55em 0}
+.m{font-family:"STIX Two Text",Georgia,serif;font-style:italic;font-size:1.08em;white-space:nowrap}
+.band{padding:clamp(30px,4vw,60px) max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .navin{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto;padding:6px max(5vw,16px)}nav .scroll{display:flex;align-items:center;gap:2px;overflow-x:auto;flex:1}
+.seg{display:flex;flex:none;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{border:0;border-radius:0;min-height:40px;padding:0 12px;background:var(--bg)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 10px;border-radius:8px;font-size:14px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.fig{position:relative;min-height:340px;background:var(--panel);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.sq{aspect-ratio:1/1;min-height:0}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 0}
+label{font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:2px;min-width:150px;flex:1}
+label b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--cy)}
+input[type=number]{font:16px Inter,sans-serif;color:var(--ink);background:var(--eqbg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}
+button{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--cy)}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button.on{background:var(--cy);color:var(--onacc);border-color:var(--cy)}
+.eq{font-family:"STIX Two Text",Georgia,serif;font-size:1.12em;line-height:1.75;padding:10px 16px;margin:10px 0;background:var(--eqbg);border-left:2px solid var(--cy);border-radius:0 6px 6px 0;overflow-x:auto;white-space:nowrap}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2vw,24px);margin:18px 0}
+.work>h3:first-child{margin-top:0}
+.work ol{padding-inline-start:1.3em;margin:8px 0}.work li{margin:8px 0}
+.take{border-left:4px solid var(--gd);padding:6px 0 6px 14px;margin:16px 0;font-weight:500}
+.read{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}.read b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--mute);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.key{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 18px;margin:12px 0}
+summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
+details[open]{padding-bottom:14px}
+.ex{counter-reset:ex}.ex>details summary::before{counter-increment:ex;content:"Վարժություն " counter(ex) " — ";color:var(--cy)}
+.note{font-size:14px;color:var(--mute)}
+a{color:var(--cy)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-mode="light">
+<nav><div class="navin"><div class="scroll"><a href="#why">0 Ինչո՞ւ կոմպլեքս</a><a href="#complex">1 Կոմպլեքս թվեր</a><a href="#euler">2 Էյլերի բանաձև</a><a href="#power">3 Կոմպլեքս աստիճաններ</a><a href="#arrows">4 ζ որպես սլաքներ</a><a href="#product">5 Էյլերի արտադրյալ</a><a href="#wall">6 Անցնել Re s = 1</a><a href="#half">7 Ինչո՞ւ ½</a><a href="#primes">8 Պարզ թվեր</a><a href="#map">9 Ամբողջ քարտեզ</a><a href="#ex">Վարժություններ</a><a href="#research">2026 հետազոտություն</a></div><div class="seg" role="group" aria-label="Գունային թեմա"><button id="thL" aria-pressed="true">Լույս</button><button id="thD" aria-pressed="false">Մուգ</button></div></div></nav>
+
+<header class="band" style="border-top:0"><div class="wrap">
+ <h1>Ռիմանի զետա ֆունկցիան՝ քայլ առ քայլ</h1>
+ <p style="font-size:19px">Դաս տասը կարճ քայլով, սկսած նրանից՝ <a href="#why">ինչու՞ են մեզ ընդհանրապես պետք կոմպլեքս թվերը</a>։ Վերջում դու կկարողանաս ζ(s)-ը ձեռքով հաշվել կոմպլեքս s թվի համար։ Նաև կտեսնես, թե ինչու է հատուկ Re s = ½ արժեքը ի հայտ գալիս՝ կոմպլեքս թվերի առաջին դասընթացի մակարդակով։</p>
+ <div class="eq">ζ(s) = 1 + 1/2<sup>s</sup> + 1/3<sup>s</sup> + 1/4<sup>s</sup> + … &nbsp;&nbsp;&nbsp;&nbsp; <b>Ռիմանի վարկած՝</b> ζ-ի ամեն «ոչ տրիվիալ» զրո ունի իրական մաս ճիշտ ½։</div>
+ <p class="note">Ամեն պատկեր կենդանի է՝ շարժիր սահիչները։ Այս էջի ամեն թիվ հաշվվում է քո բրաուզերում և ստուգվել է անկախ գրադարանի դեմ։</p>
+</div></header>
+
+<section class="band" id="why"><div class="wrap">
+ <h2><small>Քայլ 0</small>Ինչու՞ ընդհանրապես կոմպլեքս. շարժառիթը</h2>
+ <p><b>Նպատակը պարզ թվերը հաշվելն է։</b> Թող π(x)-ը լինի մինչև x պարզ թվերի քանակը։ Գաուսը ենթադրեց π(x) ≈ x / ln x։ Մոտ է, բայց ոչ ճշգրիտ.</p>
+ <div class="scroll"><table style="max-width:640px"><thead><tr><th>x</th><th>π(x) (ճշգրիտ)</th><th>x / ln x</th><th>սխալ</th></tr></thead><tbody>
+  <tr><td>100</td><td>25</td><td>21.7</td><td>3.3</td></tr><tr><td>1 000</td><td>168</td><td>144.8</td><td>23.2</td></tr><tr><td>1 000 000</td><td>78 498</td><td>72 382.4</td><td>6 115.6</td></tr></tbody></table></div>
+ <p>Իրական հարցն այն է, թե որքան մեծ կարող է լինել այդ սխալը։ Ռիմանի 1859-ի պատասխանը բաղկացած է երեք գաղափարից, և յուրաքանչյուրը բացատրում է ստորև քայլերում օգտագործվող մեքենայության մի մասը։</p>
+
+ <div class="work"><h3>Գաղափար 1 — ζ-ն արդեն «գիտի» պարզ թվերը (Էյլեր)</h3>
+  <div class="eq">1 + 1/2<sup>s</sup> + 1/3<sup>s</sup> + 1/4<sup>s</sup> + … &nbsp;=&nbsp; 1/(1 − 2<sup>−s</sup>) · 1/(1 − 3<sup>−s</sup>) · 1/(1 − 5<sup>−s</sup>) · …</div>
+  <p>Ձախ կողմը ներառում է ամեն ամբողջ թիվ, աջ կողմը՝ միայն պարզերը։ Նրանք հավասար են, որովհետև ամեն թիվ միակ ձևով վերլուծվում է պարզ արտադրիչների (Քայլ 5)։ Ուստի ζ-ի մասին ամեն փաստ գաղտնապես պարզ թվերի մասին փաստ է։ Իրական s-ով Էյլերն արդեն այս ճանապարհով ապացուցեց, որ պարզ թվերն անվերջ շատ են։ Բայց միայն իրական s-ով ζ-ը չի կարող <i>տեղորոշել</i> պարզերը. նա տեսնում է միայն միջիններ։</p></div>
+
+ <div class="work"><h3>Գաղափար 2 — բազմապատկումը դարձնել պտույտ</h3>
+  <p>Պարզ թվերը <b>բազմապատկման</b> մասին են։ Ուզում ենք յուրաքանչյուր n թվին կապել ալիք, որը հարգում է բազմապատկումը. m·n-ի ալիքը պետք է լինի m-ի և n-ի ալիքների համադրությունը։ Լոգարիթմը ×-ը դարձնում է +, իսկ Էյլերի բանաձևը +-ը դարձնում է անկյունների գումարում.</p>
+  <div class="eq">n<sup>−it</sup> = e<sup>−i t ln n</sup>&nbsp;&nbsp;&nbsp;⇒&nbsp;&nbsp;&nbsp; անկյուն(m·n) = անկյուն(m) + անկյուն(n)&nbsp;&nbsp;&nbsp; քանի որ ln(mn) = ln m + ln n</div>
+  <p>Սա է շրջանագծի միակ պատճառը։ Յուրաքանչյուր n պտտվում է իր արագությամբ՝ ln n, երբ t-ն աճում է։ Հենց այս պտույտներն են այն ալիքները, որոնք համատեղելի են պարզ արտադրիչների վերլուծության հետ։ Փորձիր. ընտրիր m և n, ու ստուգիր, որ m·n-ի սլաքը նրանց անկյունների գումարի տեղում է։</p>
+  <div class="two">
+   <div>
+    <div class="row"><label>m<input id="mm" type="number" min="1" max="50" step="1" value="2"></label><label>n<input id="mn" type="number" min="1" max="50" step="1" value="3"></label></div>
+    <div class="row"><label>Հաճախություն t <b id="m0t">2.00</b><input id="m0tr" type="range" min="0" max="30" step="any" value="2"></label></div>
+    <p class="read" id="m0read"></p>
+   </div>
+   <div class="fig sq"><svg id="mul"></svg></div>
+  </div></div>
+
+ <div class="work"><h3>Գաղափար 3 — լսել պարզ թվերը որպես հաճախություններ</h3>
+  <p>Միացրու s = σ + it։ Այդ դեպքում ζ(s) = Σ n<sup>−σ</sup> · e<sup>−i t ln n</sup> ալիքների գումար է. n թիվը նվագում է ln n հաճախությունը՝ n<sup>−σ</sup> ձայնով։</p>
+  <ul>
+   <li><b>t-ն լարման կոճակն է։</b> Այն ընտրում է հաճախությունը, որով լսում ենք՝ ինչպես ռադիոյի սանդղակը։ Սա Ֆուրիեի անալիզ է, որին պետք են կոմպլեքս էքսպոնենտներ։</li>
+   <li><b>σ-ն ձայնի կարգավորիչն է։</b> Այն մարում է մեծ n-երը, որ գումարը զուգամիտի (σ &gt; 1), և հենց դա ենք երկարացնում σ = 1-ից այն կողմ (Քայլ 6)։</li>
+  </ul>
+  <p>Ֆուրիեի անալիզը կարելի է հետ շրջել. «սպեկտրից» ζ(σ + it), t-ով ինտեգրելով, վերականգնվում է պարզերի հաշիվը։ Ռիմանն արեց սա կոմպլեքս կոնտուրային ինտեգրումով։ Պատասխանը գումար է ζ-ի զրոների վրա (Քայլ 8).</p>
+  <div class="eq">(պարզերի քանակը մինչև x) &nbsp;=&nbsp; x &nbsp;−&nbsp; Σ<sub>զրոներ ρ = σ + it</sub> (ln x-ի ալիք՝ հաճախությամբ t և չափով x<sup>σ</sup>) &nbsp;−&nbsp; փոքր անդամներ</div>
+  <p>Ուստի զրոներն այն <b>նոտաներն</b> են, որոնցից կազմված են պարզ թվերը։ Զրոյի t բարձրությունը նոտայի բարձրությունն է։ Իրական մաս σ-ն ասում է՝ որքան արագ է այդ նոտան աճում՝ x<sup>σ</sup>-ի պես։ Եթե ամեն σ = ½, ամեն նոտա աճում է միայն √x-ի պես։ Գաուսն ուներ նաև ավելի սուր ենթադրություն՝ Li(x) = ∫<sub>2</sub><sup>x</sup> dt / ln t։ Եթե ՌՎ-ն (Ռիմանի վարկածը) ճիշտ է, |π(x) − Li(x)| սխալը մնում է մոտ √x · ln x-ից ցածր՝ ըստ էության այնքան փոքր, որքան ընդհանրապես հնարավոր է։ x = 10<sup>6</sup>-ի համար Li(x) ≈ 78 626.5 ճշգրիտ 78 498-ի դիմաց. սխալ՝ 128.5, շատ ավելի փոքր, քան վերևի 6 115.6-ը։</p></div>
+
+ <div class="take">Ծրագիրը մեկ տողով՝ պարզ թվեր → Էյլերի արտադրյալ → ζ(s) → ζ-ի զրոներ → հետ դեպի պարզ թվեր։ Կոմպլեքս s-ն պետք է, որովհետև միայն հաճախությունները (t) կարող են առանձնացնել առանձին նոտաները։ Ռիմանի վարկածն ասում է՝ բոլոր նոտաներն ունեն աճի միևնույն արագությունը՝ σ = ½։</div>
+ <details><summary>Տարածված առաջին ենթադրություն. «թվերը արտապատկերում ենք միավոր շրջանագծի վրա ու ուսումնասիրում այնտեղ»</summary><p>Մոտ է, բայց ոչ ճիշտ։ Ոչինչ չի արտապատկերվում շրջանագծի վրա՝ որպես տարածություն։ Յուրաքանչյուր n ստանում է n<sup>−s</sup> սլաք. նրա <b>երկարությունը</b> n<sup>−σ</sup> գալիս է s-ի իրական մասից, իսկ <b>անկյունը</b> −t ln n՝ կեղծ մասից։ Շրջանագիծն ի հայտ է գալիս միայն այն պատճառով, որ հաճախության մասը e<sup>−it ln n</sup> ունի երկարություն 1։ Կառուցման իմաստը պարզ թվերի հաճախային անալիզն է, որը իրական թվերի գումարը, ինչպիսին Σ 1/n<sup>x</sup>-ն է, չի կարող տալ. որպես իրական x-ի ֆունկցիա այն հարթ է ու չի ցույց տալիս առանձին պարզ թվեր։</p></details>
+</div></section>
+
+<section class="band" id="complex"><div class="wrap two">
+ <div>
+  <h2><small>Քայլ 1</small>Կոմպլեքս թիվը կետ է</h2>
+  <p>ζ-ի մուտքը գրում ենք այսպես.</p>
+  <div class="eq">s = σ + i t,&nbsp;&nbsp;&nbsp; i² = −1</div>
+  <p>σ (սիգմա)-ն <b>իրական մասն</b> է (ձախ–աջ), իսկ t-ն՝ <b>կեղծ մասը</b> (վեր–վար)։ Ուստի s-ը պարզապես կետ է հարթության վրա։ Ռիմանի վարկածն այդ հարթության մեկ ուղղահայաց գծի մասին է՝ σ = ½։</p>
+  <div class="row"><label>Իրական մաս σ <b id="c1s">0.50</b><input id="c1sr" type="range" min="-2" max="3" step="0.05" value="0.5"></label><label>Կեղծ մաս t <b id="c1t">2.0</b><input id="c1tr" type="range" min="-4" max="4" step="0.1" value="2"></label></div>
+  <p class="read" id="c1read"></p>
+  <div class="take">Հիշիր. σ-ն ասում է՝ որտեղ ես ձախ–աջ, t-ն՝ որքան բարձր։ Երկնագույն գիծը σ = ½-ն է՝ «կրիտիկական գիծը»։</div>
+ </div>
+ <div class="fig sq"><svg id="c1"></svg></div>
+</div></section>
+
+<section class="band" id="euler"><div class="wrap two">
+ <div>
+  <h2><small>Քայլ 2</small>Էյլերի բանաձև՝ կեղծ ցուցիչ = պտույտ</h2>
+  <p>Այս էջի ամեն ինչի գլխավոր գործիքը.</p>
+  <div class="eq">e<sup>iθ</sup> = cos θ + i sin θ</div>
+  <p>e<sup>iθ</sup>-ն միավոր շրջանագծի վրա θ անկյան (ռադիան) կետն է։ Նրա երկարությունը միշտ 1 է։ <b>Իրական</b> ցուցիչը փոխում է չափը, <b>կեղծ</b> ցուցիչը միայն պտտում է։</p>
+  <div class="row"><label>Անկյուն θ (ռադիան) <b id="eth">1.00</b><input id="ethr" type="range" min="0" max="125.664" step="any" value="1"></label></div>
+  <div class="row"><button data-th="1.5708">θ = π/2</button><button data-th="3.14159">θ = π</button><button data-th="6.28319">θ = 2π</button><button data-th="9.79744">θ = 9.797</button><button data-th="95.131">θ = 95.131</button></div>
+  <div class="row"><label>Մուտքագրիր ճշգրիտ անկյուն<input id="ethn" type="number" step="0.001" value="1"></label></div>
+  <div class="work"><h3>Ինչու է երկարությունը միշտ ճիշտ 1</h3>
+   <p>cos θ-ն և i sin θ-ն չեն գումարվում երկու սովորական թվերի պես։ cos θ-ն գնում է <b>կողք</b> (ոսկեգույն), իսկ sin θ-ն՝ <b>վեր</b> (երկնագույն)՝ իրար նկատմամբ ուղիղ անկյան տակ։ Ուստի սլաքի երկարությունը տրվում է Պյութագորասով, ոչ թե cos θ + sin θ-ով.</p>
+   <div class="eq">|e<sup>iθ</sup>| = √(cos²θ + sin²θ) = √1 = 1</div>
+   <p>Սա ճիշտ է ամեն θ-ի համար, նույնիսկ θ = 95.131-ի։ Մեծ θ-ն պարզապես նշանակում է ավելի շատ ամբողջ պտույտ նույն շրջանագծի շուրջ։ Սլաքը երբեք դուրս չի գալիս միավոր շրջանագծից, ուստի նրա երկարությունը երբեք չի հասնում 2-ի, անգամ չի անցնում 1-ը։</p></div>
+  <div class="work"><h3>Հաշված օրինակ</h3><ol>
+   <li>θ = π. cos π = −1, sin π = 0, ուստի <span class="m">e<sup>iπ</sup> = −1</span> (Էյլերի նույնություն)։</li>
+   <li>θ = 9.797. ամբողջ պտույտը 2π = 6.2832 է, ուստի 9.797 = 6.2832 + 3.5143։ Մեկ ամբողջ պտույտ, հետո ևս 3.5143 ռադ։<br>cos 3.5143 = −0.9314, sin 3.5143 = −0.3641, ուստի e<sup>9.797i</sup> = −0.9314 − 0.3641i։ Այս թիվը վերադառնում է Քայլ 3-ում։</li>
+  </ol></div>
+  <p class="read" id="eread"></p>
+ </div>
+ <div class="fig sq"><svg id="eu"></svg></div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap">
+ <h2><small>Քայլ 3</small>Ի՞նչ է նշանակում n<sup>−s</sup>, երբ s-ը կոմպլեքս է</h2>
+ <p>ζ-ի ամեն անդամ n<sup>−s</sup> է։ Գրիր n = e<sup>ln n</sup> և բաժանիր s = σ + it.</p>
+ <div class="eq">n<sup>−s</sup> = e<sup>−s·ln n</sup> = e<sup>−σ ln n</sup> · e<sup>−i t ln n</sup> = <span style="color:var(--gd)">n<sup>−σ</sup></span> · ( cos(t ln n) − i sin(t ln n) )</div>
+ <div class="take">Սա էջի ամենակարևոր տողն է։ Իրական մաս σ-ն սահմանում է սլաքի <b>երկարությունը</b>՝ n<sup>−σ</sup>։ Կեղծ մաս t-ն սահմանում է <b>անկյունը</b>՝ −t·ln n։ Ուստի t-ն միայն պտտում է և երբեք չի փոխում չափը։</div>
+ <div class="two">
+  <div>
+   <div class="row"><label>n<input id="pn" type="number" min="1" max="1000" step="1" value="2"></label><label>σ<input id="ps" type="number" step="0.01" value="0.5"></label><label>t<input id="pt" type="number" step="0.000001" value="14.134725"></label></div>
+   <div class="row"><button data-p="2,0.5,14.134725">2<sup>−(½+14.1347i)</sup></button><button data-p="3,0,1">3<sup>−i</sup></button><button data-p="2,2,0">2<sup>−2</sup></button><button data-p="5,0.5,100">5<sup>−(½+100i)</sup></button></div>
+   <div class="work" id="pwork"></div>
+  </div>
+  <div class="fig sq"><svg id="pw"></svg></div>
+ </div>
+</div></section>
+
+<section class="band" id="arrows"><div class="wrap">
+ <h2><small>Քայլ 4</small>ζ(s)-ը սլաքների քայլք է</h2>
+ <p>Գումարիր անդամները մեկը մյուսի հետևից՝ գլուխը պոչին՝ 1, հետո 2<sup>−s</sup>, հետո 3<sup>−s</sup>, և այդպես շարունակ։ ζ(s)-ն այն տեղն է, որտեղ վերջանում է քայլքը։ Իրական s-ի դեպքում բոլոր սլաքները ուղղված են աջ, և քայլքը ուղիղ գիծ է։ Կոմպլեքս s-ի դեպքում ամեն սլաք պտտված է, և քայլքը ոլորվում է։</p>
+ <div class="two">
+  <div>
+   <div class="row"><button data-w="2,0,z">s = 2</button><button data-w="1.5,8,z">s = 1.5 + 8i</button><button data-w="0.5,14.134725,e">առաջին զրո</button><button data-w="0.6,14.134725,e">գծից փոքր-ինչ դուրս</button></div>
+   <div class="row"><label>σ <b id="ws">2.00</b><input id="wsr" type="range" min="0.3" max="3" step="0.01" value="2"></label><label>t <b id="wt">0.00</b><input id="wtr" type="range" min="0" max="40" step="any" value="0"></label></div>
+   <div class="row"><label>Սլաքների քանակ N <b id="wn">10</b><input id="wnr" type="range" min="1" max="300" step="1" value="10"></label></div>
+   <div class="row"><button id="wmz" class="on">ζ՝ բոլոր նշանները +</button><button id="wme">η՝ հերթափոխվող նշաններ (Քայլ 6)</button></div>
+   <p class="read" id="wread"></p>
+  </div>
+  <div class="fig sq"><svg id="wk"></svg></div>
+ </div>
+ <div class="work"><h3>Հաշված օրինակ՝ ζ(2) = 1 + 1/4 + 1/9 + … </h3>
+  <div class="scroll"><table><thead><tr><th>N անդամ</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>10</th><th>100</th><th>1000</th><th>սահման π²/6</th></tr></thead>
+  <tbody><tr><td>մասնակի գումար</td><td>1</td><td>1.25</td><td>1.3611</td><td>1.4236</td><td>1.4636</td><td>1.5498</td><td>1.6350</td><td>1.6439</td><td>1.644934</td></tr></tbody></table></div>
+  <p>N անդամից հետո սխալը մոտ 1/N է։ Գումարը զուգամիտում է, որովհետև սլաքների երկարությունները n<sup>−σ</sup> բավական արագ են փոքրանում, երբ <b>σ &gt; 1</b>։ σ ≤ 1-ի դեպքում՝ ոչ, ու սովորական գումարը փախչում է (փորձիր σ = 0.8՝ ընտրված ζ-ով)։ Քայլ 6-ը սա շտկում է։</p>
+ </div>
+</div></section>
+
+<section class="band" id="product">
+ <div class="wrap">
+ <h2><small>Քայլ 5</small>Էյլերի արտադրյալ՝ ζ-ն կազմված է պարզ թվերից</h2>
+ <p>Էյլերը (1737) հայտնաբերեց, որ բոլոր ամբողջ թվերի վրա գումարը հավասար է միայն պարզ թվերի վրա արտադրյալին.</p>
+ <div class="eq">ζ(s) = 1/(1 − 2<sup>−s</sup>) · 1/(1 − 3<sup>−s</sup>) · 1/(1 − 5<sup>−s</sup>) · 1/(1 − 7<sup>−s</sup>) · … &nbsp;&nbsp;(σ &gt; 1)</div>
+ <div class="two">
+ <div class="work" style="margin-top:0"><h3>Ինչու է ճիշտ. մաղ, s = 2-ի դեպքում</h3><ol>
+  <li>Սկիզբ. ζ(2) = 1 + 1/4 + 1/9 + 1/16 + 1/25 + … = 1.6449</li>
+  <li>Բազմապատկիր (1 − 1/2²) = 3/4-ով։ Զույգ անդամները կրճատվում են. <br><span class="m">¾ ζ(2) = 1 + 1/9 + 1/25 + 1/49 + …</span> (միայն կենտ քառակուսիներ) = 1.2337 ✓</li>
+  <li>Բազմապատկիր (1 − 1/3²)-ով. 3-ի բազմապատիկներն էլ են կրճատվում։ Կրկնիր ամեն պարզ թվի համար։</li>
+  <li>Մնում է միայն 1 անդամը. <span class="m">ζ(2) · Π (1 − p<sup>−2</sup>) = 1</span>, ուստի ζ(2) = Π 1/(1 − p<sup>−2</sup>)։</li>
+ </ol>
+ <div class="scroll"><table><thead><tr><th>պարզ p</th><th>արտադրիչ 1/(1−p⁻²)</th><th>ընթացիկ արտադրյալ</th></tr></thead><tbody>
+  <tr><td>2</td><td>1.3333</td><td>1.3333</td></tr><tr><td>3</td><td>1.1250</td><td>1.5000</td></tr><tr><td>5</td><td>1.0417</td><td>1.5625</td></tr><tr><td>7</td><td>1.0208</td><td>1.5951</td></tr><tr><td>11</td><td>1.0083</td><td>1.6083</td></tr><tr><td>13</td><td>1.0060</td><td>1.6179</td></tr><tr><td>բոլորը</td><td></td><td>1.6449 = π²/6</td></tr></tbody></table></div>
+ </div>
+ <div>
+  <div class="row"><label>Ցուցիչ s <b id="es">2.00</b><input id="esr" type="range" min="1.05" max="4" step="0.05" value="2"></label><label>Սահման N <b id="en">30</b><input id="enr" type="range" min="2" max="300" step="1" value="30"></label></div>
+  <div class="fig" style="min-height:300px"><svg id="eplot"></svg></div>
+  <p class="read"><span class="key" style="background:var(--gd)"></span>գումար n ≤ N-ի վրա &nbsp; <span class="key" style="background:var(--cy)"></span>արտադրյալ պարզ p ≤ N-ի վրա &nbsp; կետագիծ՝ ճշգրիտ ζ(s)</p>
+  <p class="read" id="estats"></p>
+ </div>
+ </div>
+ <div class="take">Արտադրյալի շնորհիվ պարզ թվերը և ζ-ն միևնույն տեղեկությունն են՝ երկու ձևով։ Ահա թե ինչու են ζ-ի զրոները մեզ ասում պարզ թվերի մասին (Քայլ 8)։</div>
+</div></section>
+
+<section class="band" id="wall"><div class="wrap">
+ <h2><small>Քայլ 6</small>Անցնել պատը σ = 1-ում</h2>
+ <p>Հետաքրքիր զրոներն ունեն 0 &lt; σ &lt; 1, բայց այնտեղ սովորական գումարը տարամիտում է։ Լուծումը նշանները հերթափոխելն է։ Սա տալիս է գումար, որը դեռ զուգամիտում է.</p>
+ <div class="eq">η(s) = 1 − 2<sup>−s</sup> + 3<sup>−s</sup> − 4<sup>−s</sup> + …&nbsp;&nbsp;&nbsp; զուգամիտում է σ &gt; 0-ի դեպքում</div>
+ <div class="work"><h3>Արտածում՝ ինչպես են η-ն և ζ-ն կապված</h3><ol>
+  <li>η-ն վերցնում է ζ-ն և երկու անգամ հանում զույգ անդամները. <span class="m">η(s) = ζ(s) − 2·(2<sup>−s</sup> + 4<sup>−s</sup> + 6<sup>−s</sup> + …)</span></li>
+  <li>Զույգ անդամներն են՝ 2<sup>−s</sup>·(1 + 2<sup>−s</sup> + 3<sup>−s</sup> + …) = 2<sup>−s</sup> ζ(s)։</li>
+  <li>Ուստի <span class="m">η(s) = (1 − 2·2<sup>−s</sup>) ζ(s) = (1 − 2<sup>1−s</sup>) ζ(s)</span>, որը տալիս է <span class="m">ζ(s) = η(s) / (1 − 2<sup>1−s</sup>)</span>։</li>
+  <li>Ստուգիր s = 2-ում. η(2) = 1 − 1/4 + 1/9 − … = 0.8225, և (1 − 2<sup>−1</sup>)·1.6449 = 0.8225 ✓</li>
+  <li>s = 1-ում արտադրիչ 1 − 2<sup>0</sup> = 0։ Սա այն միակ կետն է, որտեղ ζ-ն անվերջ է (նրա բևեռը)։</li>
+ </ol></div>
+ <div class="work"><h3>Հաշված օրինակ՝ առաջին զրոն, s = ½ + 14.134725 i</h3>
+  <p>Ամեն անդամ հաշվվում է ճիշտ Քայլ 3-ի պես՝ հերթափոխվող նշանով.</p>
+  <div class="scroll"><table><thead><tr><th>n</th><th>չափ n<sup>−½</sup></th><th>անկյուն −t ln n (ռադ)</th><th>նշանով անդամ ±n<sup>−s</sup></th></tr></thead><tbody id="ztab"></tbody></table></div>
+  <p>Շարունակիր գումարել (Քայլ 4, η ռեժիմ, «առաջին զրո»). քայլքը պարուրվում է դեպի մի կետ։ Արագացված գումարումը տալիս է վերջնակետը <b>η = 0.0000000</b>, ուստի ζ(½ + 14.1347i) = 0։ Տեղափոխիր σ-ն 0.6, և քայլքը վերջանում է 0-ից հեռու կետում. ζ(0.6 + 14.1347i) = 0.0753 + 0.0114i։</p>
+ </div>
+</div></section>
+
+<section class="band" id="half"><div class="wrap">
+ <h2><small>Քայլ 7</small>Ինչու՞ իրական մաս ½</h2>
+ <p>Այս քայլը պատասխանում է հարցին երկու մասով։ Առաջին՝ կա <b>հայելային համաչափություն</b>, որը σ = ½-ը դարձնում է բնական գիծը։ Երկրորդ՝ <b>թվերը</b> ցույց են տալիս, որ զրոները նստում են նրա վրա։ Արդյոք ամեն զրո ենթարկվում է սրան՝ դա Ռիմանի վարկածն է, և այն մնում է չապացուցված։</p>
+ <h3>Մաս Ա — երկու համաչափություն</h3>
+ <div class="two">
+  <div>
+   <ol>
+    <li><b>Վեր–վար հայելի։</b> ζ-ի բոլոր գործակիցներն իրական են, ուստի ζ(s̄) = համալուծ ζ(s)։ Ստուգիր. ζ(0.3 + 5i) = 0.6756 + 0.2541i, և ζ(0.3 − 5i) = 0.6756 − 0.2541i։ Եթե s-ը զրո է, ապա s̄-ն էլ։</li>
+    <li><b>Ձախ–աջ հայելի։</b> Ռիմանն ապացուցեց ֆունկցիոնալ հավասարումը<div class="eq">ζ(s) = χ(s) · ζ(1 − s),&nbsp;&nbsp; χ(s) = 2<sup>s</sup>π<sup>s−1</sup> sin(πs/2) Γ(1−s)</div>0 &lt; σ &lt; 1 շերտի ներսում χ(s)-ն երբեք 0 չէ։ Ուստի եթե s-ը զրո է, ապա 1 − s-ն էլ։ 1 − s կետը s-ի անդրադարձումն է σ = ½-ի նկատմամբ. σ-ն դառնում է 1 − σ։</li>
+    <li><b>Միասին՝</b> σ + it-ում զրոն պարտադրում է զրոներ σ − it, (1−σ) + it և (1−σ) − it-ում։ Սա չորս զրո է՝ համաչափ σ = ½ գծի նկատմամբ։ Միայն երբ σ = ½, ձախ–աջ պատճենները ձուլվում են մեկի մեջ։</li>
+   </ol>
+   <div class="row"><label>Ենթադրյալ զրո՝ σ <b id="ms">0.30</b><input id="msr" type="range" min="0.02" max="0.98" step="0.01" value="0.3"></label><label>t <b id="mt">20.0</b><input id="mtr" type="range" min="3" max="38" step="0.1" value="20"></label></div>
+   <p class="read" id="mread"></p>
+  </div>
+  <div class="fig" style="min-height:420px"><svg id="mir"></svg></div>
+ </div>
+ <h3>Մաս Բ — թվերը. ζ-ն կտրել հորիզոնական</h3>
+ <p>Ֆիքսիր t բարձրությունը և քայլիր շերտով σ = 0-ից մինչև σ = 1՝ գծելով |ζ(σ + it)|։ Զրոյի բարձրության վրա |ζ|-ն դիպչում է 0-ի σ = 0.5-ում և ոչ մի այլ տեղ։ Այլ բարձրությունների վրա այն երբեք չի դիպչում 0-ի։</p>
+ <div class="two">
+  <div>
+   <div class="row"><button data-h="14.134725">t = 14.1347 (զրո 1)</button><button data-h="21.022040">t = 21.0220 (զրո 2)</button><button data-h="25.010858">t = 25.0109 (զրո 3)</button><button data-h="10">t = 10 (զրո չկա)</button></div>
+   <div class="row"><label>Բարձրություն t <b id="ht">14.1347</b><input id="htr" type="range" min="5" max="40" step="any" value="14.134725"></label></div>
+   <div class="scroll"><table><thead><tr><th>σ</th><th>0</th><th>0.25</th><th>0.4</th><th>0.5</th><th>0.6</th><th>0.75</th><th>1</th></tr></thead><tbody><tr><td>|ζ(σ+14.1347i)|</td><td>0.489</td><td>0.220</td><td>0.083</td><td><b>0.000</b></td><td>0.076</td><td>0.180</td><td>0.326</td></tr></tbody></table></div>
+  </div>
+  <div class="fig" style="min-height:300px"><svg id="hs"></svg></div>
+ </div>
+ <div class="take">Ամփոփում։ s ↔ 1 − s համաչափությունը σ = ½-ը դարձնում է հայելու գիծ, և զրոները պետք է ի հայտ գան նրա շուրջ հայելային խմբերով։ ՌՎ-ն ասում է՝ ոչ մի զրո երբեք չի հայտնվում գծից դուրս՝ չորսի խմբում. ամեն զրո նստում է հայելու գծի վրա։ Ստուգվել են ավելի քան 10¹³ զրո, և բոլորը նրա վրա են, բայց ստուգումը չի կարող ընդգրկել անվերջ շատ զրոներ։ Ապացույցը դեռ բացակայում է։</div>
+</div></section>
+
+<section class="band" id="primes"><div class="wrap">
+ <h2><small>Քայլ 8</small>Ինչ են զրոներն ասում պարզ թվերի մասին</h2>
+ <p>Օգտագործելով Էյլերի արտադրյալը և կոնտուրային ինտեգրումը՝ Ռիմանն ու ֆոն Մանգոլդտը գտան ճշգրիտ բանաձև կշռված պարզերի հաշվի ψ(x) = Σ<sub>p<sup>k</sup> ≤ x</sub> log p-ի համար.</p>
+ <div class="eq">ψ(x) = x − Σ<sub>զրոներ ρ</sub> x<sup>ρ</sup>/ρ − log 2π − ½ log(1 − x<sup>−2</sup>)</div>
+ <p>ρ = σ + it զրոն տալիս է մոտ x<sup>σ</sup>/t չափի ալիք։ Եթե ամեն σ = ½, ամեն ալիք √x չափի է՝ ամենափոքրը, որ համաչափությունը թույլ է տալիս։ Հենց այս իմաստով է ՌՎ-ն ասում, որ պարզ թվերն այնքան կանոնավոր են, որքան հնարավոր է։ Ավելացրու զրոներ ներքևում և դիտիր, թե ինչպես է ի հայտ գալիս պարզերի սանդուղքը։</p>
+ <div class="row"><label>Օգտագործված զրոներ <b id="pn2">20</b><input id="pnr" type="range" min="0" max="600" step="1" value="20"></label><label>x մինչև <b id="px">50</b><input id="pxr" type="range" min="10" max="120" step="1" value="50"></label></div>
+ <div class="fig" style="min-height:320px"><svg id="pplot"></svg></div>
+ <p class="read"><span class="key" style="background:var(--gd)"></span>ճշգրիտ ψ(x) &nbsp; <span class="key" style="background:var(--cy)"></span>բանաձև՝ այս էջի գտած զրոներով</p>
+</div></section>
+
+<section class="band" id="map"><div class="wrap two">
+ <div>
+  <h2><small>Քայլ 9</small>ζ-ի ամբողջ քարտեզը</h2>
+  <p>Գույնը ցույց է տալիս ζ(s) սլաքի ուղղությունը. լույս–մուգ շերտերը ցույց են տալիս նրա երկարությունը։ Զրոն այն կետն է, որտեղ բոլոր գույները հանդիպում են։ Երկնագույն գծի վրա սպիտակ կետերը այս էջի գտած զրոներն են։ Բացասական իրական առանցքի վրա կետերը (−2, −4, …) «տրիվիալ» զրոներն են, որոնք գալիս են ֆունկցիոնալ հավասարման sin(πs/2)-ից։</p>
+  <div class="row"><button data-v="-3,4,-2,52">Ընդհանուր տեսք</button><button data-v="-0.6,1.6,8,36">Առաջին զրոներ</button><button data-v="-13,2,-4,4">Տրիվիալ զրոներ</button><button id="zin">Խոշորացնել</button><button id="zout">Փոքրացնել</button></div>
+  <p class="read" id="dcread">Սեղմիր քարտեզին՝ ζ(s)-ը այդ կետում հաշվելու համար։ Քաշիր՝ տեղափոխելու համար։</p>
+ </div>
+ <div class="fig" style="min-height:min(72vh,560px);background:#000"><canvas id="dc"></canvas><canvas id="dco" style="pointer-events:none"></canvas></div>
+</div></section>
+
+<section class="band" id="ex"><div class="wrap ex">
+ <h2>Վարժություններ</h2>
+ <p>Փորձիր յուրաքանչյուրը ձեռքով՝ անհրաժեշտության դեպքում օգտագործելով Քայլ 3-ի հաշվիչը, հետո բացիր պատասխանը։</p>
+ <details><summary>Հաշվիր 3<sup>−i</sup>։ Ո՞րն է նրա երկարությունը։</summary><p>3<sup>−i</sup> = e<sup>−i ln 3</sup>, որտեղ ln 3 = 1.0986։ Ուստի 3<sup>−i</sup> = cos 1.0986 − i sin 1.0986 = <b>0.4548 − 0.8906i</b>։ Նրա երկարությունը 1 է, որովհետև σ = 0 նշանակում է չափ 3⁰ = 1. զուտ պտույտ։</p></details>
+ <details><summary>Գտիր |5<sup>−(½+100i)</sup>|՝ առանց որևէ անկյուն հաշվելու։</summary><p>Երկարությունը կախված է միայն σ-ից. 5<sup>−½</sup> = 1/√5 = <b>0.4472</b>։ 100i-ն միայն պտտում է։</p></details>
+ <details><summary>Հաշվիր 2<sup>−(½ + 14.134725i)</sup> քայլ առ քայլ։</summary><p>Չափ 2<sup>−½</sup> = 0.70711։ Անկյուն −14.134725 × 0.693147 = −9.79744 ռադ։ cos = −0.93136, sin(−9.79744) = +0.36410։ Արդյունք. 0.70711 × (−0.93136 + 0.36410i) = <b>−0.65857 + 0.25746i</b>։</p></details>
+ <details><summary>Գնահատիր ζ(2)-ը 5 անդամով և 2, 3, 5 պարզ թվերով։ Ո՞րն է ավելի մոտ 1.6449-ին։</summary><p>Գումար. 1 + 1/4 + 1/9 + 1/16 + 1/25 = <b>1.4636</b>։ Արտադրյալ. (4/3)(9/8)(25/24) = <b>1.5625</b>։ Նման ծավալի աշխատանքով արտադրյալն այստեղ ավելի մոտ է, որովհետև ամեն պարզ արտադրիչն արդեն ներառում է այդ պարզ թվի բոլոր աստիճանները։</p></details>
+ <details><summary>Զրո է գտնվել 0.3 + 5i-ում (ենթադրաբար)։ Թվարկիր մյուս զրոները, որ այն պարտադրում է։</summary><p>0.3 − 5i (վեր–վար հայելի), 0.7 + 5i և 0.7 − 5i (ձախ–աջ հայելի, 1 − 0.3 = 0.7)։ Չորս զրո՝ համաչափ σ = ½-ի նկատմամբ։ Այդպիսի զրո իրականում գոյություն չունի. ζ(0.3 + 5i) = 0.6756 + 0.2541i ≠ 0։</p></details>
+ <details><summary>Ո՞ր s-ի համար է 1 − 2<sup>1−s</sup> = 0։ ζ-ն նրանց բոլորում բևե՞ռ ունի։</summary><p>2<sup>1−s</sup> = 1, երբ (1−s) ln 2 = 2πik, այսինքն՝ s = 1 − 2πik/ln 2. s = 1, 1 ± 9.0647i, …։ Միայն s = 1-ն է ζ-ի բևեռ։ Մյուսներում η(s)-ն նույնպես զրոյանում է, և երկու զրոները կրճատվում են։</p></details>
+ <details><summary>Քայլ 4-ում (η ռեժիմ) դիր s = ½ + 21.022040i։ Որտե՞ղ է վերջանում քայլքը։ Հետո դիր σ = 0.45։</summary><p>σ = 0.5-ում այն վերջանում է 0-ում. սա երկրորդ զրոն է։ σ = 0.45-ում վերջնակետը հեռանում է 0-ից։ Զրոն գոյություն ունի միայն ճիշտ գծի վրա։</p></details>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+ <h2>Որտեղ է կանգնած հետազոտությունը (2026)</h2>
+ <p>ՌՎ-ն դեռ բաց է։ 2026-ի երկու արդյունք հարձակվում են նրա վրա երկու կողմից.</p>
+ <div class="two">
+  <div class="work" style="margin:0"><h3>Քանի՞ զրո է գծի վրա</h3><p>Ապացուցված բաժին՝ ժամանակի ընթացքում. Լևինսոն 1974 ≈ 34.7%, Քոնրի 1989 ≈ 40.9%, ≈ 41.7% մինչև 2020։ 2026-ի օգոստոսին Anthropic-ի հետազոտական տարբերակի Claude-ը այն բարձրացրեց մինչև <b>67.2%</b>՝ հենվելով Մոնտգոմերիի 1973-ի զույգ-կոռելյացիայի մեթոդի վրա։ Ապացույցը ստուգվել է մաթեմատիկոսների կողմից և ձևայնացվել Lean-ում։</p></div>
+  <div class="work" style="margin:0"><h3>Որքա՞ն կարող է զրոն շեղվել</h3><p>Մինչև 2026-ը հայտնի էր միայն, որ 0 &lt; σ &lt; 1։ 2026-ի հոկտեմբերին OpenAI-ի մոդելը պնդեց «քվազի-Ռիմանի վարկածը». ամեն զրոյի համար <b>1/12 ≤ σ ≤ 11/12</b>՝ օգտագործելով մետապլեկտիկ ձևեր։ Մասնագետները մեծ մասամբ համաձայն են, որ ճիշտ է. լրիվ ստուգումը ընթացքի մեջ է։</p></div>
+ </div>
+ <p class="note">Ոչ մի արդյունք չի ապացուցում ՌՎ-ն։ Նույնիսկ գծի վրա զրոների 100%-ը չէր բացառի բացառությունների նոսր բազմություն։ Աղբյուրներ. <a href="https://www.anthropic.com/research/riemann-zeta">Anthropic-ի հետազոտական նշում</a> · <a href="https://quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019">Quanta, 2026 հոկտ.</a> · <a href="https://www.scientificamerican.com/article/no-ai-didnt-just-solve-the-thorniest-problem-in-math/">Scientific American</a></p>
+</div></section>
+
+<script>
+{
+
+const LN2=Math.LN2,LNPI=Math.log(Math.PI),HL2PI=0.5*Math.log(2*Math.PI);
+function lgam(x,y){let sr=0,si=0;for(let k=0;k<8;k++){sr+=0.5*Math.log((x+k)*(x+k)+y*y);si+=Math.atan2(y,x+k)}
+ const zx=x+8,zy=y,m=zx*zx+zy*zy,lr=0.5*Math.log(m),li=Math.atan2(zy,zx);
+ const a=(zx-0.5)*lr-zy*li,b=(zx-0.5)*li+zy*lr;
+ const ix=zx/m,iy=-zy/m,i2x=ix*ix-iy*iy,i2y=2*ix*iy,i3x=i2x*ix-i2y*iy,i3y=i2x*iy+i2y*ix,i5x=i3x*i2x-i3y*i2y,i5y=i3x*i2y+i3y*i2x;
+ return [a-zx+HL2PI+ix/12-i3x/360+i5x/1260-sr, b-zy+iy/12-i3y/360+i5y/1260-si]}
+const WC={};
+function weights(n){if(WC[n])return WC[n];const d=new Float64Array(n+1);let e=1/n,s=e;d[0]=n*s;
+ for(let i=1;i<=n;i++){e*=4*(n+i-1)*(n-i+1)/((2*i)*(2*i-1));s+=e;d[i]=n*s}
+ const c=new Float64Array(n),L=new Float64Array(n);for(let k=0;k<n;k++){c[k]=-(k%2?-1:1)*(d[k]-d[n])/d[n];L[k]=Math.log(k+1)}
+ return WC[n]={c,L}}
+function zetaB(s,t){const n=Math.min(260,Math.ceil(24+1.25*Math.abs(t)));const {c,L}=weights(n);let re=0,im=0;
+ for(let k=0;k<n;k++){const a=c[k]*Math.exp(-s*L[k]),p=t*L[k];re+=a*Math.cos(p);im-=a*Math.sin(p)}
+ const q=Math.pow(2,1-s),dr=1-q*Math.cos(t*LN2),di=q*Math.sin(t*LN2),m=dr*dr+di*di;
+ return [(re*dr+im*di)/m,(im*dr-re*di)/m]}
+function zeta(s,t){if(s>=0.5)return zetaB(s,t);const z=zetaB(1-s,-t),g=lgam(1-s,-t);
+ const lr=s*LN2+(s-1)*LNPI+g[0],li=t*LN2+t*LNPI+g[1],E=Math.exp(lr),fr=E*Math.cos(li),fi=E*Math.sin(li);
+ const h=Math.PI/2,sr=Math.sin(h*s)*Math.cosh(h*t),si=Math.cos(h*s)*Math.sinh(h*t);
+ const pr=fr*sr-fi*si,pi=fr*si+fi*sr;return [pr*z[0]-pi*z[1],pr*z[1]+pi*z[0]]}
+function theta(t){return lgam(0.25,t/2)[1]-t/2*LNPI}
+function Zrs(t){const a=Math.sqrt(t/(2*Math.PI)),N=Math.floor(a),th=theta(t);let s=0;
+ for(let n=1;n<=N;n++)s+=Math.cos(th-t*Math.log(n))/Math.sqrt(n);const p=a-N;
+ const C0=Math.cos(2*Math.PI*(p*p-p-1/16))/Math.cos(2*Math.PI*p);return 2*s+(N%2?1:-1)*Math.pow(a,-0.5)*C0}
+function Zex(t){const z=zetaB(0.5,t),th=theta(t);return z[0]*Math.cos(th)-z[1]*Math.sin(th)}
+function Z(t){return t<40?Zex(t):Zrs(t)}
+function findZeros(T){const out=[];let h=0.02,t0=1,f0=Z(t0);
+ for(let t=t0+h;t<=T;t+=h){const f=Z(t);if(f0*f<0){let a=t-h,b=t,fa=f0;for(let i=0;i<34;i++){const m=(a+b)/2,fm=Z(m);if(fa*fm<=0)b=m;else{a=m;fa=fm}}out.push((a+b)/2)}f0=f}
+ return out}
+
+const $=id=>document.getElementById(id),f=(x,d=4)=>{const v=Math.abs(x)<0.5*10**-d?0:x;return v.toFixed(d)};
+const cx=(z,d=4)=>{const im=+f(z[1],d);return `${f(z[0],d)} ${im<0?'−':'+'} ${f(Math.abs(z[1]),d)}i`};
+const ZEROS=findZeros(1000);
+function eta(s,t){const z=zetaB(s,t),q=Math.pow(2,1-s),dr=1-q*Math.cos(t*LN2),di=q*Math.sin(t*LN2);return [z[0]*dr-z[1]*di,z[0]*di+z[1]*dr]}
+
+/* ---- generic plots ---- */
+function plot(svg,o){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const narrow=W<520,ml=narrow?38:50,mr=12,mt=14,mb=28;
+ const X=x=>ml+(x-o.x0)/(o.x1-o.x0)*(W-ml-mr),Y=y=>mt+(o.y1-y)/(o.y1-o.y0)*(H-mt-mb);let g='',lab='';
+ const tk=(a,b,n)=>{const st=Math.pow(10,Math.floor(Math.log10((b-a)/n)));const m=[1,2,5,10].find(m=>(b-a)/(st*m)<=n)*st;const r=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)r.push(+v.toFixed(10));return r};
+ for(const v of tk(o.y0,o.y1,narrow?4:6)){g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/>`;lab+=`<text x="${ml-6}" y="${Y(v)+4}" style="fill:var(--mute)" font-size="12" text-anchor="end">${v}</text>`}
+ for(const v of tk(o.x0,o.x1,narrow?5:9))lab+=`<text x="${X(v)}" y="${H-8}" style="fill:var(--mute)" font-size="12" text-anchor="middle">${v}</text>`;
+ g+=(o.extra||(()=>''))(X,Y);
+ for(const s of o.series){const d=s.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(Math.max(o.y0-1e3,Math.min(o.y1+1e3,p[1]))).toFixed(1)).join('');g+=`<path d="${d}" fill="none" style="stroke:${s.c}" stroke-width="${s.w||2}" ${s.dash?'stroke-dasharray="5 4"':''}/>`}
+ g+=(o.after||(()=>''))(X,Y);
+ svg.innerHTML=`<defs><clipPath id="c${svg.id}"><rect x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}"/></clipPath></defs><g clip-path="url(#c${svg.id})">${g}</g>${lab}`}
+/* equal-aspect complex plane: box = [cx,cy,r] */
+function plane(svg,box,body){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const sc=Math.min(W,H)/(2*box[2]);
+ const X=x=>W/2+(x-box[0])*sc,Y=y=>H/2-(y-box[1])*sc;const x0=box[0]-W/2/sc,x1=box[0]+W/2/sc,y0=box[1]-H/2/sc,y1=box[1]+H/2/sc;
+ const st=[0.1,0.2,0.5,1,2,5,10].find(v=>(x1-x0)/v<=12);let g='';
+ for(let v=Math.ceil(x0/st)*st;v<=x1;v+=st)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H}" style="stroke:var(--line)" stroke-width="${Math.abs(v)<1e-9?0:1}"/>`;
+ for(let v=Math.ceil(y0/st)*st;v<=y1;v+=st)g+=`<line y1="${Y(v)}" y2="${Y(v)}" x1="0" x2="${W}" style="stroke:var(--line)" stroke-width="${Math.abs(v)<1e-9?0:1}"/>`;
+ g+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--mute)"/><line y1="0" y2="${H}" x1="${X(0)}" x2="${X(0)}" style="stroke:var(--mute)"/>`;
+ g+=`<text x="${W-8}" y="${Y(0)-6}" text-anchor="end" font-size="12" style="fill:var(--mute)">իրական</text><text x="${X(0)+6}" y="${H-8}" font-size="12" style="fill:var(--mute)">կեղծ</text>`;
+ svg.innerHTML=`<defs><marker id="ah${svg.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:context-stroke"/></marker></defs>`+g+body(X,Y,sc,svg.id)}
+const arrow=(X,Y,id,a,b,col,w=2.5)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" style="stroke:${col}" stroke-width="${w}" marker-end="url(#ah${id})"/>`;
+const txt=(x,y,s,col='var(--ink)',anchor='start')=>`<text x="${x}" y="${y}" font-size="13" text-anchor="${anchor}" style="fill:${col};paint-order:stroke;stroke:var(--panel);stroke-width:4px">${s}</text>`;
+function watch(el,fn){const ro=new ResizeObserver(fn);ro.observe(el);return ro}
+
+
+/* ---- Step 0: multiplication -> rotation ---- */
+function d0(){const m=Math.max(1,Math.min(50,Math.round(+$('mm').value||1))),n=Math.max(1,Math.min(50,Math.round(+$('mn').value||1))),t=+$('m0tr').value;$('m0t').textContent=t.toFixed(2);
+ const A=k=>-t*Math.log(k),wrap=a=>{let r=a%(2*Math.PI);if(r<=-Math.PI)r+=2*Math.PI;if(r>Math.PI)r-=2*Math.PI;return r},am=A(m),an=A(n),amn=A(m*n),aplus=A(m+n);
+ const pt=a=>[Math.cos(a),Math.sin(a)];
+ plane($('mul'),[0,0,1.45],(X,Y,sc,id)=>`<circle cx="${X(0)}" cy="${Y(0)}" r="${sc}" fill="none" style="stroke:var(--mute)" stroke-width="1.5"/>`+
+  arrow(X,Y,id,[0,0],pt(am),'var(--gd)',3)+arrow(X,Y,id,[0,0],pt(an),'var(--cy)',3)+arrow(X,Y,id,[0,0],pt(amn),'var(--mg)',3.5)+
+  txt(X(1.13*Math.cos(am)),Y(1.13*Math.sin(am))+4,String(m),'var(--gd)','middle')+txt(X(1.13*Math.cos(an)),Y(1.13*Math.sin(an))+4,String(n),'var(--cy)','middle')+txt(X(1.28*Math.cos(amn)),Y(1.28*Math.sin(amn))+4,`${m}·${n} = ${m*n}`,'var(--mg)','middle')+
+  txt(10,22,`յուրաքանչյուր սլաք՝ k^(−it) = e^(−i t ln k), երկարություն 1`,'var(--mute)'));
+ $('m0read').innerHTML=`անկյուն(${m}) = −t·ln ${m} = <b>${f(am,3)}</b> &nbsp; անկյուն(${n}) = <b>${f(an,3)}</b><br>գումար = <b>${f(am+an,3)}</b> &nbsp; անկյուն(${m*n}) = −t·ln ${m*n} = <b>${f(amn,3)}</b> ✓ հավասար<br>m + n = ${m+n} գումարումը այդպիսի կանոն չունի. անկյուն(${m+n}) = <b>${f(aplus,3)}</b>։ Այս ալիքները տեսնում են բազմապատկումը, որը հենց պարզ թվերի կառուցվածքն է։`}
+['mm','mn','m0tr'].forEach(i=>$(i).oninput=d0);watch($('mul'),d0);
+
+/* ---- Step 1 ---- */
+function d1(){const s=+$('c1sr').value,t=+$('c1tr').value;$('c1s').textContent=s.toFixed(2);$('c1t').textContent=t.toFixed(1);
+ plane($('c1'),[0.5,0,4.2],(X,Y,sc,id)=>`<line x1="${X(0.5)}" x2="${X(0.5)}" y1="0" y2="2000" style="stroke:var(--cy)" stroke-width="2"/>`+txt(X(0.5)+6,Y(-3.6),'σ = ½ (կրիտիկական գիծ)','var(--cy)')+
+  `<line x1="${X(s)}" y1="${Y(0)}" x2="${X(s)}" y2="${Y(t)}" style="stroke:var(--mg)" stroke-dasharray="4 4"/><line x1="${X(0)}" y1="${Y(t)}" x2="${X(s)}" y2="${Y(t)}" style="stroke:var(--gd)" stroke-dasharray="4 4"/>`+
+  arrow(X,Y,id,[0,0],[s,t],'var(--ink)',2)+`<circle cx="${X(s)}" cy="${Y(t)}" r="6" style="fill:var(--ink)"/>`+txt(X(s)+10,Y(t)-8,`s = ${f(s,2)} ${t<0?'−':'+'} ${f(Math.abs(t),1)}i`));
+ $('c1read').innerHTML=`Երկարություն |s| = √(σ² + t²) = <b>${f(Math.hypot(s,t),3)}</b> · ${Math.abs(s-0.5)<1e-9?'<b style="color:var(--cy)">s-ը կրիտիկական գծի վրա է</b>':`հեռավորությունը կրիտիկական գծից՝ <b>${f(Math.abs(s-0.5),2)}</b>`}`}
+['c1sr','c1tr'].forEach(i=>$(i).oninput=d1);watch($('c1'),d1);
+
+/* ---- Step 2 ---- */
+let thOver=null;function d2v(v){thOver=v;d2();thOver=null}
+function d2(){const th=thOver??+$('ethr').value;$('eth').textContent=th.toFixed(3);const c=Math.cos(th),s=Math.sin(th),turns=Math.floor(th/(2*Math.PI)),rest=th-turns*2*Math.PI;
+ const L=Math.hypot(c,s);
+ plane($('eu'),[0,0,1.45],(X,Y,sc,id)=>{let arc='';const n=60,r=0.22;for(let i=0;i<=n;i++){const a=i/n*rest;arc+=(i?'L':'M')+X(r*Math.cos(a))+','+Y(r*Math.sin(a))}
+  return `<circle cx="${X(0)}" cy="${Y(0)}" r="${sc}" fill="none" style="stroke:var(--mute)" stroke-width="1.5"/><path d="${arc}" fill="none" style="stroke:var(--mg)" stroke-width="2"/>`+
+  `<line x1="${X(c)}" y1="${Y(0)}" x2="${X(c)}" y2="${Y(s)}" style="stroke:var(--cy)" stroke-width="3"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(c)}" y2="${Y(0)}" style="stroke:var(--gd)" stroke-width="3"/>`+
+  arrow(X,Y,id,[0,0],[c,s],'var(--ink)')+txt(X(c/2),Y(0)+(s>0?18:-8),`cos θ = ${f(c,3)}`,'var(--gd)','middle')+txt(X(c)+(c>=0?8:-8),Y(s/2),`sin θ = ${f(s,3)}`,'var(--cy)',c>=0?'start':'end')+
+  txt(10,22,`երկարություն = √(cos²θ + sin²θ) = √(${f(c*c,3)} + ${f(s*s,3)}) = ${f(L,3)}`,'var(--ink)')+
+  txt(10,42,`${turns} ամբողջ պտույտ + ${f(rest,3)} ռադ (մագենտա աղեղ)`,'var(--mg)')});
+ if(document.activeElement!==$('ethn'))$('ethn').value=th.toFixed(3);
+ $('eread').innerHTML=`e<sup>${f(th,3)}i</sup> = <b>${cx([c,s],4)}</b> · երկարություն <b>${f(Math.hypot(c,s),4)}</b> · ${turns} ամբողջ պտույտ + ${f(rest,4)} ռադ`}
+$('ethr').oninput=d2;$('ethn').oninput=()=>{const v=+$('ethn').value;if(isFinite(v)&&v>=0){$('ethr').value=Math.min(v,125.664);d2v(v)}};watch($('eu'),d2);document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{$('ethr').value=b.dataset.th;d2()});
+
+/* ---- Step 3 ---- */
+function d3(){const n=Math.max(1,Math.round(+$('pn').value||1)),s=+$('ps').value||0,t=+$('pt').value||0,L=Math.log(n),size=Math.pow(n,-s),ang=-t*L,c=Math.cos(ang),sn=Math.sin(ang),z=[size*c,size*sn];
+ const turns=Math.trunc(ang/(2*Math.PI)),rest=ang-turns*2*Math.PI;
+ $('pwork').innerHTML=`<h3>Հաշվում ենք ${n}<sup>−(${f(s,2)} ${t<0?'−':'+'} ${Math.abs(t)}i)</sup></h3><ol>
+ <li>Բնական լոգարիթմ. ln ${n} = <b>${f(L,6)}</b></li>
+ <li>Երկարություն (σ-ից). ${n}<sup>−${f(s,2)}</sup> = e<sup>−${f(s,2)}×${f(L,4)}</sup> = <b>${f(size,6)}</b></li>
+ <li>Անկյուն (t-ից). −t·ln n = −${t}×${f(L,6)} = <b>${f(ang,5)} ռադ</b>${turns?` = ${turns} ամբողջ պտույտ ${rest<0?'−':'+'} ${f(Math.abs(rest),5)} ռադ`:''}</li>
+ <li>Պտույտ (Էյլեր). e<sup>${f(ang,3)}i</sup> = cos(${f(ang,3)}) + i sin(${f(ang,3)}) = <b>${cx([c,sn],5)}</b></li>
+ <li>Բազմապատկում. ${f(size,5)} × (${cx([c,sn],5)}) = <b style="color:var(--cy)">${cx(z,5)}</b></li></ol>`;
+ const R=Math.max(1.15,size*1.2);
+ plane($('pw'),[0,0,R],(X,Y,sc,id)=>`<circle cx="${X(0)}" cy="${Y(0)}" r="${sc}" fill="none" style="stroke:var(--mute)" stroke-dasharray="3 4"/><circle cx="${X(0)}" cy="${Y(0)}" r="${sc*size}" fill="none" style="stroke:var(--gd)" stroke-width="1.5"/>`+
+  arrow(X,Y,id,[0,0],[c,sn],'var(--mute)',1.5)+arrow(X,Y,id,[0,0],z,'var(--cy)',3)+txt(10,22,`${n}<tspan dy="-6" font-size="10">−s</tspan><tspan dy="6"> = ${cx(z,4)}</tspan>`,'var(--cy)')+
+  txt(X(0)+6,Y(-size)+16,`ոսկե շրջան՝ շառավիղ ${f(size,3)} = երկարություն`,'var(--gd)')+txt(8,Y(-R)-0+ (-8),'կետագիծ՝ միավոր շրջանագիծ (զուտ պտույտ)','var(--mute)'))}
+['pn','ps','pt'].forEach(i=>$(i).oninput=d3);watch($('pw'),d3);
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const v=b.dataset.p.split(',');$('pn').value=v[0];$('ps').value=v[1];$('pt').value=v[2];d3()});
+
+/* ---- Step 4: arrow walk ---- */
+let mode='z';
+function d4(){const s=+$('wsr').value,t=+$('wtr').value,N=+$('wnr').value;$('ws').textContent=s.toFixed(2);$('wt').textContent=t.toFixed(4);$('wn').textContent=N;
+ const pts=[[0,0]];let re=0,im=0;for(let n=1;n<=N;n++){const a=Math.pow(n,-s)*(mode==='e'&&n%2===0?-1:1),L=Math.log(n);re+=a*Math.cos(t*L);im-=a*Math.sin(t*L);pts.push([re,im])}
+ const conv=mode==='e'||s>1,lim=mode==='e'?eta(s,t):zetaB(s,t);
+ let xs=pts.map(p=>p[0]).concat(conv?[lim[0]]:[]),ys=pts.map(p=>p[1]).concat(conv?[lim[1]]:[]);
+ const bx=[Math.min(...xs),Math.max(...xs)],by=[Math.min(...ys),Math.max(...ys)],R=Math.max(0.6,(bx[1]-bx[0])/2,(by[1]-by[0])/2)*1.12;
+ plane($('wk'),[(bx[0]+bx[1])/2,(by[0]+by[1])/2,R],(X,Y,sc,id)=>{let g='';const cols=['var(--gd)','var(--cy)','var(--mg)'];
+  for(let i=1;i<pts.length;i++){const w=i<=5?2.4:1.1;g+=i<=5?arrow(X,Y,id,pts[i-1],pts[i],cols[(i-1)%3],w):`<line x1="${X(pts[i-1][0])}" y1="${Y(pts[i-1][1])}" x2="${X(pts[i][0])}" y2="${Y(pts[i][1])}" style="stroke:var(--mute)" stroke-width="${w}"/>`}
+  for(let i=1;i<=Math.min(4,pts.length-1);i++)if(Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])*sc>46)g+=txt((X(pts[i-1][0])+X(pts[i][0]))/2+6,(Y(pts[i-1][1])+Y(pts[i][1]))/2-6,i===1?'1':`${mode==='e'&&i%2===0?'−':'+'}${i}<tspan dy="-6" font-size="10">−s</tspan>`,cols[(i-1)%3]);
+  g+=`<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="none" style="stroke:var(--ink)" stroke-width="2"/>`+txt(X(0)+8,Y(0)+18,'0','var(--ink)');
+  if(conv)g+=`<circle cx="${X(lim[0])}" cy="${Y(lim[1])}" r="6" style="fill:var(--mg)"/>`+txt(10,22,`● վերջնակետ ${mode==='e'?'η':'ζ'}(s) = ${cx(lim,4)}`,'var(--mg)');
+  return g});
+ const last=pts[pts.length-1];let msg=`${N} սլաքից հետո քայլքը գտնվում է <b>${cx(last,4)}</b>-ում։ `;
+ if(mode==='z'&&s<=1)msg+=`<b style="color:var(--mg)">σ ≤ 1 դեպքում սովորական գումարը չի զուգամիտում։</b> Սլաքները փոքրանում են n<sup>−${f(s,2)}</sup>-ի պես՝ շատ դանդաղ։ Անցիր η-ի (Քայլ 6)։`;
+ else if(mode==='z')msg+=`Ճշգրիտ ζ(s) = <b>${cx(lim,5)}</b>։`;
+ else{const z=zetaB(s,t);msg+=`Ճշգրիտ η(s) = <b>${cx(lim,5)}</b>, |η| = <b>${f(Math.hypot(...lim),6)}</b>։ Ուստի ζ(s) = η/(1 − 2<sup>1−s</sup>) = <b>${cx(z,5)}</b>${Math.hypot(...z)<1e-4?' — <b style="color:var(--cy)">զրո</b>':''}։`}
+ $('wread').innerHTML=msg}
+['wsr','wtr','wnr'].forEach(i=>$(i).oninput=d4);watch($('wk'),d4);
+const setMode=m=>{mode=m;$('wmz').classList.toggle('on',m==='z');$('wme').classList.toggle('on',m==='e');d4()};
+$('wmz').onclick=()=>setMode('z');$('wme').onclick=()=>setMode('e');
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const v=b.dataset.w.split(',');$('wsr').value=v[0];$('wtr').value=v[1];if(v[2]==='e')$('wnr').value=200;setMode(v[2])});
+
+/* ---- Step 5 ---- */
+const PR=[];for(let n=2;PR.length<80;n++){if(PR.every(p=>n%p))PR.push(n)}
+function d5(){const s=+$('esr').value,N=+$('enr').value;$('es').textContent=s.toFixed(2);$('en').textContent=N;
+ const ex=zetaB(s,0)[0];let S=0,P=1;const a=[],b=[];for(let n=1;n<=N;n++){S+=Math.pow(n,-s);if(PR.includes(n))P/=1-Math.pow(n,-s);a.push([n,S]);b.push([n,P])}
+ plot($('eplot'),{x0:1,x1:N,y0:0.9,y1:Math.min(Math.max(ex*1.12,S,P),ex*3+1),series:[{pts:[[1,ex],[N,ex]],c:'var(--mute)',dash:1,w:1.5},{pts:a,c:'var(--gd)'},{pts:b,c:'var(--cy)'}]});
+ $('estats').innerHTML=`գումար = <b>${S.toFixed(6)}</b> · արտադրյալ = <b>${P.toFixed(6)}</b> · ճշգրիտ ζ(${s.toFixed(2)}) = <b>${ex.toFixed(6)}</b>`}
+['esr','enr'].forEach(i=>$(i).oninput=d5);watch($('eplot'),d5);
+
+/* ---- Step 6 table ---- */
+{const t=14.134725141734694;$('ztab').innerHTML=[1,2,3,4,5].map(n=>{const L=Math.log(n),sz=Math.pow(n,-0.5),a=-t*L,sg=n%2?1:-1;return `<tr><td>${n}</td><td>${f(sz,4)}</td><td>${f(a,4)}</td><td>${cx([sg*sz*Math.cos(a),sg*sz*Math.sin(a)],4)}</td></tr>`}).join('')+`<tr><td>…</td><td></td><td></td><td>…</td></tr><tr><td>գումար</td><td></td><td></td><td><b>${cx(eta(0.5,t),7)}</b></td></tr>`}
+
+/* ---- Step 7: mirror ---- */
+function d7a(){const s=+$('msr').value,t=+$('mtr').value;$('ms').textContent=s.toFixed(2);$('mt').textContent=t.toFixed(1);const svg=$('mir'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const l=50,r=W-20,X=x=>l+(x+0.25)/1.5*(r-l),Y=y=>H/2-y/42*(H/2-16);let g='';
+ g+=`<rect x="${X(0)}" y="0" width="${X(1)-X(0)}" height="${H}" style="fill:var(--line)" opacity=".45"/><line x1="${X(0.5)}" x2="${X(0.5)}" y1="0" y2="${H}" style="stroke:var(--cy)" stroke-width="2.5"/><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--mute)"/>`;
+ for(const x of [0,0.5,1])g+=txt(X(x),H-8,x===0.5?'½':String(x),'var(--mute)','middle');
+ for(const v of [-40,-20,20,40])g+=txt(l-8,Y(v)+4,String(v),'var(--mute)','end');
+ for(const z of ZEROS.filter(z=>z<42))for(const tt of [z,-z])g+=`<circle cx="${X(0.5)}" cy="${Y(tt)}" r="3" style="fill:var(--cy)"/>`;
+ const P=[[s,t],[s,-t],[1-s,t],[1-s,-t]];
+ g+=`<line x1="${X(s)}" y1="${Y(t)}" x2="${X(1-s)}" y2="${Y(t)}" style="stroke:var(--mg)" stroke-dasharray="4 4"/><line x1="${X(s)}" y1="${Y(t)}" x2="${X(s)}" y2="${Y(-t)}" style="stroke:var(--mg)" stroke-dasharray="4 4"/>`;
+ P.forEach((p,i)=>g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${i?6:8}" style="fill:${i?'none':'var(--mg)'};stroke:var(--mg)" stroke-width="2.5"/>`);
+ g+=txt(X(s)+(s<0.5?-10:10),Y(t)-10,`${f(s,2)} + ${f(t,1)}i`,'var(--mg)',s<0.5?'end':'start')+txt(X(1-s)+(s<0.5?10:-10),Y(t)-10,`${f(1-s,2)} + ${f(t,1)}i`,'var(--mg)',s<0.5?'start':'end');
+ g+=txt(X(0.5)+6,14,'կրիտիկական գիծ σ = ½','var(--cy)')+txt(X(0)+4,Y(0)-8,'շերտ 0 < σ < 1','var(--mute)');
+ svg.innerHTML=g;
+ const z=zeta(s,t);$('mread').innerHTML=`Պարտադրված զույգեր. <b>${f(s,2)} − ${f(t,1)}i</b>, <b>${f(1-s,2)} + ${f(t,1)}i</b>, <b>${f(1-s,2)} − ${f(t,1)}i</b>${Math.abs(s-0.5)<0.005?' — գծի վրա ձախ–աջ զույգը հենց ինքը կետն է։':'։'} Իրո՞ք զրո է։ ζ(${f(s,2)} + ${f(t,1)}i) = <b>${cx(z,4)}</b>, |ζ| = <b>${f(Math.hypot(...z),4)}</b>։ Երկնագույն կետերը իրական զրոներն են՝ բոլորը գծի վրա։`}
+['msr','mtr'].forEach(i=>$(i).oninput=d7a);watch($('mir'),d7a);
+function d7b(){const t=+$('htr').value;$('ht').textContent=t.toFixed(4);const pts=[];let mn=1e9,ms=0;
+ for(let i=0;i<=400;i++){const s=i/400,z=zeta(s,t),a=Math.hypot(z[0],z[1]);pts.push([s,a]);if(a<mn){mn=a;ms=s}}
+ const top=Math.max(0.6,...pts.map(p=>p[1]))*1.08;
+ plot($('hs'),{x0:0,x1:1,y0:0,y1:top,series:[{pts,c:mn<1e-3?'var(--cy)':'var(--mg)',w:2.5}],
+  extra:(X,Y)=>`<line x1="${X(0.5)}" x2="${X(0.5)}" y1="0" y2="2000" style="stroke:var(--cy)" stroke-dasharray="4 4"/>`,
+  after:(X,Y)=>`<circle cx="${X(ms)}" cy="${Y(mn)}" r="5" style="fill:var(--ink)"/>`+txt(X(ms)+8,Y(mn)-10,`min |ζ| = ${f(mn,4)}, երբ σ = ${f(ms,3)}`)})}
+$('htr').oninput=d7b;watch($('hs'),d7b);document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{$('htr').value=b.dataset.h;d7b()});
+
+/* ---- Step 8 ---- */
+function lam(n){let m=n;for(let p=2;p*p<=m;p++){if(m%p===0){while(m%p===0)m/=p;return m===1?Math.log(p):0}}return Math.log(n)}
+function d8(){const N=+$('pnr').value,XM=+$('pxr').value;$('pn2').textContent=N;$('px').textContent=XM;
+ const tru=[[1,0]];let s=0;for(let n=2;n<=XM;n++){tru.push([n,s]);s+=lam(n);tru.push([n,s])}tru.push([XM,s]);
+ const zs=ZEROS.slice(0,N),ap=[];for(let i=0;i<=900;i++){const x=1.05+i/900*(XM-1.05),lx=Math.log(x),sq=Math.sqrt(x);let v=x-Math.log(2*Math.PI)-0.5*Math.log(1-1/(x*x));
+  for(const g of zs){v-=2*sq*(0.5*Math.cos(g*lx)+g*Math.sin(g*lx))/(0.25+g*g)}ap.push([x,v])}
+ plot($('pplot'),{x0:1,x1:XM,y0:-2,y1:XM*1.12,series:[{pts:tru,c:'var(--gd)',w:2.5},{pts:ap,c:'var(--cy)',w:1.6}]})}
+['pnr','pxr'].forEach(i=>$(i).oninput=d8);watch($('pplot'),d8);
+
+/* ---- Step 9: phase portrait ---- */
+const dc=$('dc'),dco=$('dco');let V=[-3,4,-2,52],job=0;
+function hsv(h,s,v){const i=Math.floor(h*6),q=h*6-i,p=v*(1-s),a=v*(1-q*s),u=v*(1-(1-q)*s);return [[v,u,p],[a,v,p],[p,v,u],[p,a,v],[u,p,v],[v,p,a]][((i%6)+6)%6]}
+function render(){const my=++job,W=dc.clientWidth,H=dc.clientHeight;if(!W)return;const k=W*H>250000?3:2,w=Math.ceil(W/k),h=Math.ceil(H/k);dc.width=w;dc.height=h;dco.width=W;dco.height=H;
+ const ctx=dc.getContext('2d'),img=ctx.createImageData(w,h);let y=0;overlay();
+ function chunk(){if(my!==job)return;const t1=performance.now();
+  for(;y<h&&performance.now()-t1<24;y++){const t=V[3]-(y+.5)/h*(V[3]-V[2]);for(let x=0;x<w;x++){const s=V[0]+(x+.5)/w*(V[1]-V[0]),z=zeta(s,t),mag=Math.hypot(z[0],z[1]),lm=Math.log2(mag||1e-300),fr=lm-Math.floor(lm);
+   const c=hsv((Math.atan2(z[1],z[0])/(2*Math.PI)+1)%1,0.78,0.42+0.5*Math.sqrt(fr)),o=4*(y*w+x),dk=0.35+0.65*(1-Math.exp(-mag*2.2));img.data[o]=255*c[0]*dk;img.data[o+1]=255*c[1]*dk;img.data[o+2]=255*c[2]*dk;img.data[o+3]=255}}
+  ctx.putImageData(img,0,0);if(y<h)requestAnimationFrame(chunk)}chunk()}
+const px=(s,t)=>[(s-V[0])/(V[1]-V[0])*dco.width,(V[3]-t)/(V[3]-V[2])*dco.height];
+function overlay(){const c=dco.getContext('2d'),W=dco.width,H=dco.height;c.clearRect(0,0,W,H);const a=px(0,0),b=px(1,0),h=px(0.5,0)[0];
+ c.fillStyle='rgba(255,255,255,.07)';c.fillRect(a[0],0,b[0]-a[0],H);c.strokeStyle='#43d3e0';c.lineWidth=2;c.beginPath();c.moveTo(h,0);c.lineTo(h,H);c.stroke();
+ c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=2;for(const g of ZEROS)for(const tt of [g,-g]){if(tt<V[2]||tt>V[3])continue;const p=px(0.5,tt);c.beginPath();c.arc(p[0],p[1],3.2,0,7);c.stroke();c.fill()}
+ if(V[2]<0&&V[3]>0)for(let n=-2;n>=V[0];n-=2){const p=px(n,0);c.beginPath();c.arc(p[0],p[1],3,0,7);c.stroke();c.fill()}
+ c.font='12px Inter,sans-serif';c.lineWidth=3;const lab=(s,x,y)=>{c.strokeText(s,x,y);c.fillText(s,x,y)};c.fillStyle='#fff';lab('σ = ½',h+6,16);lab(`σ ∈ [${V[0].toFixed(1)}, ${V[1].toFixed(1)}]   t ∈ [${V[2].toFixed(1)}, ${V[3].toFixed(1)}]`,8,H-10)}
+const dcRO=new ResizeObserver(()=>render());dcRO.observe(dc);let drag=null,ot=0;
+dc.style.touchAction='none';dc.style.cursor='crosshair';
+dc.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:V.slice(),moved:false};dc.setPointerCapture(e.pointerId)});
+dc.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)/dc.clientWidth*(V[1]-V[0]),dy=(e.clientY-drag.y)/dc.clientHeight*(V[3]-V[2]);if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4)drag.moved=true;if(drag.moved){V=[drag.v[0]-dx,drag.v[1]-dx,drag.v[2]+dy,drag.v[3]+dy];overlay();clearTimeout(ot);ot=setTimeout(render,120)}});
+dc.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const r=dc.getBoundingClientRect(),s=V[0]+(e.clientX-r.left)/r.width*(V[1]-V[0]),t=V[3]-(e.clientY-r.top)/r.height*(V[3]-V[2]),z=zeta(s,t);
+ $('dcread').innerHTML=`s = <b>${cx([s,t],3)}</b> → ζ(s) = <b>${cx(z,4)}</b>, |ζ| = <b>${f(Math.hypot(...z),4)}</b>`}drag=null});
+const zoom=g=>{const a=(V[0]+V[1])/2,b=(V[2]+V[3])/2;V=[a+(V[0]-a)*g,a+(V[1]-a)*g,b+(V[2]-b)*g,b+(V[3]-b)*g];render()};
+$('zin').onclick=()=>zoom(0.6);$('zout').onclick=()=>zoom(1/0.6);document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{V=b.dataset.v.split(',').map(Number);render()});
+
+/* ---- theme ---- */
+let mode0='light';try{mode0=localStorage.getItem('zeta-mode')||'light'}catch(e){}
+const apply=m=>{document.body.dataset.mode=m;$('thL').setAttribute('aria-pressed',m==='light');$('thD').setAttribute('aria-pressed',m==='dark');try{localStorage.setItem('zeta-mode',m)}catch(e){}};
+$('thL').onclick=()=>apply('light');$('thD').onclick=()=>apply('dark');apply(mode0);
+}
+</script>
+</body>
+</html>
