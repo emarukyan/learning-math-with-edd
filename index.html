@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning math with Edd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+body[data-mode=light]{--bg:#fbfbf9;--panel:#f1f2f5;--line:#d9dbe2;--ink:#15161b;--mute:#585b6a;--cy:#0a7f8f;--mg:#c8236b;--gd:#9a6f00;--card:#fff}
+body[data-mode=dark]{--bg:#0e0f13;--panel:#16181f;--line:#2a2d38;--ink:#ecebe6;--mute:#9a9caa;--cy:#43d3e0;--mg:#ff4f9a;--gd:#e8c766;--card:#14161d}
+html{background:#fbfbf9}html:has(body[data-mode=dark]){background:#0e0f13}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,18px)}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:clamp(26px,5vw,48px)}
+.mark{font-family:"STIX Two Text",serif;font-size:30px;font-style:italic}
+.seg{margin-inline-start:auto;display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;min-height:38px;padding:0 13px;background:var(--bg);color:var(--ink);font:500 14px Inter;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:clamp(30px,5vw,56px)}
+h1{font-size:clamp(38px,6.5vw,64px)}
+.sub{font-size:clamp(17px,2.2vw,20px);color:var(--mute);margin-top:.6em;max-width:48ch}
+.fig{aspect-ratio:4/3;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig svg{width:100%;height:100%;display:block}
+h2.sec{font-size:15px;font-weight:600;font-family:Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--cy);margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.6vw,28px);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card:hover,.card:focus-visible{border-color:var(--cy);transform:translateY(-2px);outline:none}
+.flag{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.card h3{font-size:25px;margin-bottom:.3em}
+.card .hy{font-family:"STIX Two Text",serif}
+.card p{color:var(--mute);font-size:15.5px;margin:.2em 0 0;flex:1}
+.go{margin-top:18px;font-weight:600;color:var(--cy);font-size:15px}
+.go::after{content:" →"}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-size:12.5px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+footer{margin-top:clamp(36px,6vw,64px);padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+footer a{color:var(--cy);text-decoration:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.fig{order:-1}}
+</style>
+</head>
+<body data-mode="light">
+<div class="wrap">
+ <div class="top"><span class="mark">ζ</span><b style="font-weight:600">Learning math with Edd</b>
+  <div class="seg" role="group" aria-label="Theme"><button id="thL" aria-pressed="true">Light</button><button id="thD" aria-pressed="false">Dark</button></div>
+ </div>
+
+ <div class="hero">
+  <div>
+   <h1>The Riemann zeta function, step by step</h1>
+   <p class="sub">Interactive lessons that build ζ(s) from complex numbers up to the Riemann Hypothesis — every figure live, every number computed in your browser. · Ինտերակտիվ դասեր կոմպլեքս թվերից մինչև Ռիմանի վարկածը։</p>
+  </div>
+  <div class="fig"><svg viewBox="0 0 400 300" role="img" aria-label="The critical line with the first zeros of the zeta function">
+   <defs>
+    <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0">
+     <stop offset="0" stop-color="var(--cy)" stop-opacity="0"/><stop offset=".5" stop-color="var(--cy)" stop-opacity=".14"/><stop offset="1" stop-color="var(--cy)" stop-opacity="0"/>
+    </linearGradient>
+   </defs>
+   <rect x="150" y="0" width="100" height="300" fill="url(#strip)"/>
+   <g stroke="var(--line)" stroke-width="1">
+    <line x1="0" y1="150" x2="400" y2="150"/>
+    <line x1="60" y1="0" x2="60" y2="300"/><line x1="340" y1="0" x2="340" y2="300"/>
+   </g>
+   <line x1="200" y1="0" x2="200" y2="300" stroke="var(--cy)" stroke-width="2.5"/>
+   <g id="walk" fill="none" stroke="var(--mg)" stroke-width="2.4" stroke-linejoin="round"/>
+   <g id="zeros" fill="var(--cy)"/>
+   <text x="206" y="20" font-size="13" fill="var(--cy)" font-family="Inter,sans-serif">σ = ½</text>
+   <text x="64" y="166" font-size="12" fill="var(--mute)" font-family="Inter,sans-serif">0</text>
+   <text x="330" y="166" font-size="12" fill="var(--mute)" font-family="Inter,sans-serif">1</text>
+  </svg></div>
+ </div>
+
+ <h2 class="sec">The lessons</h2>
+ <div class="cards">
+  <a class="card" href="Riemann%20zeta_%20a%20lesson-english.html">
+   <div class="flag">English</div>
+   <h3>Riemann zeta — a lesson</h3>
+   <p>Ten steps from "a complex number is a point" to why the zeros sit on Re s = ½, with worked examples and exercises.</p>
+   <div class="tags"><span class="tag">Euler's formula</span><span class="tag">Euler product</span><span class="tag">the zeros</span><span class="tag">2026 research</span></div>
+   <div class="go">Open the lesson</div>
+  </a>
+  <a class="card" href="%D5%8C%D5%AB%D5%B4%D5%A1%D5%B6%D5%AB%20%D5%A6%D5%A5%D5%BF%D5%A1%20%D6%86%D5%B8%D6%82%D5%B6%D5%AF%D6%81%D5%AB%D5%A1%D5%9D%20%D5%A4%D5%A1%D5%BD.html">
+   <div class="flag">Հայերեն</div>
+   <h3 class="hy">Ռիմանի զետա ֆունկցիա՝ դաս</h3>
+   <p>Տասը քայլ՝ «կոմպլեքս թիվը կետ է»-ից մինչև թե ինչու են զրոները նստում Re s = ½-ի վրա՝ հաշված օրինակներով և վարժություններով։</p>
+   <div class="tags"><span class="tag">Էյլերի բանաձև</span><span class="tag">Էյլերի արտադրյալ</span><span class="tag">զրոները</span><span class="tag">2026 հետազոտություն</span></div>
+   <div class="go">Բացել դասը</div>
+  </a>
+ </div>
+
+ <footer>
+  <span>Built with interactive ζ computed live in the browser.</span>
+  <a href="https://github.com/emarukyan/learning-math-with-edd">Source on GitHub</a>
+ </footer>
+</div>
+<script>
+{const b=document.body,L=document.getElementById('thL'),D=document.getElementById('thD');
+ let m='light';try{m=localStorage.getItem('edd-mode')||'light'}catch(e){}
+ const set=x=>{b.dataset.mode=x;L.setAttribute('aria-pressed',x==='light');D.setAttribute('aria-pressed',x==='dark');try{localStorage.setItem('edd-mode',x)}catch(e){}};
+ L.onclick=()=>set('light');D.onclick=()=>set('dark');set(m);
+ // little live motif: first few zeros on the line + a short zeta arrow-walk
+ const zeros=[14.13,21.02,25.01,30.42,32.94,37.59,40.92];
+ const zr=document.getElementById('zeros');
+ zeros.forEach(t=>{const y1=150-(t/45)*140,y2=150+(t/45)*140;zr.innerHTML+=`<circle cx="200" cy="${y1.toFixed(1)}" r="3.4"/><circle cx="200" cy="${y2.toFixed(1)}" r="3.4"/>`;});
+ // arrow walk of partial sums of zeta(0.5+14.13i), schematic
+ let re=0,im=0,p='M';const t=14.134725,pts=[];for(let n=1;n<=40;n++){const a=Math.pow(n,-0.5)*(n%2?1:-1),l=Math.log(n);re+=a*Math.cos(t*l);im-=a*Math.sin(t*l);pts.push([re,im]);}
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),cx=90,cy=225,sc=26;
+ document.getElementById('walk').innerHTML=`<path d="${pts.map((P,i)=>(i?'L':'M')+(cx+P[0]*sc).toFixed(1)+','+(cy-P[1]*sc).toFixed(1)).join('')}" fill="none" stroke="var(--mg)" stroke-width="2.2"/>`;
+}
+</script>
+</body>
+</html>
