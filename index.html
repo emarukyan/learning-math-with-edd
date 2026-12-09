@@ -94,7 +94,8 @@ body[data-mode=dark]{--bg:#04050b;--card:rgba(14,16,26,.62);--panel:rgba(30,33,4
  </section>
 
  <footer>
-  <a href="https://github.com/emarukyan/learning-math-with-edd">Source on GitHub</a>
+  <a href="https://github.com/emarukyan/learning-math-with-edd" data-fl="en" lang="en">Add your comments or contributions here</a>
+  <a href="https://github.com/emarukyan/learning-math-with-edd" data-fl="hy" lang="hy">Ավելացրեք ձեր մեկնաբանություններն ու ներդրումներն այստեղ</a>
  </footer>
 </div>
 <script>
@@ -141,6 +142,7 @@ function route(){
   const ok=l==='en'||l==='hy';
   $('home').hidden=ok;$('lessons').hidden=!ok;
   document.documentElement.lang=ok?l:'en';
+  document.querySelectorAll('[data-fl]').forEach(a=>a.hidden=ok&&a.dataset.fl!==l);
   if(!ok)return;
   $('lhead').textContent=UI[l].h;$('backTxt').textContent=UI[l].back;
   $('list').innerHTML=topics.map(t=>card(t,l,t[l])).join('');
