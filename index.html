@@ -8,115 +8,106 @@
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark}
-body[data-mode=light]{--bg:#fbfbf9;--panel:#f1f2f5;--line:#d9dbe2;--ink:#15161b;--mute:#585b6a;--cy:#0a7f8f;--mg:#c8236b;--gd:#9a6f00;--card:#fff}
-body[data-mode=dark]{--bg:#0e0f13;--panel:#16181f;--line:#2a2d38;--ink:#ecebe6;--mute:#9a9caa;--cy:#43d3e0;--mg:#ff4f9a;--gd:#e8c766;--card:#14161d}
+body[data-mode=light]{--bg:#fbfbf9;--panel:#f1f2f5;--line:#d9dbe2;--ink:#15161b;--mute:#585b6a;--cy:#0a7f8f;--mg:#c8236b;--card:#fff}
+body[data-mode=dark]{--bg:#0e0f13;--panel:#16181f;--line:#2a2d38;--ink:#ecebe6;--mute:#9a9caa;--cy:#43d3e0;--mg:#ff4f9a;--card:#14161d}
 html{background:#fbfbf9}html:has(body[data-mode=dark]){background:#0e0f13}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1000px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,18px)}
-h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:clamp(26px,5vw,48px)}
-.mark{font-family:"STIX Two Text",serif;font-size:30px;font-style:italic}
+.wrap{width:100%;max-width:100%;padding:clamp(20px,3.5vw,48px) clamp(16px,3.5vw,48px)}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:clamp(18px,3vw,32px)}
+.mark{font-family:"STIX Two Text",serif;font-size:32px;font-style:italic;color:var(--cy)}
+.top b{font-weight:600;font-size:19px}
 .seg{margin-inline-start:auto;display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .seg button{border:0;min-height:38px;padding:0 13px;background:var(--bg);color:var(--ink);font:500 14px Inter;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:clamp(30px,5vw,56px)}
-h1{font-size:clamp(38px,6.5vw,64px)}
-.sub{font-size:clamp(17px,2.2vw,20px);color:var(--mute);margin-top:.6em;max-width:48ch}
-.fig{aspect-ratio:4/3;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.fig svg{width:100%;height:100%;display:block}
-h2.sec{font-size:15px;font-weight:600;font-family:Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--cy);margin-bottom:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.6vw,28px);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-bottom:clamp(20px,3vw,34px)}
+.intro h1{font-size:clamp(30px,4.2vw,52px)}
+.intro p{color:var(--mute);margin:.5em 0 0;max-width:60ch}
+.colhead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:2px solid var(--ink);margin-bottom:clamp(18px,3vw,30px)}
+.colhead span{font:600 14px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--cy)}
+.topic{margin-bottom:clamp(28px,4vw,52px)}
+.tlabel{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:600 13px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tlabel::after{content:"";flex:1;height:1px;background:var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
 .card:hover,.card:focus-visible{border-color:var(--cy);transform:translateY(-2px);outline:none}
-.flag{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
-.card h3{font-size:25px;margin-bottom:.3em}
-.card .hy{font-family:"STIX Two Text",serif}
-.card p{color:var(--mute);font-size:15.5px;margin:.2em 0 0;flex:1}
-.go{margin-top:18px;font-weight:600;color:var(--cy);font-size:15px}
-.go::after{content:" →"}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.thumb{aspect-ratio:16/7;background:#05070d;border-bottom:1px solid var(--line)}
+.thumb svg{width:100%;height:100%;display:block}
+.body{padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;flex:1}
+.card h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:.35em}
+.card.hy h3{font-family:"STIX Two Text",serif}
+.card p{color:var(--mute);font-size:15.5px;margin:.1em 0 0;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .tag{font-size:12.5px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-footer{margin-top:clamp(36px,6vw,64px);padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.go{margin-top:16px;font-weight:600;color:var(--cy);font-size:15px}
+.go::after{content:" →"}
+footer{margin-top:clamp(20px,4vw,44px);padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 footer a{color:var(--cy);text-decoration:none}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.fig{order:-1}}
+@media(max-width:800px){.intro,.pair,.colhead{grid-template-columns:1fr}.colhead span:nth-child(2){display:none}}
 </style>
 </head>
 <body data-mode="light">
 <div class="wrap">
- <div class="top"><span class="mark">ζ</span><b style="font-weight:600">Learning math with Edd</b>
+ <div class="top"><span class="mark">ζ</span><b>Learning math with Edd</b>
   <div class="seg" role="group" aria-label="Theme"><button id="thL" aria-pressed="true">Light</button><button id="thD" aria-pressed="false">Dark</button></div>
  </div>
 
- <div class="hero">
-  <div>
-   <h1>The Riemann zeta function, step by step</h1>
-   <p class="sub">Interactive lessons that build ζ(s) from complex numbers up to the Riemann Hypothesis — every figure live, every number computed in your browser. · Ինտերակտիվ դասեր կոմպլեքս թվերից մինչև Ռիմանի վարկածը։</p>
-  </div>
-  <div class="fig"><svg viewBox="0 0 400 300" role="img" aria-label="The critical line with the first zeros of the zeta function">
-   <defs>
-    <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0">
-     <stop offset="0" stop-color="var(--cy)" stop-opacity="0"/><stop offset=".5" stop-color="var(--cy)" stop-opacity=".14"/><stop offset="1" stop-color="var(--cy)" stop-opacity="0"/>
-    </linearGradient>
-   </defs>
-   <rect x="150" y="0" width="100" height="300" fill="url(#strip)"/>
-   <g stroke="var(--line)" stroke-width="1">
-    <line x1="0" y1="150" x2="400" y2="150"/>
-    <line x1="60" y1="0" x2="60" y2="300"/><line x1="340" y1="0" x2="340" y2="300"/>
-   </g>
-   <line x1="200" y1="0" x2="200" y2="300" stroke="var(--cy)" stroke-width="2.5"/>
-   <g id="walk" fill="none" stroke="var(--mg)" stroke-width="2.4" stroke-linejoin="round"/>
-   <g id="zeros" fill="var(--cy)"/>
-   <text x="206" y="20" font-size="13" fill="var(--cy)" font-family="Inter,sans-serif">σ = ½</text>
-   <text x="64" y="166" font-size="12" fill="var(--mute)" font-family="Inter,sans-serif">0</text>
-   <text x="330" y="166" font-size="12" fill="var(--mute)" font-family="Inter,sans-serif">1</text>
-  </svg></div>
+ <div class="intro">
+  <div><h1>Interactive math lessons</h1><p>A growing collection of live, hands-on lessons. Every figure is interactive and every number is computed in your browser.</p></div>
+  <div><h1 style="font-family:'STIX Two Text',serif">Ինտերակտիվ մաթեմատիկայի դասեր</h1><p>Աճող հավաքածու կենդանի, գործնական դասերի։ Ամեն պատկեր ինտերակտիվ է, ամեն թիվ հաշվվում է քո բրաուզերում։</p></div>
  </div>
 
- <h2 class="sec">The lessons</h2>
- <div class="cards">
-  <a class="card" href="Riemann%20zeta_%20a%20lesson-english.html">
-   <div class="flag">English</div>
-   <h3>Riemann zeta — a lesson</h3>
-   <p>Ten steps from "a complex number is a point" to why the zeros sit on Re s = ½, with worked examples and exercises.</p>
-   <div class="tags"><span class="tag">Euler's formula</span><span class="tag">Euler product</span><span class="tag">the zeros</span><span class="tag">2026 research</span></div>
-   <div class="go">Open the lesson</div>
-  </a>
-  <a class="card" href="%D5%8C%D5%AB%D5%B4%D5%A1%D5%B6%D5%AB%20%D5%A6%D5%A5%D5%BF%D5%A1%20%D6%86%D5%B8%D6%82%D5%B6%D5%AF%D6%81%D5%AB%D5%A1%D5%9D%20%D5%A4%D5%A1%D5%BD.html">
-   <div class="flag">Հայերեն</div>
-   <h3 class="hy">Ռիմանի զետա ֆունկցիա՝ դաս</h3>
-   <p>Տասը քայլ՝ «կոմպլեքս թիվը կետ է»-ից մինչև թե ինչու են զրոները նստում Re s = ½-ի վրա՝ հաշված օրինակներով և վարժություններով։</p>
-   <div class="tags"><span class="tag">Էյլերի բանաձև</span><span class="tag">Էյլերի արտադրյալ</span><span class="tag">զրոները</span><span class="tag">2026 հետազոտություն</span></div>
-   <div class="go">Բացել դասը</div>
-  </a>
-  <a class="card" href="invariant_subspace_l2_complete-v8.html">
-   <div class="flag">English · Interactive</div>
-   <h3>The Invariant Subspace Problem on ℓ²</h3>
-   <p>A story-first tour of the open problem, a zoomable 4D hyperorbit studio with animated jumps, a live reverb and feedback-delay demo, and energy explained as a podcast.</p>
-   <div class="tags"><span class="tag">Hilbert space ℓ²</span><span class="tag">4D orbit</span><span class="tag">reverb</span><span class="tag">energy</span></div>
-   <div class="go">Open the studio</div>
-  </a>
- </div>
+ <div class="colhead"><span>English</span><span>Հայերեն</span></div>
+ <div id="list"></div>
 
  <footer>
-  <span>Built with interactive ζ computed live in the browser.</span>
+  <span>Built with interactive lessons computed live in the browser.</span>
   <a href="https://github.com/emarukyan/learning-math-with-edd">Source on GitHub</a>
  </footer>
 </div>
 <script>
+// ---- thumbnails (dark, high-contrast, same in both themes) ----
+function zetaThumb(){
+  const z=[14.13,21.02,25.01,30.42,32.94,37.59,40.92];
+  let d='';z.forEach(t=>{const o=(t/45)*105;d+=`<circle cx="400" cy="${(130-o).toFixed(1)}" r="5" fill="#43d3e0"/><circle cx="400" cy="${(130+o).toFixed(1)}" r="5" fill="#43d3e0"/>`});
+  let re=0,im=0;const t=14.134725,p=[];for(let n=1;n<=60;n++){const a=Math.pow(n,-.5)*(n%2?1:-1),l=Math.log(n);re+=a*Math.cos(t*l);im-=a*Math.sin(t*l);p.push(`${(150+re*55).toFixed(1)},${(130-im*55).toFixed(1)}`)}
+  return `<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice"><rect width="640" height="260" fill="#05070d"/>
+  <rect x="340" y="0" width="120" height="260" fill="#43d3e0" opacity=".12"/>
+  <line x1="0" y1="130" x2="640" y2="130" stroke="#2a2d38"/><line x1="400" y1="0" x2="400" y2="260" stroke="#43d3e0" stroke-width="3"/>
+  <polyline points="${p.join(' ')}" fill="none" stroke="#ff4f9a" stroke-width="3" stroke-linejoin="round"/>${d}
+  <text x="410" y="26" fill="#43d3e0" font-size="20" font-family="STIX Two Text,serif" font-style="italic">σ = ½</text>
+  <text x="26" y="240" fill="#ecebe6" font-size="34" font-family="STIX Two Text,serif" font-style="italic">ζ(s)</text></svg>`;
+}
+function invThumb(){
+  // trap plane grid + spiralling orbit that decays toward the plane + 4D hue
+  let g='';for(let i=-5;i<=5;i++){g+=`<line x1="${200+i*40-120}" y1="200" x2="${200+i*40+120}" y2="110" stroke="#22d3ee" opacity=".28"/>`}
+  for(let j=0;j<=5;j++){const y=200-j*18,x0=80+j*24,x1=520-j*24;g+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#22d3ee" opacity=".28"/>`}
+  let pts=[],cir='';for(let k=0;k<70;k++){const r=150*Math.pow(.94,k),a=k*.42;const x=320+r*Math.cos(a)*1.25,y=140-r*Math.sin(a)*.55-r*.45*Math.sin(k*.17);pts.push([x,y]);
+    cir+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2+r/40).toFixed(1)}" fill="hsl(${(k*14)%360},95%,62%)"/>`}
+  const path=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice"><rect width="640" height="260" fill="#05070d"/>${g}
+  <polyline points="${path}" fill="none" stroke="#fbbf24" stroke-width="2.2" opacity=".85"/>${cir}
+  <circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="9" fill="none" stroke="#34d399" stroke-width="3"/>
+  <text x="26" y="240" fill="#ecebe6" font-size="34" font-family="STIX Two Text,serif" font-style="italic">Tⁿx ∈ ℓ²</text></svg>`;
+}
+
+// ---- topics: add a new object here to add a new topic ----
+const topics=[
+ {id:'zeta',thumb:zetaThumb,
+  en:{title:'Riemann zeta — a lesson',href:'Riemann%20zeta_%20a%20lesson-english.html',text:'Ten steps from "a complex number is a point" to why the zeros sit on Re s = ½, with worked examples and exercises.',tags:['Euler\'s formula','Euler product','the zeros','2026 research'],go:'Open the lesson'},
+  hy:{title:'Ռիմանի զետա ֆունկցիա՝ դաս',href:'%D5%8C%D5%AB%D5%B4%D5%A1%D5%B6%D5%AB%20%D5%A6%D5%A5%D5%BF%D5%A1%20%D6%86%D5%B8%D6%82%D5%B6%D5%AF%D6%81%D5%AB%D5%A1%D5%9D%20%D5%A4%D5%A1%D5%BD.html',text:'Տասը քայլ՝ «կոմպլեքս թիվը կետ է»-ից մինչև թե ինչու են զրոները նստում Re s = ½-ի վրա՝ հաշված օրինակներով և վարժություններով։',tags:['Էյլերի բանաձև','Էյլերի արտադրյալ','զրոները','2026 հետազոտություն'],go:'Բացել դասը'}},
+ {id:'isp',thumb:invThumb,
+  en:{title:'The Invariant Subspace Problem on ℓ²',href:'invariant_subspace_l2_complete-v9.html',text:'A story-first tour of the open problem, a zoomable 4D hyperorbit studio with animated jumps, a live reverb and feedback-delay demo, and energy explained as a podcast.',tags:['Hilbert space ℓ²','4D orbit','reverb','energy'],go:'Open the studio'},
+  hy:{title:'Ինվարիանտ ենթատարածության խնդիրը ℓ²-ում',href:'invariant_subspace_l2_complete-v9-hy.html',text:'Պատմություն-նախ ճանապարհորդություն բաց խնդրի շուրջ՝ մեծացվող 4D հիպերուղեծրի ստուդիա անիմացված թռիչքներով, ռևերբի և հետադարձ ուշացումների կենդանի օրինակ, և էներգիան՝ որպես փոդքասթ։',tags:['Հիլբերտի տարածություն ℓ²','4D ուղեծիր','ռևերբ','էներգիա'],go:'Բացել ստուդիան'}}
+];
+const card=(t,l,c)=>`<a class="card ${l}" href="${c.href}" lang="${l}"><div class="thumb">${t.thumb()}</div><div class="body"><h3>${c.title}</h3><p>${c.text}</p><div class="tags">${c.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div><div class="go">${c.go}</div></div></a>`;
+document.getElementById('list').innerHTML=topics.map((t,i)=>`<section class="topic"><div class="tlabel">Topic ${i+1} · Թեմա ${i+1}</div><div class="pair">${card(t,'en',t.en)}${card(t,'hy',t.hy)}</div></section>`).join('');
+
 {const b=document.body,L=document.getElementById('thL'),D=document.getElementById('thD');
  let m='light';try{m=localStorage.getItem('edd-mode')||'light'}catch(e){}
  const set=x=>{b.dataset.mode=x;L.setAttribute('aria-pressed',x==='light');D.setAttribute('aria-pressed',x==='dark');try{localStorage.setItem('edd-mode',x)}catch(e){}};
- L.onclick=()=>set('light');D.onclick=()=>set('dark');set(m);
- // little live motif: first few zeros on the line + a short zeta arrow-walk
- const zeros=[14.13,21.02,25.01,30.42,32.94,37.59,40.92];
- const zr=document.getElementById('zeros');
- zeros.forEach(t=>{const y1=150-(t/45)*140,y2=150+(t/45)*140;zr.innerHTML+=`<circle cx="200" cy="${y1.toFixed(1)}" r="3.4"/><circle cx="200" cy="${y2.toFixed(1)}" r="3.4"/>`;});
- // arrow walk of partial sums of zeta(0.5+14.13i), schematic
- let re=0,im=0,p='M';const t=14.134725,pts=[];for(let n=1;n<=40;n++){const a=Math.pow(n,-0.5)*(n%2?1:-1),l=Math.log(n);re+=a*Math.cos(t*l);im-=a*Math.sin(t*l);pts.push([re,im]);}
- const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),cx=90,cy=225,sc=26;
- document.getElementById('walk').innerHTML=`<path d="${pts.map((P,i)=>(i?'L':'M')+(cx+P[0]*sc).toFixed(1)+','+(cy-P[1]*sc).toFixed(1)).join('')}" fill="none" stroke="var(--mg)" stroke-width="2.2"/>`;
-}
+ L.onclick=()=>set('light');D.onclick=()=>set('dark');set(m);}
 </script>
 </body>
 </html>
