@@ -124,6 +124,23 @@ function invThumb(){
   <text x="26" y="240" fill="#ecebe6" font-size="34" font-family="STIX Two Text,serif" font-style="italic">Tⁿx ∈ ℓ²</text></svg>`;
 }
 
+function jepaThumb(){
+  // the same warped net seen by two encoders: one rotation Q maps one onto the other
+  const net=(ang,col,dash,op,r)=>{const c=Math.cos(ang),s=Math.sin(ang);
+    const P=(i,j)=>{const u=(i-4)/4,v=(j-2.5)/2.5,x=Math.sin(u*1.25)*112,y=v*56*(1-.22*u*u);return [430+c*x-s*y,130+s*x+c*y]};
+    const line=pts=>`<polyline points="${pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}"/>`;
+    let g='',d='';
+    for(let j=0;j<6;j++)g+=line(Array.from({length:9},(_,i)=>P(i,j)));
+    for(let i=0;i<9;i++)g+=line(Array.from({length:6},(_,j)=>P(i,j)));
+    for(let i=0;i<9;i++)for(let j=0;j<6;j++){const p=P(i,j);d+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${col}" opacity="${op}"/>`}
+    return `<g fill="none" stroke="${col}" stroke-width="1.5" stroke-dasharray="${dash}" opacity="${op*.75}">${g}</g>${d}`;};
+  return `<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice"><rect width="640" height="260" fill="#05070d"/>
+  ${net(-.62,'#ff4f9a','5 5',.7,2.6)}${net(0,'#43d3e0','',1,3.4)}
+  <path d="M 548 52 A 140 140 0 0 0 470 8" fill="none" stroke="#fbbf24" stroke-width="2.5"/><path d="M 470 8 l 12 -2 l -5 11 z" fill="#fbbf24"/>
+  <text x="556" y="40" fill="#fbbf24" font-size="22" font-family="STIX Two Text,serif" font-style="italic">Q</text>
+  <text x="26" y="240" fill="#ecebe6" font-size="34" font-family="STIX Two Text,serif" font-style="italic">f₂ = Q f₁</text></svg>`;
+}
+
 // ---- topics: add a new object here to add a new topic ----
 const topics=[
  {id:'zeta',thumb:zetaThumb,
@@ -131,7 +148,10 @@ const topics=[
   hy:{title:'Ռիմանի զետա ֆունկցիա՝ դաս',href:'%D5%8C%D5%AB%D5%B4%D5%A1%D5%B6%D5%AB%20%D5%A6%D5%A5%D5%BF%D5%A1%20%D6%86%D5%B8%D6%82%D5%B6%D5%AF%D6%81%D5%AB%D5%A1%D5%9D%20%D5%A4%D5%A1%D5%BD.html',text:'Տասը քայլ՝ «կոմպլեքս թիվը կետ է»-ից մինչև թե ինչու են զրոները նստում Re s = ½-ի վրա՝ հաշված օրինակներով և վարժություններով։',tags:['Էյլերի բանաձև','Էյլերի արտադրյալ','զրոները','2026 հետազոտություն'],go:'Բացել դասը'}},
  {id:'isp',thumb:invThumb,
   en:{title:'The Invariant Subspace Problem on ℓ²',href:'invariant_subspace_l2_complete-v8.html',text:'A story-first tour of the open problem, a zoomable 4D hyperorbit studio with animated jumps, a live reverb and feedback-delay demo, and energy explained as a podcast.',tags:['Hilbert space ℓ²','4D orbit','reverb','energy'],go:'Open the studio'},
-  hy:{title:'Ինվարիանտ ենթատարածության խնդիրը ℓ²-ում',href:'invariant_subspace_l2_complete-v9-hy.html',text:'Պատմություն-նախ ճանապարհորդություն բաց խնդրի շուրջ՝ մեծացվող 4D հիպերուղեծրի ստուդիա անիմացված թռիչքներով, ռևերբի և հետադարձ ուշացումների կենդանի օրինակ, և էներգիան՝ որպես փոդքասթ։',tags:['Հիլբերտի տարածություն ℓ²','4D ուղեծիր','ռևերբ','էներգիա'],go:'Բացել ստուդիան'}}
+  hy:{title:'Ինվարիանտ ենթատարածության խնդիրը ℓ²-ում',href:'invariant_subspace_l2_complete-v9-hy.html',text:'Պատմություն-նախ ճանապարհորդություն բաց խնդրի շուրջ՝ մեծացվող 4D հիպերուղեծրի ստուդիա անիմացված թռիչքներով, ռևերբի և հետադարձ ուշացումների կենդանի օրինակ, և էներգիան՝ որպես փոդքասթ։',tags:['Հիլբերտի տարածություն ℓ²','4D ուղեծիր','ռևերբ','էներգիա'],go:'Բացել ստուդիան'}},
+ {id:'jepa',thumb:jepaThumb,
+  en:{title:'JEPA: why separate encoders see the same world',href:'jepa-platonic-explorer.html',text:'The Platonic Representation Hypothesis, proved by hand: 46 animals, two modalities that never meet, and one rotation that makes them agree. Every picture is computed exactly and every derivation is written out step by step.',tags:['Laplacian eigenmaps','Procrustes rotation','good vs bad views','gradient descent'],go:'Open the explorer'},
+  hy:{title:'JEPA. ինչու են առանձին կոդավորիչները տեսնում նույն աշխարհը',href:'jepa-platonic-explorer-hy.html',text:'Պլատոնյան ներկայացման վարկածը՝ ապացուցված ձեռքով. 46 կենդանի, երկու մոդալություն, որոնք երբեք չեն հանդիպում, և մեկ պտույտ, որը նրանց համաձայնեցնում է։ Յուրաքանչյուր պատկեր ճշգրիտ հաշվարկված է, յուրաքանչյուր արտածում՝ գրված քայլ առ քայլ։',tags:['Լապլասյան սեփական քարտեզներ','Պրոկրուստեսի պտույտ','լավ և վատ դիտանկյուններ','գրադիենտային վայրէջք'],go:'Բացել ուսումնասիրիչը'}}
 ];
 const UI={en:{h:'Interactive math lessons',back:'Language'},hy:{h:'Մաթեմատիկայի ինտերակտիվ դասեր',back:'Լեզու'}};
 const $=id=>document.getElementById(id);

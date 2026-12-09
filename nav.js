@@ -4,7 +4,9 @@ const LESSONS = [
   { sym: 'ζ', en: { t: 'Riemann zeta — a lesson', h: 'Riemann zeta_ a lesson-english.html' },
               hy: { t: 'Ռիմանի զետա ֆունկցիա՝ դաս', h: 'Ռիմանի զետա ֆունկցիա՝ դաս.html' } },
   { sym: 'ℓ²', en: { t: 'The Invariant Subspace Problem on ℓ²', h: 'invariant_subspace_l2_complete-v8.html' },
-               hy: { t: 'Ինվարիանտ ենթատարածության խնդիրը ℓ²-ում', h: 'invariant_subspace_l2_complete-v9-hy.html' } }
+               hy: { t: 'Ինվարիանտ ենթատարածության խնդիրը ℓ²-ում', h: 'invariant_subspace_l2_complete-v9-hy.html' } },
+  { sym: 'Q', en: { t: 'JEPA: why separate encoders see the same world', h: 'jepa-platonic-explorer.html' },
+              hy: { t: 'JEPA. ինչու են առանձին կոդավորիչները տեսնում նույն աշխարհը', h: 'jepa-platonic-explorer-hy.html' } }
 ];
 const UI = {
   en: { home: 'All lessons', lessons: 'Lessons', more: 'More lessons', other: 'Հայերեն', you: 'you are here' },
@@ -81,11 +83,15 @@ function setMode(m) {
   try { localStorage.setItem(KEY, m); } catch (e) {}
 }
 const paint = () => { const d = b.dataset.mode !== 'light'; tb.textContent = d ? '☀' : '☾'; tb.title = tb.ariaLabel = d ? 'Light mode' : 'Dark mode'; };
-tb.onclick = () => setMode(b.dataset.mode === 'light' ? 'dark' : 'light');
-new MutationObserver(paint).observe(b, { attributes: true, attributeFilter: ['data-mode'] });
-addEventListener('storage', e => { if (e.key === KEY) setMode(e.newValue || 'dark'); });
-if (b.dataset.mode !== get()) setMode(get());
-paint();
+// a page with <html data-edd-theme="light"> has a fixed theme: no toggle, no switching
+const fixed = document.documentElement.dataset.eddTheme;
+if (fixed) { tb.remove(); } else {
+  tb.onclick = () => setMode(b.dataset.mode === 'light' ? 'dark' : 'light');
+  new MutationObserver(paint).observe(b, { attributes: true, attributeFilter: ['data-mode'] });
+  addEventListener('storage', e => { if (e.key === KEY) setMode(e.newValue || 'dark'); });
+  if (b.dataset.mode !== get()) setMode(get());
+  paint();
+}
 
 const dd = top.querySelector('.dd');
 document.addEventListener('click', e => { if (!e.composedPath().includes(dd)) dd.open = false; });
