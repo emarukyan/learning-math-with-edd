@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Invariant Subspace Problem on ℓ² — Story + 4D Hyperorbit Studio (v8)</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0f172a; --panel-alt: #16213a; --border: #263554;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --gold: #fbbf24;
+    --trap: #22d3ee; --emerald: #34d399; --rose: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  header.top { background: radial-gradient(circle at top right, #1e1b4b 0%, #070b14 65%); border-bottom: 1px solid var(--border); padding: 36px 24px 28px; text-align: center; }
+  header.top h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: -0.02em; background: linear-gradient(90deg, #38bdf8, #c084fc, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  header.top p { margin: 0 auto; max-width: 760px; color: var(--muted); font-size: 1.05rem; }
+  .container { max-width: 1480px; margin: 0 auto; padding: 24px 20px 60px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 14px 34px rgba(0,0,0,0.4); }
+  .card h2 { margin-top: 0; font-size: 1.35rem; color: #fff; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 999px; background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); }
+  .podcast-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .audio-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .podcast-text p { color: #e2e8f0; font-size: 1.04rem; max-width: 920px; margin: 0 0 14px; }
+  .podcast-text p strong { color: var(--gold); font-weight: 600; }
+  button, select { font-family: inherit; font-size: 0.9rem; border-radius: 9px; border: 1px solid var(--border); background: var(--panel-alt); color: var(--text); padding: 8px 13px; transition: all .15s ease; }
+  button { cursor: pointer; font-weight: 600; }
+  button:hover, select:hover { border-color: var(--accent); background: #1e2d4d; }
+  button.primary { background: linear-gradient(135deg, #0284c7, #7c3aed); border: none; color: #fff; }
+  button.primary:hover { filter: brightness(1.12); }
+  button.active { background: rgba(34,211,238,0.18); border-color: var(--trap); color: var(--trap); }
+  button.danger { border-color: rgba(251,113,133,0.4); color: #fda4af; }
+  .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .def-item { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .def-item h4 { margin: 0 0 6px; color: var(--gold); font-size: 1rem; }
+  .def-item p { margin: 0; font-size: 0.92rem; color: #cbd5e1; }
+  details { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; color: #fff; }
+  details p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.94rem; }
+
+  /* ===== 4D Hyperorbit Studio (from v5, namespaced) ===== */
+  .hs { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--bg); }
+  .hs-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: var(--panel); border-bottom: 1px solid var(--border); }
+  .hs-toolbar button { padding: 6px 10px; font-size: 12px; }
+  .hs-main { display: flex; height: 760px; min-height: 0; }
+  .hs-side { width: 310px; flex: none; background: var(--panel); border-right: 1px solid var(--border); padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .hs-box { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .hs-box h3 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); }
+  .hs-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12px; }
+  .hs-row:last-child { margin-bottom: 0; }
+  .hs-row select { max-width: 160px; font-size: 11px; padding: 5px 6px; }
+  .hs input[type="range"] { width: 120px; accent-color: var(--accent); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .stat { background: rgba(7,11,20,.55); border: 1px solid rgba(30,45,77,.8); border-radius: 7px; padding: 6px 8px; }
+  .stat .label { font-size: 10px; color: var(--muted); display: block; }
+  .stat .val { font-size: 12px; font-weight: 700; color: #f1f5f9; }
+  .hs-view { flex: 1; position: relative; background: radial-gradient(circle at 50% 45%, #0e182d 0%, #050811 100%); overflow: hidden; min-width: 0; }
+  .hs-view canvas#canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  .hs-view canvas#canvas:active { cursor: grabbing; }
+  .hs-view:fullscreen { width: 100vw; height: 100vh; }
+  .hud { position: absolute; z-index: 10; pointer-events: none; }
+  .hud.tl { top: 12px; left: 12px; } .hud.tr { top: 12px; right: 12px; display: flex; gap: 6px; pointer-events: auto; }
+  .hud.bl { bottom: 12px; left: 12px; } .hud.br { bottom: 12px; right: 12px; }
+  .pill { background: rgba(13,20,36,.84); backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 11.5px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+  .ruler-bar { height: 4px; background: var(--trap); border-radius: 2px; margin-top: 5px; box-shadow: 0 0 8px rgba(34,211,238,.6); }
+  .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  .hue-bar { display: inline-block; width: 120px; height: 8px; border-radius: 99px; vertical-align: middle; margin: 0 6px; background: linear-gradient(90deg, hsl(0,90%,60%), hsl(60,90%,55%), hsl(120,90%,50%), hsl(180,90%,50%), hsl(240,90%,65%), hsl(300,90%,60%), hsl(360,90%,60%)); }
+  #inspector { display: block; width: 400px; height: 190px; }
+  .jump-line { font-size: 11px; color: #cbd5e1; margin-top: 4px; }
+  @media (max-width: 980px) {
+    .hs-main { flex-direction: column; height: auto; }
+    .hs-side { width: 100%; border-right: 0; border-bottom: 1px solid var(--border); }
+    .hs-view { height: 620px; flex: none; }
+    #inspector { width: 300px; height: 150px; }
+  }
+#lesson{--surface:#1e293b;--surface-light:#273549;--success:#34d399;--warning:#fbbf24;--danger:#f87171;--accent-2:#a855f7;}
+#lesson h2{color:var(--accent);font-size:1.35rem}
+#lesson .sim-card{box-shadow:none}
+#lesson section{margin-bottom:2rem}
+#lesson *{ box-sizing: border-box; margin: 0; padding: 0; }
+#lesson section{
+      margin-bottom: 2.75rem;
+    }
+#lesson h2{
+      font-size: 1.45rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+#lesson .sim-card{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+#lesson .controls-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+#lesson .control-group{
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+#lesson label{
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+#lesson select, #lesson button, #lesson input[type="text"]{
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+#lesson select:focus, #lesson input[type="text"]:focus{
+      outline: none;
+      border-color: var(--accent);
+    }
+#lesson button{
+      cursor: pointer;
+      font-weight: 600;
+    }
+#lesson button:hover{
+      border-color: var(--accent);
+      background: #2f4058;
+    }
+#lesson button.primary{
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+#lesson button.primary:hover{
+      background: #7dd3fc;
+    }
+#lesson .custom-vector-bar{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+#lesson .custom-vector-bar input[type="text"]{
+      flex: 1;
+      min-width: 240px;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.9rem;
+    }
+#lesson .error-msg{
+      color: var(--danger);
+      font-size: 0.85rem;
+      width: 100%;
+      display: none;
+    }
+#lesson .btn-row{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+#lesson .stats-bar{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 0.85rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+    }
+#lesson .stat-item span{
+      color: var(--muted);
+      margin-right: 0.35rem;
+    }
+#lesson .stat-item strong{
+      color: var(--accent);
+      font-family: "SFMono-Regular", Consolas, monospace;
+    }
+#lesson .viz-split{
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+@media (max-width: 820px){#lesson .viz-split{
+        grid-template-columns: 1fr;
+      }}
+#lesson .viz-panel{
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+#lesson .panel-header{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+#lesson .panel-title{
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+#lesson .bars-container{
+      display: flex;
+      align-items: flex-end;
+      gap: 0.45rem;
+      height: 220px;
+      padding-top: 1.25rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+#lesson .bar-col{
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+#lesson .bar-fill{
+      width: 100%;
+      max-width: 44px;
+      min-height: 2px;
+      border-radius: 5px 5px 0 0;
+      transition: height 0.25s ease, background-color 0.25s ease;
+    }
+#lesson .bar-label{
+      margin-top: 0.45rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: monospace;
+    }
+#lesson .canvas-wrap{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+#lesson canvas#complexCanvas{
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 260px;
+      height: 240px;
+    }
+#lesson .canvas-caption{
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+      text-align: center;
+    }
+#lesson .status-banner{
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      border-left: 4px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+#lesson .status-banner.trapped{
+      border-left-color: var(--warning);
+      background: rgba(251, 191, 36, 0.08);
+    }
+#lesson .status-banner.mixing{
+      border-left-color: var(--success);
+      background: rgba(52, 211, 153, 0.08);
+    }
+#lesson .values-table-wrap{
+      margin-top: 1.25rem;
+      overflow-x: auto;
+    }
+#lesson table{
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+#lesson th, #lesson td{
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+#lesson th{
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.4);
+    }
+#lesson td.mono{
+      font-family: "SFMono-Regular", Consolas, monospace;
+    }
+#lesson .defs-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+#lesson .def-card{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+#lesson .def-card h3{
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+#lesson .def-card p{
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+#lesson .math-box{
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.8rem;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--accent);
+      overflow-x: auto;
+    }
+#lesson details{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+#lesson summary{
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+#lesson details p{
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+#lesson .legend-dot{
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>The Invariant Subspace Problem on ℓ²</h1>
+  <p>From pure audio intuition to a fully zoomable 4D hyperorbit studio — now with animated 4D jumps.</p>
+</header>
+
+<div class="container">
+
+  <!-- SECTION 1: PODCAST -->
+  <section class="card">
+    <div class="podcast-header">
+      <h2>🎙️ Listen &amp; Read: No Whiteboard Intuition <span class="badge">Audio Story Mode</span></h2>
+      <div class="audio-controls">
+        <button class="primary" id="btnSpeak">▶ Read Aloud</button>
+        <button id="btnStopSpeak">⏹ Stop</button>
+      </div>
+    </div>
+    <div class="podcast-text" id="podcastNarrative">
+      <p>Picture yourself lying back with your headphones on, eyes closed, no chalkboard, no symbols floating in the air—just pure intuition. Let’s talk about one of the most famous puzzles in modern mathematics: the <strong>invariant subspace problem on ℓ²</strong>.</p>
+      <p>First, what is this space called <strong>ℓ²</strong>? Imagine an infinitely long row of mailboxes stretching out to the horizon, numbered one, two, three, forever. Inside each mailbox, you put a complex number. That infinite list of numbers is a single point in our universe. There is just one rule to belong to this club: the numbers have to shrink fast enough as you walk down the row so that if you square their sizes and add them all up, the total energy is finite. Think of a plucked guitar string—it has a fundamental tone and infinitely many fading overtones whose total energy adds up to a finite number.</p>
+      <p>Now, what is an <strong>operator</strong>? An operator is a smooth linear machine. You feed an infinite list of numbers into one end, the machine stretches, rotates, or shifts those numbers around, and out comes a brand-new infinite list. Because it is bounded, it never explodes your energy, and two lists that start out nearly identical come out nearly identical.</p>
+      <p>Here is the central question: <strong>Can you trap this machine inside a smaller flat room?</strong> In a regular three-dimensional room, a spinning carousel always leaves its central pole fixed and keeps any horizontal tabletop spinning inside itself. Those flat slices are called <strong>invariant subspaces</strong>. In every finite-dimensional world, every smooth linear machine has at least one secret trap-room.</p>
+      <p>One more thing, and it is the one that keeps the whole story honest: <strong>energy</strong>. Think of it as the master volume on a mixing desk. Because the machine is bounded, no matter how many times you run the signal through it, the total loudness stays finite. The signal can never clip, and it never blows out your speakers. Some machines are lossless: they pass the exact same loudness through, like a clean shift of the tape. Others are compressors that turn the volume down a little each pass. And the clever ones act like a mixer, sliding loudness from one channel to another, pushing it deep down the row and whispering it back, without ever adding to the total. The orbit wanders everywhere, yet the energy meter never leaves the page.</p>
+      <p>In the infinite hallways of <strong>ℓ²</strong>, a machine that simply pushes numbers forward still traps every sequence whose first mailbox starts at zero. To escape every trap-room, an operator must perform an extraordinary balancing act: pushing energy forward into deeper mailboxes while pulling tiny, decaying whispers backward and twisting their complex phases so every single non-zero starting point spirals out and visits arbitrarily close to every corner of the entire infinite universe.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 4D HYPERORBIT STUDIO (v5 engine + 4D jump visualization) -->
+  <section class="card">
+    <h2>🌌 4D Hyperorbit Studio <span class="badge">∞ Log Zoom · Smooth Auto-Track · Animated 4D Jump</span></h2>
+    <p style="color: var(--muted); margin-top:-6px; margin-bottom:14px;">
+      Each step <strong>x → Tx</strong> is a <em>jump in 4D</em> (x₁,x₂,x₃,x₄). Position = 3D projection; <strong>colour hue = phase of the (x₃,x₄) plane</strong>; marker size = 4th-axis depth. The <strong>Jump Inspector</strong> (bottom-right) shows the same jump in both complex planes ℂ²: (x₁,x₂) and (x₃,x₄).
+    </p>
+
+    <div class="hs">
+      <div class="hs-toolbar">
+        <button id="btnStep" class="primary">⏭ Step T(x)</button>
+        <button id="btnAuto">▶ Auto Run</button>
+        <button id="btnAutoZoom" class="active">🔭 Auto-Zoom: ON</button>
+        <button id="btnCenterLanding">🎯 Center Landing</button>
+        <button id="btnResetView">🧭 Reset View</button>
+        <button id="btnZoomOut">－</button>
+        <button id="btnZoomIn">＋</button>
+        <button id="btnFullScreen">⛶ Full Screen</button>
+        <button id="btnClear" class="danger">↺ Reset Orbit</button>
+      </div>
+
+      <div class="hs-main">
+        <aside class="hs-side">
+          <div class="hs-box">
+            <h3>Operator T on ℓ²(ℕ)</h3>
+            <div class="hs-row">
+              <label for="opSelect">Preset</label>
+              <select id="opSelect">
+                <option value="contraction">Contraction Spiral</option>
+                <option value="weightedShift">Compact Weighted Shift</option>
+                <option value="donoghue">Donoghue Shift (2⁻ⁿ)</option>
+                <option value="unitaryRotate">Quasi-Nilpotent Rotation</option>
+              </select>
+            </div>
+            <div class="hs-row"><span>Step Rate</span><input id="speedSlider" type="range" min="1" max="30" value="6" /><span id="speedVal" class="mono">6/s</span></div>
+            <div class="hs-row"><span>Auto-Zoom Damping</span><input id="smoothSlider" type="range" min="2" max="20" value="7" /><span id="smoothVal" class="mono">0.07</span></div>
+            <div class="hs-row"><span>4D Slice Angle (w)</span><input id="wRotSlider" type="range" min="0" max="628" value="55" /><span id="wRotVal" class="mono">0.55</span></div>
+            <div class="hs-row"><span>Jump Animation</span><button id="btnJumpAnim" class="active" style="padding:4px 9px;font-size:11px;">ON</button></div>
+          </div>
+
+          <div class="hs-box">
+            <h3>Live Orbit &amp; Precision Telemetry</h3>
+            <div class="stat-grid">
+              <div class="stat"><span class="label">Iteration n</span><span id="statStep" class="val mono">0</span></div>
+              <div class="stat"><span class="label">‖Tⁿx‖₂ Norm</span><span id="statNorm" class="val mono">1.000e+0</span></div>
+              <div class="stat"><span class="label">Zoom Scale</span><span id="statZoom" class="val mono">1.00×</span></div>
+              <div class="stat"><span class="label">Trap Plane Dist</span><span id="statTrapDist" class="val mono">0</span></div>
+              <div class="stat"><span class="label">Jump ‖Δ‖ (4D)</span><span id="statJump" class="val mono">—</span></div>
+              <div class="stat"><span class="label">Jump ‖Δ‖ / ‖x‖</span><span id="statJumpRel" class="val mono">—</span></div>
+            </div>
+          </div>
+
+          <div class="hs-box">
+            <h3>4D Jump: xₖ → xₖ′ (Δ)</h3>
+            <div id="coordBox" class="mono" style="line-height:1.6; color:#cbd5e1;"></div>
+          </div>
+
+          <div class="hs-box">
+            <h3>Legend &amp; Controls</h3>
+            <div style="font-size:11.5px; color:var(--muted); line-height:1.5;">
+              <div><span class="legend-dot" style="background:var(--trap);"></span><b>Cyan plane:</b> invariant subspace M = span{e₁,e₂}</div>
+              <div><span class="legend-dot" style="background:var(--emerald);"></span><b>Green:</b> initial state x₀</div>
+              <div><span class="legend-dot" style="background:var(--gold);"></span><b>Amber arrow/ring:</b> the current 4D jump &amp; landing</div>
+              <div><span class="hue-bar" style="margin-left:0;width:90px;"></span>phase of (x₃,x₄)</div>
+              <div style="margin-top:6px;">• <b>Drag</b> orbit · <b>Shift+Drag</b> pan · <b>Scroll</b> log zoom (10⁻⁴× … 10¹⁴×)</div>
+              <div>• Manual zoom/pan pauses Auto-Zoom; “Center Landing” re-locks.</div>
+            </div>
+          </div>
+        </aside>
+
+        <div id="viewportWrap" class="hs-view">
+          <canvas id="canvas"></canvas>
+
+          <div class="hud tl">
+            <div class="pill mono">
+              <div id="hudScaleText">Grid Cell: 1.0e+0 • Zoom: 1.00×</div>
+              <div id="rulerBar" class="ruler-bar" style="width:90px;"></div>
+            </div>
+          </div>
+          <div class="hud tr">
+            <button id="hudAutoBtn">▶ Auto</button>
+            <button id="hudAutoZoomBtn" class="active">🔭 Smooth Auto-Zoom</button>
+            <button id="hudFullBtn">⛶ Full</button>
+          </div>
+          <div class="hud bl">
+            <div class="pill mono" id="hudStatus">Ready • Smooth camera interpolation active</div>
+          </div>
+          <div class="hud br">
+            <div class="pill">
+              <div class="mono" style="color:var(--gold);font-weight:700;margin-bottom:3px;">⚡ 4D JUMP INSPECTOR — ℂ² view</div>
+              <canvas id="inspector"></canvas>
+              <div class="jump-line mono" id="jumpLine">hue = arg(x₃ + i·x₄)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2a: REAL-LIFE PARALLEL — REVERB / FEEDBACK DELAY NETWORK -->
+  <section class="card" id="fdnSection">
+    <div class="podcast-header">
+      <h2>🎚️ Real-Life Parallel: Reverb &amp; Feedback Delays <span class="badge">Where T lives in nature</span></h2>
+      <div class="audio-controls">
+        <button class="primary" id="fdnHear">🔊 Hear it</button>
+      </div>
+    </div>
+
+    <div class="podcast-text">
+      <p>Clap once in an empty cathedral. That single clap is your starting vector. The room is the operator: every wall is a <strong>delay line</strong> that carries the sound forward and hands it back a moment later. Nothing is created and nothing explodes. The room only <strong>redistributes</strong> the energy of the clap, and the walls slowly absorb a little each time round.</p>
+      <p>Engineers copy this with a <strong>feedback delay network</strong>. Take a handful of delay lines of different lengths, the mailboxes. After every pass, pour all the outputs through a <strong>mixing matrix</strong> and feed the result back in. That matrix is the backward whisper: it sends a slice of every channel into every other channel. A single volume knob <strong>g</strong> sets how much survives each pass, and it plays the role of the contraction factor.</p>
+      <p>Now the point. If the mixing is switched off, each delay line just rings on its own, and the clap stays trapped in one channel as a thin metallic buzz. That is an <strong>invariant subspace</strong>: a smaller room the energy can never leave. Switch the mixing on, and the clap spreads into every line, the echoes multiply until they blur into a smooth wash, and nothing stays isolated. Every channel becomes <strong>reachable</strong> from every other, which is the finite cousin of "every non-zero vector is cyclic".</p>
+      <p>And the energy meter behaves exactly as in ℓ²: with an orthogonal mixer and g = 1 the total energy is <strong>conserved</strong> (a lossless room); with g &lt; 1 it <strong>decays</strong> (a compressor). In both cases it is finite at every step.</p>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:14px 0;">
+      <label style="font-size:.85rem;color:var(--muted);">Mixing
+        <select id="fdnMode"><option value="mixed" selected>Mixed (Hadamard ½H — orthogonal)</option><option value="isolated">Isolated (identity — trapped)</option></select>
+      </label>
+      <label style="font-size:.85rem;color:var(--muted);">Feedback gain g: <b id="fdnGVal" style="color:var(--gold)">0.96</b>
+        <input id="fdnG" type="range" min="0.80" max="1" step="0.01" value="0.96" style="vertical-align:middle;width:160px;accent-color:var(--accent)">
+      </label>
+      <span class="mono" id="fdnReadout" style="color:var(--muted)"></span>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+      <div>
+        <div class="mono" style="color:var(--muted);margin-bottom:4px;">Echoes heard (output vs time) — one clap in</div>
+        <canvas id="fdnEcho" style="width:100%;height:200px;background:#070b14;border:1px solid var(--border);border-radius:10px;"></canvas>
+      </div>
+      <div>
+        <div class="mono" style="color:var(--muted);margin-bottom:4px;">Energy stored in each line (dB) · <span style="color:#fff">white = total ‖state‖²</span></div>
+        <canvas id="fdnEnergy" style="width:100%;height:200px;background:#070b14;border:1px solid var(--border);border-radius:10px;"></canvas>
+      </div>
+    </div>
+
+    <div class="def-grid" style="margin-top:16px;">
+      <div class="def-item"><h4>Delay lines = mailboxes</h4><p>Each line holds a few samples “in flight”. The whole network’s state is the list of everything in flight, a finite slice of ℓ².</p></div>
+      <div class="def-item"><h4>Mixing matrix = backward whisper</h4><p>An orthogonal matrix redistributes energy between lines without changing the total. Identity = no coupling = trapped subspaces.</p></div>
+      <div class="def-item"><h4>Gain g = contraction</h4><p>g = 1 with orthogonal mixing is an isometry (energy conserved). g &lt; 1 gives ‖Tⁿx‖ = gⁿ‖x‖, so reverberation time is set by g.</p></div>
+      <div class="def-item"><h4>What it suggests</h4><p>Design for “no trapped channel”: mixing quality, not just decay, decides whether a room sounds smooth or metallic. The same test applies to any network that must spread what it carries.</p></div>
+    </div>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:10px;">Analogy only: a real reverb has finitely many delay lines, so it always has invariant subspaces in principle. What matters in practice is whether the coupling is strong enough that none is audible.</p>
+  </section>
+
+  <!-- SECTION 2b: LESSON EXPLORER (coordinate view, from lesson-v2) -->
+  <section class="card">
+<div id="lesson">
+
+    
+
+    <section>
+      <h2>Part 3 · Coordinate Orbit Explorer</h2>
+      <div class="sim-card">
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="lessonOpSelect">Linear Operator</label>
+            <select id="lessonOpSelect">
+              <option value="block">Block-Coupled Operator T (Mixing)</option>
+              <option value="rightShift">Right Shift Operator S (Trapped Tail)</option>
+              <option value="diagonal">Diagonal Weight Operator D (Isolated)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="vecSelect">Preset Starting Vector (x)</label>
+            <select id="vecSelect">
+              <option value="impulse">Unit Impulse: (1, 0, 0, ...)</option>
+              <option value="late">Delayed Impulse: (0, 0, 1, 0, ...)</option>
+              <option value="decay">Harmonic Decay: (1, 1/2, 1/3, ...)</option>
+              <option value="complex">Complex Seed: (1, i, 0, ...)</option>
+              <option value="custom">Custom Vector (Edit Below)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="depthSelect">Truncation Depth (N = 2^K)</label>
+            <select id="depthSelect">
+              <option value="2">K = 2 (4 coordinates)</option>
+              <option value="3" selected>K = 3 (8 coordinates)</option>
+              <option value="4">K = 4 (16 coordinates)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="custom-vector-bar">
+          <label for="customVecInput" style="margin:0;">Custom Vector:</label>
+          <input type="text" id="customVecInput" placeholder="e.g., 1, 0.5-0.5i, 0, 2i" />
+          <button id="applyCustomBtn">Apply Custom Vector</button>
+          <div class="error-msg" id="customError">Invalid format. Use comma-separated real or complex numbers like: 1, 0.5+0.2i, -1, 3i</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary" id="stepBtn">Step Forward: Apply T (n → n+1)</button>
+          <button id="autoBtn">Auto-Play Orbit</button>
+          <button id="resetBtn">Reset (n = 0)</button>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item"><span>Iteration (n):</span><strong id="stepCount">0</strong></div>
+          <div class="stat-item"><span>ℓ² Norm ||Tⁿx||₂:</span><strong id="normVal">1.0000</strong></div>
+          <div class="stat-item"><span>Active Coordinates (|xₖ| &gt; 10⁻⁵):</span><strong id="activeCount">1 / 8</strong></div>
+          <div class="stat-item"><span>Leading Zeros:</span><strong id="leadingZeros">0</strong></div>
+        <div class="stat-item"><span>Energy ‖Tⁿx‖²:</span><strong id="energyVal">1.0000</strong></div>
+          <div class="stat-item"><span>Gain ‖Tⁿx‖/‖Tⁿ⁻¹x‖:</span><strong id="gainVal">—</strong></div>
+        </div>
+        <div class="canvas-caption" style="text-align:left;margin:-0.6rem 0 1.1rem;">Energy is <b>finite at every step</b>: ‖Tⁿx‖ ≤ ‖T‖ⁿ‖x‖ &lt; ∞ for any bounded T. It is <b>conserved</b> only if T is an isometry/unitary (right shift: gain = 1), <b>decays</b> if contractive (diagonal: gain = 0.92), and may <b>move between coordinates</b> without ever leaving ℓ².</div>
+
+        <div class="viz-split">
+          <div class="viz-panel">
+            <div class="panel-header">
+              <span class="panel-title">Coordinate Magnitudes |xₖ|</span>
+              <span style="font-size: 0.78rem; color: var(--muted);">
+                <span class="legend-dot" style="background:#38bdf8;"></span>Real+
+                <span class="legend-dot" style="background:#a855f7; margin-left:6px;"></span>Complex
+                <span class="legend-dot" style="background:#f87171; margin-left:6px;"></span>Real-
+              </span>
+            </div>
+            <div class="bars-container" id="barsContainer"></div>
+          </div>
+
+          <div class="viz-panel">
+            <div class="panel-header">
+              <span class="panel-title">2D Complex-Plane Trajectory</span>
+              <select id="slotSelect" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">
+                <option value="0">Track Slot 0 (x₁)</option>
+              </select>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="complexCanvas" width="260" height="240"></canvas>
+              <div class="canvas-caption" id="canvasCaption">Path of Slot 0 in ℂ (Real vs. Imaginary)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-banner mixing" id="statusBanner">
+          <strong>Behavior Insight:</strong> Ready. Click <em>Step Forward</em> to watch how the operator moves energy across coordinates and rotates complex phases.
+        </div>
+
+        <div class="values-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Slot (k)</th>
+                <th>Complex Value (a + bi)</th>
+                <th>Magnitude |xₖ|</th>
+                <th>Phase Angle (deg)</th>
+              </tr>
+            </thead>
+            <tbody id="coordTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Core Definitions Cheat Sheet</h2>
+      <div class="defs-grid">
+        <div class="def-card">
+          <h3>The Space ℓ² = ℓ²(ℕ, ℂ)</h3>
+          <p>
+            The set of all infinite sequences of complex numbers whose squared magnitudes add up to a finite total energy. Every separable infinite-dimensional Hilbert space looks identical to ℓ².
+          </p>
+          <div class="math-box">||x||₂ = √( ∑ |xₖ|² ) &lt; ∞</div>
+        </div>
+
+        <div class="def-card">
+          <h3>Bounded Linear Operator (T)</h3>
+          <p>
+            A continuous transformation preserving vector addition and scalar multiplication without stretching any vector's norm beyond a fixed bound.
+          </p>
+          <div class="math-box">T(ax + by) = aTx + bTy,  ||Tx||₂ ≤ C||x||₂</div>
+        </div>
+
+        <div class="def-card">
+          <h3>Closed Invariant Subspace (W)</h3>
+          <p>
+            A flat linear slice of ℓ² that traps the operator—once inside W, applying T never escapes—and contains all of its own limit points.
+          </p>
+          <div class="math-box">T(W) ⊆ W  and  Closure(W) = W</div>
+        </div>
+
+        <div class="def-card">
+          <h3>Trivial vs. Non-Trivial</h3>
+          <p>
+            Every operator automatically leaves {0} and the full space ℓ² invariant. The problem asks whether any other closed invariant subspace exists in between.
+          </p>
+          <div class="math-box">{0}  ⊂  W  ⊂  ℓ²</div>
+        </div>
+
+        <div class="def-card">
+          <h3>Dense Set</h3>
+          <p>
+            A subset that reaches arbitrarily close to every point in the space, like rational numbers inside the real line. Its closure fills the entire space.
+          </p>
+          <div class="math-box">Closure(A) = ℓ²</div>
+        </div>
+
+        <div class="def-card">
+          <h3>Cyclic Vector</h3>
+          <p>
+            A non-zero vector x whose orbit {x, Tx, T²x, ...} spans a dense subspace. An operator has no non-trivial closed invariant subspaces iff every x ≠ 0 is cyclic.
+          </p>
+          <div class="math-box">Closure( Span{x, Tx, T²x, ...} ) = ℓ²</div>
+        </div>
+
+        <div class="def-card">
+          <h3>Why Simple Operators Fail</h3>
+          <p>Compact, normal/unitary operators and operators with eigenvalues always have closed invariant subspaces. A counterexample must mix across infinitely many scales without repeating a periodic cycle.</p>
+          <div class="math-box">compact / normal / eigenvalue ⇒ W exists</div>
+        </div>
+
+        <div class="def-card">
+          <h3>Reading the 4D Jump</h3>
+          <p>The state is truncated to (x₁..x₄) ∈ ℝ⁴ ≅ ℂ². Each step is a straight 4D displacement; the 3D view shows its shadow, hue and the two ℂ² planes show the rest.</p>
+          <div class="math-box">Δ = Tx − x ∈ ℂ²,  hue = arg(x₃ + i·x₄)</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Self-Check Questions</h2>
+
+      <details>
+        <summary>Question 1: Why does every operator on ℂ⁴ have a non-trivial invariant subspace, while ℓ² can avoid them?</summary>
+        <p>
+          <strong>Answer:</strong> Because ℂ is algebraically closed, the characteristic polynomial det(T − λI) = 0 of any finite 4 × 4 matrix is guaranteed to have at least one complex root λ (an eigenvalue). Any corresponding eigenvector spans a 1-dimensional closed invariant subspace. In infinite-dimensional ℓ², operators do not have determinants or guaranteed eigenvalues, allowing orbits to keep expanding into new dimensions forever.
+        </p>
+      </details>
+
+      <details>
+        <summary>Question 2: Why is the raw linear span of {x, Tx, T²x, ...} not equal to ℓ², even when its closure is?</summary>
+        <p>
+          <strong>Answer:</strong> The linear span only includes <em>finite</em> linear combinations c₀x + c₁Tx + ... + cₙTⁿx. In an infinite-dimensional Banach or Hilbert space, a countable union of finite-dimensional subspaces can never equal the whole space (by the Baire Category Theorem). Taking the <strong>closure</strong> adds all infinite convergent limits, which fills the rest of ℓ².
+        </p>
+      </details>
+
+      <details>
+        <summary>Question 3: If T mixes every non-zero vector across the whole space, why is it still completely different from a cryptographic hash?</summary>
+        <p>
+          <strong>Answer:</strong> Operator T is strictly <strong>linear</strong> and <strong>continuous</strong>: T(x + y) = Tx + Ty, and two vectors that start close together remain close together after applying T. Cryptographic hashes rely on strong <em>non-linearity</em> and the avalanche effect so that changing a single bit scrambles the entire output unpredictably.
+        </p>
+      </details>
+
+      <details>
+        <summary>Question 4: Why does a backward whisper ε = 0 create an immediate invariant subspace?</summary>
+        <p><strong>Answer:</strong> With ε = 0 energy only flows forward and never returns to the early slots, so vectors that start with zeros in the early slots stay that way: a closed, trapped subspace.</p>
+      </details>
+
+      <details>
+        <summary>Question 5: Why use colour (phase of x₃, x₄) as a 4th axis?</summary>
+        <p><strong>Answer:</strong> Two states can share the same 3D shadow while pointing in different complex directions. Hue (and marker size for x₄) shows how rotations keep the orbit from collapsing onto a closed loop.</p>
+      </details>
+
+    </section>
+  </div>
+
+  
+</div>
+  </section>
+
+</div>
+
+<script>
+// ===== Podcast speech =====
+document.getElementById('btnSpeak').addEventListener('click', () => {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(document.getElementById('podcastNarrative').innerText);
+  u.rate = 0.98; window.speechSynthesis.speak(u);
+});
+document.getElementById('btnStopSpeak').addEventListener('click', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); });
+
+// ===== Hyperorbit Studio =====
+(() => {
+  const $ = id => document.getElementById(id);
+  const canvas = $('canvas'), ctx = canvas.getContext('2d');
+  const insp = $('inspector'), ictx = insp.getContext('2d');
+  const viewportWrap = $('viewportWrap');
+  const btnStep=$('btnStep'), btnAuto=$('btnAuto'), btnAutoZoom=$('btnAutoZoom'), btnCenterLanding=$('btnCenterLanding'),
+        btnResetView=$('btnResetView'), btnZoomIn=$('btnZoomIn'), btnZoomOut=$('btnZoomOut'), btnFullScreen=$('btnFullScreen'),
+        btnClear=$('btnClear'), btnJumpAnim=$('btnJumpAnim');
+  const hudAutoBtn=$('hudAutoBtn'), hudAutoZoomBtn=$('hudAutoZoomBtn'), hudFullBtn=$('hudFullBtn'),
+        hudScaleText=$('hudScaleText'), rulerBar=$('rulerBar'), hudStatus=$('hudStatus'), jumpLine=$('jumpLine');
+  const opSelect=$('opSelect'), speedSlider=$('speedSlider'), speedVal=$('speedVal'),
+        smoothSlider=$('smoothSlider'), smoothVal=$('smoothVal'), wRotSlider=$('wRotSlider'), wRotVal=$('wRotVal');
+  const statStep=$('statStep'), statNorm=$('statNorm'), statZoom=$('statZoom'), statTrapDist=$('statTrapDist'),
+        statJump=$('statJump'), statJumpRel=$('statJumpRel'), coordBox=$('coordBox');
+
+  const LOG_ZOOM_MIN = -4.0, LOG_ZOOM_MAX = 14.0;
+  const cam = { yaw: 0.68, pitch: 0.44, logZoom: 0.35, targetLogZoom: 0.35, targetWorld: [0,0,0], desiredWorld: [0,0,0], wAngle: 0.55 };
+
+  let autoRun = false, autoZoomEnabled = true, userOverrodeCamera = false, jumpAnimOn = true;
+  let stepsPerSec = 6, smoothFactor = 0.07, stepAccumulator = 0, lastFrameTime = performance.now();
+
+  const DIM = 16;
+  let currentVec = new Float64Array(DIM);
+  let orbit = [];
+  // in-flight jump state (4D vectors lerped, then projected → honest straight 4D chord)
+  const jump = { t: 1, dur: 0.4, fromVec: new Float64Array(DIM), toVec: new Float64Array(DIM), has: false, flash: 0 };
+
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+
+  function project4Dto3D(v, wAngle) {
+    const c = Math.cos(wAngle), s = Math.sin(wAngle);
+    const x1 = v[0], x2 = v[1], x3 = v[2]*c - v[3]*s, x4 = v[2]*s + v[3]*c;
+    const wScale = 1.0 + 0.28 * Math.tanh(x4 * 4.0);
+    return [x1*wScale, x2*wScale, x3*wScale];
+  }
+  const wDepth = (v, wAngle) => v[2]*Math.sin(wAngle) + v[3]*Math.cos(wAngle);
+  const hueOf = v => { let a = Math.atan2(v[3], v[2]) * 180 / Math.PI; return (a + 360) % 360; };
+
+  function computeMetrics(v) {
+    let s = 0, o = 0;
+    for (let i = 0; i < DIM; i++) { s += v[i]*v[i]; if (i >= 2) o += v[i]*v[i]; }
+    return { norm: Math.sqrt(s), trapDist: Math.sqrt(o) };
+  }
+
+  function recordPoint(vec) {
+    const copy = new Float64Array(vec);
+    const { norm, trapDist } = computeMetrics(copy);
+    orbit.push({ vec: copy, p3: project4Dto3D(copy, cam.wAngle), norm, trapDist });
+    if (orbit.length > 2500) orbit.shift();
+  }
+
+  function initOrbit() {
+    const raw = [0.62,0.48,0.44,0.32,0.21,0.14,0.09,0.06,0.04,0.025,0.015,0.01,0.006,0.004,0.002,0.001];
+    let n = 0; for (let i = 0; i < DIM; i++) n += raw[i]*raw[i]; n = Math.sqrt(n);
+    currentVec = new Float64Array(DIM);
+    for (let i = 0; i < DIM; i++) currentVec[i] = raw[i] / n;
+    orbit = []; recordPoint(currentVec);
+    jump.t = 1; jump.has = false; jump.flash = 0;
+    userOverrodeCamera = false;
+    updateDesiredCameraFromLatest(true);
+  }
+
+  function applyOperator(v) {
+    const next = new Float64Array(DIM), preset = opSelect.value;
+    if (preset === 'contraction') {
+      const rIn = 0.89, t1 = 0.42;
+      next[0] = rIn*(Math.cos(t1)*v[0] - Math.sin(t1)*v[1]) + 0.04*v[2];
+      next[1] = rIn*(Math.sin(t1)*v[0] + Math.cos(t1)*v[1]) - 0.03*v[3];
+      const rOut = 0.78, t2 = 0.67;
+      next[2] = rOut*(Math.cos(t2)*v[2] - Math.sin(t2)*v[3]);
+      next[3] = rOut*(Math.sin(t2)*v[2] + Math.cos(t2)*v[3]);
+      for (let i = 4; i < DIM; i++) next[i] = v[i] * (0.72 / (1 + 0.05*i));
+    } else if (preset === 'weightedShift') {
+      next[0] = 0.84*v[0] - 0.22*v[1] + 0.12*v[DIM-1];
+      next[1] = 0.22*v[0] + 0.84*v[1];
+      for (let i = 2; i < DIM; i++) next[i] = (1.0/Math.sqrt(i + 0.6)) * v[i-1] * 0.92;
+    } else if (preset === 'donoghue') {
+      next[0] = 0.82*(Math.cos(0.55)*v[0] - Math.sin(0.55)*v[1]);
+      next[1] = 0.82*(Math.sin(0.55)*v[0] + Math.cos(0.55)*v[1]);
+      for (let i = 2; i < DIM; i++) next[i] = Math.pow(2, -0.45*i)*v[i-1] + 0.68*v[i];
+    } else {
+      const a = 0.36;
+      next[0] = 0.91*(Math.cos(a)*v[0] - Math.sin(a)*v[1]) + 0.06*v[2];
+      next[1] = 0.91*(Math.sin(a)*v[0] + Math.cos(a)*v[1]) + 0.06*v[3];
+      for (let i = 2; i < DIM; i++) next[i] = 0.83*v[i] + (i+1 < DIM ? 0.14*v[i+1] : 0);
+    }
+    return next;
+  }
+
+  const clampLogZoom = z => Math.max(LOG_ZOOM_MIN, Math.min(LOG_ZOOM_MAX, z));
+
+  function updateDesiredCameraFromLatest(snap = false) {
+    if (!orbit.length) return;
+    const [lx, ly, lz] = orbit[orbit.length-1].p3;
+    const distOrigin = Math.hypot(lx, ly, lz);
+    let span = distOrigin;
+    const lb = Math.min(orbit.length, 10);
+    for (let i = orbit.length - lb; i < orbit.length; i++) {
+      const p = orbit[i].p3, d = Math.hypot(p[0]-lx, p[1]-ly, p[2]-lz);
+      if (d > span) span = d;
+    }
+    const R = Math.max(span, distOrigin*1.15, 1e-13);
+    cam.desiredWorld = [lx*0.65, ly*0.65, lz*0.65];
+    cam.targetLogZoom = clampLogZoom(-Math.log10(R) - 0.18);
+    if (snap) { cam.targetWorld = [...cam.desiredWorld]; cam.logZoom = cam.targetLogZoom; }
+  }
+
+  function currentHeadVec() {
+    if (jump.t >= 1) return orbit[orbit.length-1].vec;
+    const e = ease(jump.t), out = new Float64Array(DIM);
+    for (let i = 0; i < DIM; i++) out[i] = jump.fromVec[i] + (jump.toVec[i] - jump.fromVec[i]) * e;
+    return out;
+  }
+
+  function stepOnce() {
+    const from = new Float64Array(currentHeadVec());     // continuity if a jump is mid-flight
+    const prev = new Float64Array(currentVec);
+    currentVec = applyOperator(currentVec);
+    recordPoint(currentVec);
+    jump.fromVec = jumpAnimOn ? from : prev;
+    jump.prevVec = prev;
+    jump.toVec = new Float64Array(currentVec);
+    jump.has = true;
+    jump.dur = Math.min(0.55, 0.85 / stepsPerSec);
+    jump.t = jumpAnimOn ? 0 : 1;
+    jump.flash = 1;
+    if (autoZoomEnabled && !userOverrodeCamera) updateDesiredCameraFromLatest(false);
+  }
+
+  const fmtMag = m => (m >= 1000 || m < 0.01) ? m.toExponential(2) : m.toFixed(2);
+  const sgn = x => x >= 0 ? '+' : '−';
+
+  function updateStats() {
+    const n = orbit.length - 1, latest = orbit[n];
+    statStep.textContent = n;
+    statNorm.textContent = latest.norm.toExponential(3);
+    statTrapDist.textContent = latest.trapDist.toExponential(3);
+    statZoom.textContent = `${fmtMag(Math.pow(10, cam.logZoom))}× (10^${cam.logZoom.toFixed(1)})`;
+    if (jump.has) {
+      const a = jump.prevVec, b = latest.vec;
+      let d = 0; for (let i = 0; i < DIM; i++) d += (b[i]-a[i])**2;
+      d = Math.sqrt(d);
+      let na = 0; for (let i = 0; i < DIM; i++) na += a[i]*a[i];
+      statJump.textContent = d.toExponential(2);
+      statJumpRel.textContent = (d / Math.max(Math.sqrt(na), 1e-300)).toFixed(3);
+      let html = '';
+      for (let k = 0; k < 4; k++) {
+        const dv = b[k] - a[k];
+        html += `x${'₁₂₃₄'[k]}: ${a[k].toExponential(2)} → <b style="color:#fff">${b[k].toExponential(2)}</b> <span style="color:${dv>=0?'#34d399':'#fb7185'}">${sgn(dv)}${Math.abs(dv).toExponential(1)}</span><br>`;
+      }
+      coordBox.innerHTML = html;
+    } else {
+      const v = latest.vec;
+      coordBox.innerHTML = [0,1,2,3].map(k => `x${'₁₂₃₄'[k]} = ${v[k].toExponential(4)}`).join('<br>') + '<br><span style="color:#8fa4c8">Press Step to see a jump</span>';
+    }
+  }
+
+  function updateCameraSmooth(dt) {
+    const alpha = 1 - Math.pow(1 - smoothFactor, dt * 60);
+    cam.logZoom = Math.abs(cam.targetLogZoom - cam.logZoom) > 1e-6 ? cam.logZoom + (cam.targetLogZoom - cam.logZoom)*alpha : cam.targetLogZoom;
+    for (let i = 0; i < 3; i++) {
+      const diff = cam.desiredWorld[i] - cam.targetWorld[i];
+      cam.targetWorld[i] = Math.abs(diff) > 1e-18 ? cam.targetWorld[i] + diff*alpha : cam.desiredWorld[i];
+    }
+  }
+
+  function project3DtoScreen(p, width, height) {
+    const scale = 220 * Math.pow(10, cam.logZoom);
+    const rx = (p[0]-cam.targetWorld[0])*scale, ry = (p[1]-cam.targetWorld[1])*scale, rz = (p[2]-cam.targetWorld[2])*scale;
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    const x1 = rx*cy - ry*sy, y1 = rx*sy + ry*cy;
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const y2 = y1*cp - rz*sp, z2 = y1*sp + rz*cp;
+    const fov = 1100, depth = fov + y2, persp = depth > 80 ? fov/depth : fov/80;
+    return { x: width*0.5 + x1*persp, y: height*0.5 - z2*persp, persp, depth: y2 };
+  }
+
+  function arrow(c, x0, y0, x1, y1, head) {
+    const a = Math.atan2(y1-y0, x1-x0);
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+    c.beginPath(); c.moveTo(x1, y1);
+    c.lineTo(x1 - head*Math.cos(a-0.4), y1 - head*Math.sin(a-0.4));
+    c.lineTo(x1 - head*Math.cos(a+0.4), y1 - head*Math.sin(a+0.4));
+    c.closePath(); c.fill();
+  }
+
+  function drawScene() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect(), w = rect.width, h = rect.height;
+    if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) { canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr); }
+    ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+
+    const ppu = 220 * Math.pow(10, cam.logZoom);
+    const rawCell = 90 / ppu, logCell = Math.floor(Math.log10(rawCell)), cellStep = Math.pow(10, logCell);
+    const frac = Math.log10(rawCell) - logCell;
+    rulerBar.style.width = `${Math.max(24, Math.min(220, cellStep*ppu))}px`;
+    hudScaleText.textContent = `Grid Cell: ${cellStep.toExponential(1)} • Zoom: ${fmtMag(Math.pow(10, cam.logZoom))}×`;
+
+    const R = 10, cxs = Math.round(cam.targetWorld[0]/cellStep)*cellStep, cys = Math.round(cam.targetWorld[1]/cellStep)*cellStep;
+    ctx.lineWidth = 1;
+    for (let i = -R; i <= R; i++) {
+      const gx = cxs + i*cellStep, gy = cys + i*cellStep;
+      const aX = Math.round(gx/cellStep) % 10 === 0 ? 0.34 : 0.16*(1-0.55*frac);
+      const aY = Math.round(gy/cellStep) % 10 === 0 ? 0.34 : 0.16*(1-0.55*frac);
+      let A = project3DtoScreen([gx, cys - R*cellStep, 0], w, h), B = project3DtoScreen([gx, cys + R*cellStep, 0], w, h);
+      ctx.strokeStyle = `rgba(34,211,238,${aX.toFixed(3)})`; ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+      A = project3DtoScreen([cxs - R*cellStep, gy, 0], w, h); B = project3DtoScreen([cxs + R*cellStep, gy, 0], w, h);
+      ctx.strokeStyle = `rgba(34,211,238,${aY.toFixed(3)})`; ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+    }
+
+    const axisLen = cellStep*6, o = project3DtoScreen([0,0,0], w, h);
+    [{e:[axisLen,0,0], c:'rgba(248,113,113,.75)', l:'e₁'}, {e:[0,axisLen,0], c:'rgba(52,211,153,.75)', l:'e₂'}, {e:[0,0,axisLen], c:'rgba(129,140,248,.85)', l:'e₃⊕e₄'}].forEach(ax => {
+      const E = project3DtoScreen(ax.e, w, h);
+      ctx.strokeStyle = ax.c; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(E.x, E.y); ctx.stroke();
+      ctx.fillStyle = ax.c; ctx.font = '600 11px ui-monospace, monospace'; ctx.fillText(ax.l, E.x+5, E.y+4);
+    });
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(o.x, o.y, 3.5, 0, Math.PI*2); ctx.fill();
+
+    // ---- Orbit ----
+    const N = orbit.length, inFlight = jump.t < 1 && N >= 2;
+    const settledCount = inFlight ? N - 1 : N;
+    const pts = [];
+    for (let i = 0; i < settledCount; i++) pts.push({ s: project3DtoScreen(orbit[i].p3, w, h), hue: hueOf(orbit[i].vec), wd: wDepth(orbit[i].vec, cam.wAngle) });
+    let head = null;
+    if (inFlight) {
+      const hv = currentHeadVec();
+      head = { s: project3DtoScreen(project4Dto3D(hv, cam.wAngle), w, h), hue: hueOf(hv), wd: wDepth(hv, cam.wAngle), p3: project4Dto3D(hv, cam.wAngle) };
+      pts.push(head);
+    }
+    // trail coloured by 4th-axis phase
+    for (let i = 1; i < pts.length; i++) {
+      const t = i / pts.length;
+      ctx.strokeStyle = `hsla(${pts[i].hue.toFixed(0)}, 90%, ${52 + t*14}%, ${0.2 + 0.8*t})`;
+      ctx.lineWidth = 1.2 + t*1.6;
+      ctx.beginPath(); ctx.moveTo(pts[i-1].s.x, pts[i-1].s.y); ctx.lineTo(pts[i].s.x, pts[i].s.y); ctx.stroke();
+    }
+    // nodes
+    for (let i = 0; i < pts.length; i++) {
+      const isFirst = i === 0, isLast = i === pts.length - 1;
+      if (!isFirst && !isLast && pts.length > 120 && i % 2) continue;
+      const p = pts[i], r4 = 1 + 0.5*Math.tanh(p.wd*4);   // marker size ← 4th axis depth
+      if (isFirst) { ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(p.s.x, p.s.y, 5.5, 0, Math.PI*2); ctx.fill(); }
+      else if (!isLast) { ctx.fillStyle = `hsla(${p.hue.toFixed(0)},90%,68%,.8)`; ctx.beginPath(); ctx.arc(p.s.x, p.s.y, 2.4*r4, 0, Math.PI*2); ctx.fill(); }
+    }
+
+    // ---- Current 4D jump: ghost origin, arrow, destination ring, moving head ----
+    if (jump.has) {
+      const fromP = project3DtoScreen(project4Dto3D(jump.fromVec, cam.wAngle), w, h);
+      const toP3 = orbit[N-1].p3, toP = project3DtoScreen(toP3, w, h);
+      const fade = inFlight ? 1 : 0.55 + 0.45*jump.flash;
+      // ghost afterimage at source
+      ctx.strokeStyle = `rgba(251,191,36,${(0.55*fade).toFixed(2)})`; ctx.lineWidth = 1.4; ctx.setLineDash([3,3]);
+      ctx.beginPath(); ctx.arc(fromP.x, fromP.y, 9, 0, Math.PI*2); ctx.stroke();
+      // jump chord arrow
+      ctx.fillStyle = `rgba(251,191,36,${(0.85*fade).toFixed(2)})`; ctx.strokeStyle = `rgba(251,191,36,${(0.7*fade).toFixed(2)})`; ctx.lineWidth = 2.2;
+      ctx.setLineDash([7,5]);
+      const dx = toP.x - fromP.x, dy = toP.y - fromP.y, L = Math.hypot(dx, dy);
+      if (L > 14) { ctx.setLineDash([]); arrow(ctx, fromP.x + dx/L*9, fromP.y + dy/L*9, toP.x - dx/L*10, toP.y - dy/L*10, 10); }
+      ctx.setLineDash([]);
+      // destination target ring
+      ctx.strokeStyle = `rgba(251,191,36,${inFlight ? 0.9 : 0.5})`; ctx.setLineDash([2,3]); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(toP.x, toP.y, 12, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+
+      // head marker (moving or landed)
+      const hp = inFlight ? head : pts[pts.length-1];
+      const hs = hp.s, hp3 = inFlight ? head.p3 : toP3;
+      const shadow = project3DtoScreen([hp3[0], hp3[1], 0], w, h);
+      ctx.setLineDash([4,4]); ctx.strokeStyle = 'rgba(251,191,36,.6)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(hs.x, hs.y); ctx.lineTo(shadow.x, shadow.y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(34,211,238,.45)'; ctx.beginPath(); ctx.arc(shadow.x, shadow.y, 2.6, 0, Math.PI*2); ctx.fill();
+      const r4 = 1 + 0.5*Math.tanh(hp.wd*4);
+      const col = `hsl(${hp.hue.toFixed(0)},95%,62%)`;
+      const halo = 11 + 16*jump.flash;
+      const g = ctx.createRadialGradient(hs.x, hs.y, 2, hs.x, hs.y, halo + 6);
+      g.addColorStop(0, `hsla(${hp.hue.toFixed(0)},95%,65%,.55)`); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hs.x, hs.y, halo + 6, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(hs.x, hs.y, 5.4*r4, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(hs.x, hs.y, 5.4*r4 + 3.5, 0, Math.PI*2); ctx.stroke();
+      // shock ring on landing
+      if (!inFlight && jump.flash > 0.02) {
+        ctx.strokeStyle = `rgba(251,191,36,${(jump.flash*0.7).toFixed(2)})`; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(hs.x, hs.y, 12 + (1-jump.flash)*38, 0, Math.PI*2); ctx.stroke();
+      }
+    } else {
+      const last = pts[pts.length-1];
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(last.s.x, last.s.y, 5.4, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // ---- Jump Inspector: the same jump in the two complex planes (x1,x2) and (x3,x4) ----
+  function drawInspector() {
+    const dpr = window.devicePixelRatio || 1, rect = insp.getBoundingClientRect(), W = rect.width, H = rect.height;
+    if (!W || !H) return;
+    if (insp.width !== Math.round(W*dpr) || insp.height !== Math.round(H*dpr)) { insp.width = Math.round(W*dpr); insp.height = Math.round(H*dpr); }
+    ictx.setTransform(dpr, 0, 0, dpr, 0, 0); ictx.clearRect(0, 0, W, H);
+    const N = orbit.length, trail = orbit.slice(Math.max(0, N-14)).map(p => p.vec);
+    const head = currentHeadVec();
+    const planes = [{ a:0, b:1, title:'ℂ¹: (x₁, x₂)', hueMode:false }, { a:2, b:3, title:'ℂ²: (x₃, x₄)', hueMode:true }];
+    const pw = W/2 - 6;
+    planes.forEach((pl, k) => {
+      const ox = k*(pw + 12), cx = ox + pw/2, cy = H/2 + 6, rad = Math.min(pw, H - 30)/2 - 4;
+      let R = 1e-300;
+      trail.concat([head, jump.fromVec]).forEach(v => { R = Math.max(R, Math.hypot(v[pl.a], v[pl.b])); });
+      R *= 1.15;
+      const px = v => cx + v[pl.a]/R*rad, py = v => cy - v[pl.b]/R*rad;
+      ictx.fillStyle = 'rgba(7,11,20,.7)'; ictx.fillRect(ox, 14, pw, H-14);
+      ictx.strokeStyle = 'rgba(148,163,184,.25)'; ictx.lineWidth = 1;
+      ictx.beginPath(); ictx.moveTo(ox, cy); ictx.lineTo(ox+pw, cy); ictx.moveTo(cx, 14); ictx.lineTo(cx, H); ictx.stroke();
+      [0.5, 1].forEach(f => { ictx.beginPath(); ictx.arc(cx, cy, rad*f/1.0, 0, Math.PI*2); ictx.stroke(); });
+      ictx.fillStyle = '#8fa4c8'; ictx.font = '600 10px ui-monospace, monospace'; ictx.fillText(pl.title, ox+2, 10);
+      ictx.fillText('R=' + R.toExponential(1), ox + pw - 60, 10);
+      // trail
+      for (let i = 1; i < trail.length; i++) {
+        const t = i/trail.length, hue = hueOf(trail[i]);
+        ictx.strokeStyle = pl.hueMode ? `hsla(${hue.toFixed(0)},90%,62%,${0.25+0.6*t})` : `rgba(56,189,248,${0.25+0.6*t})`;
+        ictx.lineWidth = 1.4;
+        ictx.beginPath(); ictx.moveTo(px(trail[i-1]), py(trail[i-1])); ictx.lineTo(px(trail[i]), py(trail[i])); ictx.stroke();
+      }
+      trail.forEach((v, i) => {
+        ictx.fillStyle = pl.hueMode ? `hsl(${hueOf(v).toFixed(0)},90%,62%)` : '#7dd3fc';
+        ictx.beginPath(); ictx.arc(px(v), py(v), 2, 0, Math.PI*2); ictx.fill();
+      });
+      // the jump arrow in this plane
+      if (jump.has) {
+        const a = jump.fromVec, b = jump.toVec;
+        ictx.strokeStyle = 'rgba(251,191,36,.95)'; ictx.fillStyle = 'rgba(251,191,36,.95)'; ictx.lineWidth = 2;
+        const x0 = px(a), y0 = py(a), x1 = px(b), y1 = py(b);
+        if (Math.hypot(x1-x0, y1-y0) > 6) arrow(ictx, x0, y0, x1, y1, 7);
+        ictx.strokeStyle = 'rgba(251,191,36,.6)'; ictx.lineWidth = 1.2; ictx.beginPath(); ictx.arc(x0, y0, 5, 0, Math.PI*2); ictx.stroke();
+      }
+      // moving head
+      const hc = pl.hueMode ? `hsl(${hueOf(head).toFixed(0)},95%,62%)` : '#fbbf24';
+      ictx.fillStyle = hc; ictx.beginPath(); ictx.arc(px(head), py(head), 4.4, 0, Math.PI*2); ictx.fill();
+      ictx.strokeStyle = '#fbbf24'; ictx.lineWidth = 1.6; ictx.beginPath(); ictx.arc(px(head), py(head), 7, 0, Math.PI*2); ictx.stroke();
+    });
+    if (jump.has) {
+      const a = jump.prevVec, b = orbit[N-1].vec;
+      const ph = v => Math.atan2(v[1], v[0]), ph2 = v => Math.atan2(v[3], v[2]);
+      let d1 = (ph(b) - ph(a)) * 180/Math.PI, d2 = (ph2(b) - ph2(a)) * 180/Math.PI;
+      const wrap = d => ((d + 540) % 360) - 180;
+      jumpLine.innerHTML = `rotation Δarg: ℂ¹ <b style="color:#7dd3fc">${wrap(d1).toFixed(1)}°</b> · ℂ² <b style="color:#fbbf24">${wrap(d2).toFixed(1)}°</b> · radial ×${(Math.hypot(b[0],b[1])/Math.max(Math.hypot(a[0],a[1]),1e-300)).toFixed(2)} / ×${(Math.hypot(b[2],b[3])/Math.max(Math.hypot(a[2],a[3]),1e-300)).toFixed(2)}`;
+    }
+  }
+
+  function animate(now) {
+    const dt = Math.min(0.1, (now - lastFrameTime)/1000); lastFrameTime = now;
+    if (autoRun) { stepAccumulator += dt*stepsPerSec; while (stepAccumulator >= 1) { stepOnce(); stepAccumulator -= 1; } }
+    if (jump.t < 1) jump.t = Math.min(1, jump.t + dt/jump.dur);
+    else jump.flash = Math.max(0, jump.flash - dt*1.8);
+    updateCameraSmooth(dt); updateStats(); drawScene(); drawInspector();
+    requestAnimationFrame(animate);
+  }
+
+  function setAutoRun(s) {
+    autoRun = s;
+    if (s) { userOverrodeCamera = false; if (autoZoomEnabled) updateDesiredCameraFromLatest(false); }
+    btnAuto.textContent = s ? '⏸ Pause' : '▶ Auto Run'; hudAutoBtn.textContent = s ? '⏸ Pause' : '▶ Auto';
+    btnAuto.classList.toggle('active', s); hudAutoBtn.classList.toggle('active', s); updateHudStatus();
+  }
+  function setAutoZoom(s) {
+    autoZoomEnabled = s; userOverrodeCamera = false; if (s) updateDesiredCameraFromLatest(false);
+    btnAutoZoom.textContent = s ? '🔭 Auto-Zoom: ON' : '🔭 Auto-Zoom: OFF';
+    hudAutoZoomBtn.textContent = s ? '🔭 Smooth Auto-Zoom' : '🔭 Manual Zoom';
+    btnAutoZoom.classList.toggle('active', s); hudAutoZoomBtn.classList.toggle('active', s); updateHudStatus();
+  }
+  function updateHudStatus() {
+    hudStatus.textContent =
+      autoRun && autoZoomEnabled && !userOverrodeCamera ? 'Auto-Running • Smooth exponential auto-zoom tracking orbit' :
+      autoRun && userOverrodeCamera ? 'Auto-Running • Manual camera override (Center Landing to re-lock)' :
+      autoZoomEnabled ? 'Paused • Smooth auto-zoom armed for next step' : 'Manual camera mode • Scroll for slow infinite zoom';
+  }
+  function toggleFullScreen() {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) (viewportWrap.requestFullscreen || viewportWrap.webkitRequestFullscreen).call(viewportWrap);
+    else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  }
+  document.addEventListener('fullscreenchange', () => {
+    const fs = !!document.fullscreenElement;
+    btnFullScreen.textContent = fs ? '🗗 Exit Full' : '⛶ Full Screen'; hudFullBtn.textContent = fs ? '🗗 Exit' : '⛶ Full';
+  });
+
+  let isDragging = false, lastMouse = { x: 0, y: 0 };
+  canvas.addEventListener('mousedown', e => { isDragging = true; lastMouse = { x: e.clientX, y: e.clientY }; });
+  window.addEventListener('mouseup', () => isDragging = false);
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastMouse.x, dy = e.clientY - lastMouse.y; lastMouse = { x: e.clientX, y: e.clientY };
+    if (e.shiftKey) {
+      userOverrodeCamera = true; updateHudStatus();
+      const sc = 220*Math.pow(10, cam.logZoom), cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      const wx = (-dx*cy - dy*sy)/sc, wy = (dx*sy - dy*cy)/sc;
+      cam.desiredWorld[0] += wx; cam.desiredWorld[1] += wy; cam.targetWorld[0] += wx; cam.targetWorld[1] += wy;
+    } else { cam.yaw += dx*0.0065; cam.pitch = Math.max(-1.45, Math.min(1.45, cam.pitch + dy*0.0065)); }
+  });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault(); userOverrodeCamera = true; updateHudStatus();
+    cam.targetLogZoom = clampLogZoom(cam.targetLogZoom - Math.max(-60, Math.min(60, e.deltaY))*0.0011);
+  }, { passive: false });
+
+  btnStep.addEventListener('click', stepOnce);
+  btnAuto.addEventListener('click', () => setAutoRun(!autoRun)); hudAutoBtn.addEventListener('click', () => setAutoRun(!autoRun));
+  btnAutoZoom.addEventListener('click', () => setAutoZoom(!autoZoomEnabled)); hudAutoZoomBtn.addEventListener('click', () => setAutoZoom(!autoZoomEnabled));
+  btnCenterLanding.addEventListener('click', () => { userOverrodeCamera = false; updateDesiredCameraFromLatest(false); updateHudStatus(); });
+  btnResetView.addEventListener('click', () => { userOverrodeCamera = true; cam.yaw = 0.68; cam.pitch = 0.44; cam.desiredWorld = [0,0,0]; cam.targetLogZoom = 0.35; updateHudStatus(); });
+  btnZoomIn.addEventListener('click', () => { userOverrodeCamera = true; cam.targetLogZoom = clampLogZoom(cam.targetLogZoom + 0.09); updateHudStatus(); });
+  btnZoomOut.addEventListener('click', () => { userOverrodeCamera = true; cam.targetLogZoom = clampLogZoom(cam.targetLogZoom - 0.09); updateHudStatus(); });
+  btnFullScreen.addEventListener('click', toggleFullScreen); hudFullBtn.addEventListener('click', toggleFullScreen);
+  btnClear.addEventListener('click', () => { initOrbit(); updateHudStatus(); });
+  opSelect.addEventListener('change', () => { initOrbit(); updateHudStatus(); });
+  btnJumpAnim.addEventListener('click', () => { jumpAnimOn = !jumpAnimOn; btnJumpAnim.textContent = jumpAnimOn ? 'ON' : 'OFF'; btnJumpAnim.classList.toggle('active', jumpAnimOn); if (!jumpAnimOn) jump.t = 1; });
+  speedSlider.addEventListener('input', () => { stepsPerSec = +speedSlider.value; speedVal.textContent = `${stepsPerSec}/s`; });
+  smoothSlider.addEventListener('input', () => { smoothFactor = +smoothSlider.value/100; smoothVal.textContent = smoothFactor.toFixed(2); });
+  wRotSlider.addEventListener('input', () => {
+    cam.wAngle = +wRotSlider.value/100; wRotVal.textContent = cam.wAngle.toFixed(2);
+    for (const p of orbit) p.p3 = project4Dto3D(p.vec, cam.wAngle);
+    if (autoZoomEnabled && !userOverrodeCamera) updateDesiredCameraFromLatest(false);
+  });
+
+  initOrbit(); updateStats();
+  requestAnimationFrame(animate);
+})();
+</script>
+<script>
+(() => {
+
+    // Complex arithmetic helpers
+    function cAdd(a, b) { return { re: a.re + b.re, im: a.im + b.im }; }
+    function cMul(a, b) { return { re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re }; }
+    function cScale(a, s) { return { re: a.re * s, im: a.im * s }; }
+    function cAbs(a) { return Math.hypot(a.re, a.im); }
+    function cArgDeg(a) {
+      if (cAbs(a) < 1e-12) return 0;
+      return (Math.atan2(a.im, a.re) * 180) / Math.PI;
+    }
+
+    // Parse comma-separated complex numbers
+    function parseComplexList(str, targetLen) {
+      const parts = str.split(",").map(s => s.trim()).filter(s => s.length > 0);
+      if (parts.length === 0) return null;
+      const result = Array.from({ length: targetLen }, () => ({ re: 0, im: 0 }));
+
+      for (let idx = 0; idx < Math.min(parts.length, targetLen); idx++) {
+        let token = parts[idx].replace(/\s+/g, "");
+        if (token === "i" || token === "+i") {
+          result[idx] = { re: 0, im: 1 };
+          continue;
+        }
+        if (token === "-i") {
+          result[idx] = { re: 0, im: -1 };
+          continue;
+        }
+        // Match pure real
+        if (/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(token)) {
+          result[idx] = { re: parseFloat(token), im: 0 };
+          continue;
+        }
+        // Match pure imaginary
+        if (/^[+-]?(\d+(\.\d*)?|\.\d+)i$/.test(token)) {
+          result[idx] = { re: 0, im: parseFloat(token.slice(0, -1)) };
+          continue;
+        }
+        // Match a+bi or a-bi
+        const m = token.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))([+-](?:\d+(?:\.\d*)?|\.\d+)?)i$/);
+        if (m) {
+          const re = parseFloat(m[1]);
+          let imStr = m[2];
+          if (imStr === "+") imStr = "1";
+          if (imStr === "-") imStr = "-1";
+          result[idx] = { re, im: parseFloat(imStr) };
+          continue;
+        }
+        return null;
+      }
+      return result;
+    }
+
+    let state = {
+      K: 3,
+      step: 0,
+      vec: [],
+      history: [],
+      trackedSlot: 0,
+      customParsed: null,
+      timer: null
+    };
+
+    function getDimension() {
+      return Math.pow(2, state.K);
+    }
+
+    function updateSlotDropdown() {
+      const N = getDimension();
+      const slotSelect = document.getElementById("slotSelect");
+      const prev = Math.min(state.trackedSlot, N - 1);
+      slotSelect.innerHTML = "";
+      for (let i = 0; i < N; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `Track Slot ${i} (x_${i + 1})`;
+        slotSelect.appendChild(opt);
+      }
+      slotSelect.value = prev;
+      state.trackedSlot = prev;
+    }
+
+    function buildInitialVector() {
+      const N = getDimension();
+      const type = document.getElementById("vecSelect").value;
+      const v = Array.from({ length: N }, () => ({ re: 0, im: 0 }));
+
+      if (type === "custom" && state.customParsed) {
+        for (let i = 0; i < Math.min(N, state.customParsed.length); i++) {
+          v[i] = { ...state.customParsed[i] };
+        }
+        return v;
+      }
+
+      if (type === "impulse") {
+        v[0] = { re: 1, im: 0 };
+      } else if (type === "late") {
+        v[Math.min(2, N - 1)] = { re: 1, im: 0 };
+      } else if (type === "decay") {
+        for (let i = 0; i < N; i++) v[i] = { re: 1 / (i + 1), im: 0 };
+      } else if (type === "complex") {
+        v[0] = { re: 1, im: 0 };
+        if (N > 1) v[1] = { re: 0, im: 1 };
+      }
+      return v;
+    }
+
+    function applyOperatorStep(vec) {
+      const N = vec.length;
+      const op = document.getElementById("lessonOpSelect").value;
+      const y = vec.map(c => ({ re: c.re, im: c.im }));
+
+      if (op === "rightShift") {
+        const out = Array.from({ length: N }, () => ({ re: 0, im: 0 }));
+        for (let i = 1; i < N; i++) out[i] = { ...vec[i - 1] };
+        return out;
+      }
+
+      if (op === "diagonal") {
+        return vec.map((c, idx) => {
+          const angle = (idx + 1) * 0.45;
+          const weight = 0.92;
+          const rot = { re: weight * Math.cos(angle), im: weight * Math.sin(angle) };
+          return cMul(c, rot);
+        });
+      }
+
+      for (let m = 1; m <= state.K; m++) {
+        const B = Math.pow(2, m - 1);
+        const G = 2 * B;
+        const eps = Math.pow(2, -m * m);
+        const theta = Math.PI / Math.pow(2, m);
+        const phase = { re: Math.cos(theta), im: Math.sin(theta) };
+
+        for (let start = 0; start < N; start += G) {
+          if (m === 1) {
+            const temp = { ...y[start] };
+            y[start] = { re: 0, im: 0 };
+            y[start + 1] = temp;
+          } else {
+            const endA = { ...y[start + B - 1] };
+            const endB = { ...y[start + 2 * B - 1] };
+
+            const fwd = cScale(endA, 1 - eps);
+            y[start + B] = cAdd(y[start + B], fwd);
+
+            const back = cScale(cMul(phase, endB), eps);
+            y[start] = cAdd(y[start], back);
+          }
+        }
+      }
+      return y;
+    }
+
+    function drawComplexTrajectory() {
+      const canvas = document.getElementById("complexCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Extract trajectory points for tracked slot
+      const pts = state.history.map(stepVec => stepVec[state.trackedSlot] || { re: 0, im: 0 });
+      let maxR = 0.05;
+      for (const p of pts) {
+        const r = Math.max(Math.abs(p.re), Math.abs(p.im));
+        if (r > maxR) maxR = r;
+      }
+      const scale = (Math.min(w, h) * 0.4) / maxR;
+
+      // Grid circle & axes
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR * scale, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#334155";
+      ctx.beginPath();
+      ctx.moveTo(10, cy); ctx.lineTo(w - 10, cy);
+      ctx.moveTo(cx, 10); ctx.lineTo(cx, h - 10);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = "#64748b";
+      ctx.font = "11px monospace";
+      ctx.fillText("Re", w - 24, cy - 6);
+      ctx.fillText("Im", cx + 6, 18);
+      ctx.fillText(`scale: ±${maxR.toFixed(3)}`, 8, h - 8);
+
+      if (pts.length === 0) return;
+
+      // Draw trajectory lines
+      if (pts.length > 1) {
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+        ctx.lineWidth = 1.75;
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          const px = cx + p.re * scale;
+          const py = cy - p.im * scale;
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      }
+
+      // Draw historical points
+      pts.forEach((p, idx) => {
+        const px = cx + p.re * scale;
+        const py = cy - p.im * scale;
+        const isLast = idx === pts.length - 1;
+        ctx.fillStyle = isLast ? "#34d399" : (idx === 0 ? "#fbbf24" : "#a855f7");
+        ctx.beginPath();
+        ctx.arc(px, py, isLast ? 5 : 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const cur = pts[pts.length - 1];
+      document.getElementById("canvasCaption").textContent =
+        `Slot ${state.trackedSlot} at n=${state.step}: ${cur.re.toFixed(4)} ${cur.im >= 0 ? "+" : "-"} ${Math.abs(cur.im).toFixed(4)}i`;
+    }
+
+    function render() {
+      const N = state.vec.length;
+      const barsEl = document.getElementById("barsContainer");
+      const tbody = document.getElementById("coordTableBody");
+      barsEl.innerHTML = "";
+      tbody.innerHTML = "";
+
+      let sumSq = 0;
+      let active = 0;
+      let leadingZeros = 0;
+      let foundNonZero = false;
+      let maxMag = 0.0001;
+
+      state.vec.forEach(c => {
+        const m = cAbs(c);
+        if (m > maxMag) maxMag = m;
+        sumSq += m * m;
+        if (m > 1e-5) {
+          active++;
+          foundNonZero = true;
+        } else if (!foundNonZero) {
+          leadingZeros++;
+        }
+      });
+
+      const norm = Math.sqrt(sumSq);
+      document.getElementById("stepCount").textContent = state.step;
+      document.getElementById("normVal").textContent = norm.toFixed(4);
+      document.getElementById("energyVal").textContent = (norm * norm).toFixed(4);
+      if (state.history.length > 1) {
+        const pv = state.history[state.history.length - 2];
+        let ps = 0; pv.forEach(c => { ps += cAbs(c) ** 2; });
+        const pn = Math.sqrt(ps);
+        document.getElementById("gainVal").textContent = pn > 1e-12 ? (norm / pn).toFixed(4) : "—";
+      } else document.getElementById("gainVal").textContent = "—";
+      document.getElementById("activeCount").textContent = `${active} / ${N}`;
+      document.getElementById("leadingZeros").textContent = leadingZeros;
+
+      state.vec.forEach((c, i) => {
+        const mag = cAbs(c);
+        const pct = Math.min(100, (mag / Math.max(1, maxMag)) * 100);
+
+        let color = "#38bdf8";
+        if (Math.abs(c.im) > 1e-5) color = "#a855f7";
+        else if (c.re < -1e-5) color = "#f87171";
+
+        const col = document.createElement("div");
+        col.className = "bar-col";
+        col.innerHTML = `
+          <div class="bar-fill" style="height: ${pct}%; background-color: ${color};"></div>
+          <div class="bar-label">x${i + 1}</div>
+        `;
+        barsEl.appendChild(col);
+
+        const sign = c.im >= 0 ? "+" : "-";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="mono">${i} (x_${i + 1})</td>
+          <td class="mono">${c.re.toFixed(4)} ${sign} ${Math.abs(c.im).toFixed(4)}i</td>
+          <td class="mono">${mag.toFixed(4)}</td>
+          <td class="mono">${cArgDeg(c).toFixed(1)}°</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const banner = document.getElementById("statusBanner");
+      const op = document.getElementById("lessonOpSelect").value;
+      if (op === "rightShift") {
+        banner.className = "status-banner trapped";
+        banner.innerHTML = `<strong>Trapped in Tail Subspace:</strong> Leading zeros = ${leadingZeros}. Every step pushes energy forward and leaves zero entries behind, keeping the vector trapped inside smaller tail subspaces.`;
+      } else if (op === "diagonal") {
+        banner.className = "status-banner trapped";
+        banner.innerHTML = `<strong>Trapped in Coordinate Lines:</strong> Coordinates never mix with neighbors. Each slot simply rotates in place, leaving every single coordinate axis as a 1D invariant subspace.`;
+      } else {
+        banner.className = "status-banner mixing";
+        banner.innerHTML = `<strong>Cross-Block Mixing &amp; Phase Rotation:</strong> Forward bridges push energy into deeper slots while complex backward nudges (ε·e^{iθ}) pull energy back to Slot 0 with a rotated angle—preventing closed loops.`;
+      }
+
+      drawComplexTrajectory();
+    }
+
+    function resetSim() {
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+        document.getElementById("autoBtn").textContent = "Auto-Play Orbit";
+      }
+      state.K = parseInt(document.getElementById("depthSelect").value, 10);
+      updateSlotDropdown();
+      state.step = 0;
+      state.vec = buildInitialVector();
+      state.history = [state.vec.map(c => ({ ...c }))];
+      render();
+    }
+
+    function stepForward() {
+      state.vec = applyOperatorStep(state.vec);
+      state.step += 1;
+      state.history.push(state.vec.map(c => ({ ...c })));
+      if (state.history.length > 60) state.history.shift();
+      render();
+    }
+
+    document.getElementById("stepBtn").addEventListener("click", stepForward);
+    document.getElementById("resetBtn").addEventListener("click", resetSim);
+    document.getElementById("lessonOpSelect").addEventListener("change", resetSim);
+    document.getElementById("vecSelect").addEventListener("change", () => {
+      const val = document.getElementById("vecSelect").value;
+      if (val !== "custom") {
+        document.getElementById("customError").style.display = "none";
+      }
+      resetSim();
+    });
+    document.getElementById("depthSelect").addEventListener("change", resetSim);
+
+    document.getElementById("slotSelect").addEventListener("change", (e) => {
+      state.trackedSlot = parseInt(e.target.value, 10);
+      drawComplexTrajectory();
+    });
+
+    document.getElementById("applyCustomBtn").addEventListener("click", () => {
+      const raw = document.getElementById("customVecInput").value;
+      const parsed = parseComplexList(raw, 16);
+      const errEl = document.getElementById("customError");
+      if (!parsed) {
+        errEl.style.display = "block";
+        return;
+      }
+      errEl.style.display = "none";
+      state.customParsed = parsed;
+      document.getElementById("vecSelect").value = "custom";
+      resetSim();
+    });
+
+    document.getElementById("autoBtn").addEventListener("click", (e) => {
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+        e.target.textContent = "Auto-Play Orbit";
+      } else {
+        e.target.textContent = "Pause Orbit";
+        state.timer = setInterval(stepForward, 650);
+      }
+    });
+
+    resetSim();
+  
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const mode = $('fdnMode'), gS = $('fdnG'), gV = $('fdnGVal'), ro = $('fdnReadout');
+  const H = [[1,1,1,1],[1,-1,1,-1],[1,1,-1,-1],[1,-1,-1,1]].map(r => r.map(v => v / 2));
+  const I = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+  function sim(d, T, g, A, keepOut) {
+    const n = d.length, x = d.map(() => new Float64Array(T + 1)), out = keepOut ? new Float32Array(T + 1) : null;
+    const E = d.map(() => new Float64Array(T + 1));
+    for (let t = 0; t <= T; t++) {
+      const o = d.map((dl, i) => t - dl >= 0 ? x[i][t - dl] : 0);
+      if (out) out[t] = o.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < n; i++) {
+        let s = 0; for (let j = 0; j < n; j++) s += A[i][j] * o[j];
+        x[i][t] = g * s + (t === 0 && i === 0 ? 1 : 0);
+      }
+      for (let i = 0; i < n; i++) { let e = 0; for (let s = Math.max(0, t - d[i] + 1); s <= t; s++) e += x[i][s] ** 2; E[i][t] = e; }
+    }
+    return { E, out };
+  }
+  const colors = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6'];
+  function fit(c) { const r = devicePixelRatio || 1, b = c.getBoundingClientRect(); c.width = b.width * r; c.height = b.height * r; const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); return [x, b.width, b.height]; }
+  function draw() {
+    const g = +gS.value, A = mode.value === 'mixed' ? H : I; gV.textContent = g.toFixed(2);
+    const d = [5, 8, 11, 14], T = 260, { E, out } = sim(d, T, g, A, true);
+    // echoes
+    let [c, w, h] = fit($('fdnEcho')); c.clearRect(0, 0, w, h);
+    c.strokeStyle = '#263554'; c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
+    let peak = 1e-9; out.forEach(v => peak = Math.max(peak, Math.abs(v)));
+    c.strokeStyle = '#7dd3fc'; c.lineWidth = 1.2;
+    out.forEach((v, t) => { if (Math.abs(v) < 1e-9) return; const x = t / T * w; c.beginPath(); c.moveTo(x, h / 2); c.lineTo(x, h / 2 - v / peak * (h / 2 - 8)); c.stroke(); });
+    let nz = 0; out.forEach(v => { if (Math.abs(v) > 1e-6) nz++; });
+    // energy dB
+    [c, w, h] = fit($('fdnEnergy')); c.clearRect(0, 0, w, h);
+    const floor = -60, y = e => h - 6 - Math.max(0, (10 * Math.log10(Math.max(e, 1e-12)) - floor) / -floor) * (h - 14);
+    c.strokeStyle = '#263554'; [0, -20, -40].forEach(db => { const yy = y(10 ** (db / 10)); c.beginPath(); c.moveTo(0, yy); c.lineTo(w, yy); c.stroke(); c.fillStyle = '#64748b'; c.font = '10px monospace'; c.fillText(db + ' dB', 4, yy - 2); });
+    E.forEach((arr, i) => { c.strokeStyle = colors[i]; c.lineWidth = 1.5; c.beginPath(); arr.forEach((e, t) => { const px = t / T * w; t ? c.lineTo(px, y(e)) : c.moveTo(px, y(e)); }); c.stroke(); });
+    c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath();
+    for (let t = 0; t <= T; t++) { const e = E.reduce((a, r) => a + r[t], 0), px = t / T * w; t ? c.lineTo(px, y(e)) : c.moveTo(px, y(e)); } c.stroke();
+    const tot = E.reduce((a, r) => a + r[T], 0), act = E.filter(r => r[T] > 0.01 * Math.max(tot, 1e-12)).length;
+    ro.textContent = `energy after ${T} ticks: ${tot.toFixed(4)} · channels carrying >1%: ${act}/4 · non-zero echoes: ${nz}`;
+  }
+  mode.addEventListener('change', draw); gS.addEventListener('input', draw); addEventListener('resize', draw);
+  // audible version: same network, real delay lengths (samples @ 44.1 kHz)
+  let ac = null;
+  $('fdnHear').addEventListener('click', () => {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const sr = ac.sampleRate, k = sr / 44100, d = [1031, 1327, 1523, 1747].map(v => Math.round(v * k));
+    const T = Math.round(sr * 3), { out } = sim(d, T, +gS.value, mode.value === 'mixed' ? H : I, true);
+    let pk = 1e-9; out.forEach(v => pk = Math.max(pk, Math.abs(v)));
+    const buf = ac.createBuffer(1, T + 1, sr), ch = buf.getChannelData(0), fade = Math.round(sr * 0.3);
+    for (let t = 0; t <= T; t++) ch[t] = out[t] / pk * 0.8 * (t > T - fade ? (T - t) / fade : 1);
+    const s = ac.createBufferSource(); s.buffer = buf; s.connect(ac.destination); s.start();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
