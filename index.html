@@ -21,22 +21,27 @@ h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:700;line-height:1
 .seg{margin-inline-start:auto;display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .seg button{border:0;min-height:38px;padding:0 13px;background:var(--bg);color:var(--ink);font:500 14px Inter;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-bottom:clamp(20px,3vw,34px)}
-.intro h1{font-size:clamp(30px,4.2vw,52px)}
-.intro p{color:var(--mute);margin:.5em 0 0;max-width:60ch}
-.colhead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:2px solid var(--ink);margin-bottom:clamp(18px,3vw,30px)}
-.colhead span{font:600 14px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--cy)}
-.topic{margin-bottom:clamp(28px,4vw,52px)}
-.tlabel{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:600 13px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.tlabel::after{content:"";flex:1;height:1px;background:var(--line)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px)}
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,32px);margin:clamp(10px,4vw,40px) 0}
+.lang button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:clamp(22px,3vw,36px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;cursor:pointer;transition:border-color .15s,transform .15s}
+.lang button:hover,.lang button:focus-visible{border-color:var(--cy);transform:translateY(-2px);outline:none}
+.lang .big{font:700 clamp(30px,4.5vw,54px)/1.05 "STIX Two Text",Georgia,serif}
+.lang .sub{color:var(--mute);font-size:15px}
+.lang .go{margin-top:8px}
+.tnames{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tnames li{display:grid;grid-template-columns:auto 1fr 1fr;gap:clamp(10px,2vw,28px);align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.tnames .n{font:600 13px Inter;color:var(--cy);letter-spacing:.06em}
+.tnames .t{font:600 clamp(17px,1.8vw,21px)/1.25 "STIX Two Text",serif}
+.sect{font:600 13px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;min-height:38px;padding:0 13px;font:500 14px Inter;cursor:pointer;margin-bottom:clamp(16px,3vw,28px)}
+.back:hover{border-color:var(--cy)}
+.lhead{font-size:clamp(30px,4.2vw,52px);margin-bottom:clamp(18px,3vw,30px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:clamp(16px,3vw,32px)}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
 .card:hover,.card:focus-visible{border-color:var(--cy);transform:translateY(-2px);outline:none}
 .thumb{aspect-ratio:16/7;background:#05070d;border-bottom:1px solid var(--line)}
 .thumb svg{width:100%;height:100%;display:block}
 .body{padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;flex:1}
 .card h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:.35em}
-.card.hy h3{font-family:"STIX Two Text",serif}
 .card p{color:var(--mute);font-size:15.5px;margin:.1em 0 0;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .tag{font-size:12.5px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
@@ -44,25 +49,51 @@ h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:700;line-height:1
 .go::after{content:" →"}
 footer{margin-top:clamp(20px,4vw,44px);padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 footer a{color:var(--cy);text-decoration:none}
-@media(max-width:800px){.intro,.pair,.colhead{grid-template-columns:1fr}.colhead span:nth-child(2){display:none}}
+
+/* ---- cosmic background ---- */
+body[data-mode=light]{--bg:#eef0f6;--card:rgba(255,255,255,.72);--panel:rgba(241,242,245,.8)}
+body[data-mode=dark]{--bg:#04050b;--card:rgba(14,16,26,.62);--panel:rgba(30,33,46,.7)}
+#cosmos{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;pointer-events:none}
+.wrap{position:relative;z-index:1}
+.card,.lang button,.tnames,.back,.seg{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+.lang button,.card{box-shadow:0 10px 40px -18px rgba(67,211,224,.35)}
+.lang button:hover,.card:hover{box-shadow:0 14px 60px -14px rgba(255,79,154,.45)}
+.tnames{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 20px}
+.tnames li:last-child{border-bottom:0}
+.seg button,.back{background:transparent}
+.hero{text-align:center;padding:clamp(24px,7vh,90px) 0 clamp(10px,3vh,30px)}
+.hero h1{font-size:clamp(40px,7vw,96px);font-style:italic;letter-spacing:-.01em;background:linear-gradient(100deg,var(--cy),#a78bfa 45%,var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(67,211,224,.25))}
+.hero .eq{margin-top:14px;font:italic 500 clamp(17px,2vw,22px) "STIX Two Text",serif;color:var(--mute);letter-spacing:.04em}
+.top b{opacity:.9}
+[hidden]{display:none!important}
+@media(max-width:700px){.lang{grid-template-columns:1fr}.tnames li{grid-template-columns:auto 1fr}.tnames li .t+.t{grid-column:2}}
 </style>
 </head>
-<body data-mode="light">
+<body data-mode="dark">
+<script>try{document.body.dataset.mode=localStorage.getItem("edd-mode")||"dark"}catch(e){document.body.dataset.mode="dark"}</script>
+<canvas id="cosmos" aria-hidden="true"></canvas>
 <div class="wrap">
  <div class="top"><span class="mark">ζ</span><b>Learning math with Edd</b>
   <div class="seg" role="group" aria-label="Theme"><button id="thL" aria-pressed="true">Light</button><button id="thD" aria-pressed="false">Dark</button></div>
  </div>
 
- <div class="intro">
-  <div><h1>Interactive math lessons</h1><p>A growing collection of live, hands-on lessons. Every figure is interactive and every number is computed in your browser.</p></div>
-  <div><h1 style="font-family:'STIX Two Text',serif">Ինտերակտիվ մաթեմատիկայի դասեր</h1><p>Աճող հավաքածու կենդանի, գործնական դասերի։ Ամեն պատկեր ինտերակտիվ է, ամեն թիվ հաշվվում է քո բրաուզերում։</p></div>
- </div>
+ <section id="home">
+  <div class="hero"><h1>Learning math with Edd</h1><div class="eq">e<sup>iπ</sup> + 1 = 0 &nbsp;·&nbsp; ζ(s) = Σ n<sup>−s</sup> &nbsp;·&nbsp; ∮ f(z) dz = 2πi Σ Res</div></div>
+  <div class="lang">
+   <button data-l="en" lang="en"><span class="big">English</span><span class="sub">Interactive math lessons</span><span class="go">Choose</span></button>
+   <button data-l="hy" lang="hy"><span class="big">Հայերեն</span><span class="sub">Մաթեմատիկայի ինտերակտիվ դասեր</span><span class="go">Ընտրել</span></button>
+  </div>
+  <p class="sect">Topics · Թեմաներ</p>
+  <ul class="tnames" id="tnames"></ul>
+ </section>
 
- <div class="colhead"><span>English</span><span>Հայերեն</span></div>
- <div id="list"></div>
+ <section id="lessons" hidden>
+  <button class="back" id="back">← <span id="backTxt"></span></button>
+  <h1 class="lhead" id="lhead"></h1>
+  <div class="grid" id="list"></div>
+ </section>
 
  <footer>
-  <span>Built with interactive lessons computed live in the browser.</span>
   <a href="https://github.com/emarukyan/learning-math-with-edd">Source on GitHub</a>
  </footer>
 </div>
@@ -98,16 +129,101 @@ const topics=[
   en:{title:'Riemann zeta — a lesson',href:'Riemann%20zeta_%20a%20lesson-english.html',text:'Ten steps from "a complex number is a point" to why the zeros sit on Re s = ½, with worked examples and exercises.',tags:['Euler\'s formula','Euler product','the zeros','2026 research'],go:'Open the lesson'},
   hy:{title:'Ռիմանի զետա ֆունկցիա՝ դաս',href:'%D5%8C%D5%AB%D5%B4%D5%A1%D5%B6%D5%AB%20%D5%A6%D5%A5%D5%BF%D5%A1%20%D6%86%D5%B8%D6%82%D5%B6%D5%AF%D6%81%D5%AB%D5%A1%D5%9D%20%D5%A4%D5%A1%D5%BD.html',text:'Տասը քայլ՝ «կոմպլեքս թիվը կետ է»-ից մինչև թե ինչու են զրոները նստում Re s = ½-ի վրա՝ հաշված օրինակներով և վարժություններով։',tags:['Էյլերի բանաձև','Էյլերի արտադրյալ','զրոները','2026 հետազոտություն'],go:'Բացել դասը'}},
  {id:'isp',thumb:invThumb,
-  en:{title:'The Invariant Subspace Problem on ℓ²',href:'invariant_subspace_l2_complete-v9.html',text:'A story-first tour of the open problem, a zoomable 4D hyperorbit studio with animated jumps, a live reverb and feedback-delay demo, and energy explained as a podcast.',tags:['Hilbert space ℓ²','4D orbit','reverb','energy'],go:'Open the studio'},
+  en:{title:'The Invariant Subspace Problem on ℓ²',href:'invariant_subspace_l2_complete-v8.html',text:'A story-first tour of the open problem, a zoomable 4D hyperorbit studio with animated jumps, a live reverb and feedback-delay demo, and energy explained as a podcast.',tags:['Hilbert space ℓ²','4D orbit','reverb','energy'],go:'Open the studio'},
   hy:{title:'Ինվարիանտ ենթատարածության խնդիրը ℓ²-ում',href:'invariant_subspace_l2_complete-v9-hy.html',text:'Պատմություն-նախ ճանապարհորդություն բաց խնդրի շուրջ՝ մեծացվող 4D հիպերուղեծրի ստուդիա անիմացված թռիչքներով, ռևերբի և հետադարձ ուշացումների կենդանի օրինակ, և էներգիան՝ որպես փոդքասթ։',tags:['Հիլբերտի տարածություն ℓ²','4D ուղեծիր','ռևերբ','էներգիա'],go:'Բացել ստուդիան'}}
 ];
-const card=(t,l,c)=>`<a class="card ${l}" href="${c.href}" lang="${l}"><div class="thumb">${t.thumb()}</div><div class="body"><h3>${c.title}</h3><p>${c.text}</p><div class="tags">${c.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div><div class="go">${c.go}</div></div></a>`;
-document.getElementById('list').innerHTML=topics.map((t,i)=>`<section class="topic"><div class="tlabel">Topic ${i+1} · Թեմա ${i+1}</div><div class="pair">${card(t,'en',t.en)}${card(t,'hy',t.hy)}</div></section>`).join('');
+const UI={en:{h:'Interactive math lessons',back:'Language'},hy:{h:'Մաթեմատիկայի ինտերակտիվ դասեր',back:'Լեզու'}};
+const $=id=>document.getElementById(id);
+$('tnames').innerHTML=topics.map((t,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t" lang="en">${t.en.title}</span><span class="t" lang="hy">${t.hy.title}</span></li>`).join('');
+const card=(t,l,c)=>`<a class="card" href="${c.href}" lang="${l}"><div class="thumb">${t.thumb()}</div><div class="body"><h3>${c.title}</h3><p>${c.text}</p><div class="tags">${c.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div><div class="go">${c.go}</div></div></a>`;
+function route(){
+  const l=location.hash.slice(1);
+  const ok=l==='en'||l==='hy';
+  $('home').hidden=ok;$('lessons').hidden=!ok;
+  document.documentElement.lang=ok?l:'en';
+  if(!ok)return;
+  $('lhead').textContent=UI[l].h;$('backTxt').textContent=UI[l].back;
+  $('list').innerHTML=topics.map(t=>card(t,l,t[l])).join('');
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.l});
+$('back').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);route()};
+window.addEventListener('hashchange',route);route();
 
-{const b=document.body,L=document.getElementById('thL'),D=document.getElementById('thD');
- let m='light';try{m=localStorage.getItem('edd-mode')||'light'}catch(e){}
+// ---- cosmos: starfield, orbits, Lorenz attractor, drifting symbols ----
+(()=>{
+const cv=document.getElementById('cosmos'),cx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,D,stars=[],syms=[],mx=0,my=0,tmx=0,tmy=0;
+const SY=['∫','∑','∂','∞','π','ζ','∇','ℵ₀','∮','⊗','ℂ','ℝ','ℓ²','Δ','λ','∀','∃','⊕','√','φ','ψ','Γ','ε','≅','↦','∈','e^{iθ}','ħ','Ω','∧','⟨x,y⟩','dx','f∘g','∏','ℍ','𝔼','σ'];
+const lor=[];{let x=.1,y=0,z=0;for(let i=0;i<9000;i++){const dt=.006,dx=10*(y-x),dy=x*(28-z)-y,dz=x*y-8/3*z;x+=dx*dt;y+=dy*dt;z+=dz*dt;if(i>200)lor.push([x,y,z-25])}}
+const orbits=[
+ {a:.34,b:.13,rot:-.35,sp:.00021,n:3,hue:188},
+ {a:.46,b:.2,rot:.5,sp:-.00013,n:2,hue:330},
+ {a:.25,b:.24,rot:0,sp:.00034,n:4,hue:262},
+ {a:.58,b:.07,rot:.15,sp:.00009,n:1,hue:45}
+];
+function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+ stars=Array.from({length:Math.round(W*H/2600)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,z:Math.random()}));
+ syms=Array.from({length:Math.round(Math.max(14,W/70))},()=>({s:SY[Math.random()*SY.length|0],x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*.9,vx:(Math.random()-.5)*.08,vy:-.03-Math.random()*.1,rot:(Math.random()-.5)*.6,vr:(Math.random()-.5)*.0006,h:[188,330,262,45][Math.random()*4|0]}));}
+addEventListener('resize',size);size();
+addEventListener('pointermove',e=>{tmx=e.clientX/W-.5;tmy=e.clientY/H-.5});
+function frame(t){
+ const dark=document.body.dataset.mode==='dark';
+ mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;
+ // background
+ const g=cx.createRadialGradient(W*.5,H*.35,0,W*.5,H*.5,Math.max(W,H)*.85);
+ if(dark){g.addColorStop(0,'#0f1230');g.addColorStop(.45,'#070919');g.addColorStop(1,'#020308')}
+ else{g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#eef0f8');g.addColorStop(1,'#dfe3f0')}
+ cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ // nebulae
+ cx.globalCompositeOperation=dark?'lighter':'multiply';
+ [[.2,.25,188],[.82,.7,330],[.65,.15,262]].forEach(([a,b,h],i)=>{const r=Math.max(W,H)*.45,x=W*a+Math.sin(t*.00007+i)*60,y=H*b+Math.cos(t*.00005+i)*50;
+  const n=cx.createRadialGradient(x,y,0,x,y,r);n.addColorStop(0,`hsla(${h},90%,${dark?55:80}%,${dark?.13:.18})`);n.addColorStop(1,'hsla(0,0%,0%,0)');cx.fillStyle=n;cx.fillRect(0,0,W,H)});
+ cx.globalCompositeOperation='source-over';
+ // stars
+ if(dark)for(const s of stars){const a=.35+.65*Math.abs(Math.sin(t*.0012*(.4+s.z)+s.p));cx.fillStyle=`rgba(230,235,255,${a*(.4+s.z*.6)})`;cx.beginPath();cx.arc(s.x-mx*20*s.z,s.y-my*20*s.z,s.r,0,6.283);cx.fill()}
+ // Lorenz attractor, slowly rotating
+ const C=W/2-mx*40,M=H*.52-my*30,sc=Math.min(W,H)/62,th=t*.00012;const c=Math.cos(th),sn=Math.sin(th);
+ cx.lineWidth=1;cx.beginPath();
+ for(let i=0;i<lor.length;i+=2){const[x,y,z]=lor[i];const X=x*c-y*sn,Y=z;const px=C+X*sc,py=M-Y*sc;i?cx.lineTo(px,py):cx.moveTo(px,py)}
+ const lg=cx.createLinearGradient(C-25*sc,0,C+25*sc,0);lg.addColorStop(0,`hsla(188,90%,60%,${dark?.22:.25})`);lg.addColorStop(1,`hsla(330,90%,60%,${dark?.22:.25})`);cx.strokeStyle=lg;cx.stroke();
+ // orbit systems
+ const R=Math.min(W,H),ox=W/2-mx*60,oy=H*.5-my*45;
+ cx.save();cx.translate(ox,oy);
+ const core=cx.createRadialGradient(0,0,0,0,0,R*.06);core.addColorStop(0,dark?'rgba(255,240,210,.9)':'rgba(255,190,90,.7)');core.addColorStop(.3,'rgba(255,170,80,.35)');core.addColorStop(1,'rgba(255,120,60,0)');
+ cx.fillStyle=core;cx.beginPath();cx.arc(0,0,R*.06,0,6.283);cx.fill();
+ orbits.forEach((o,k)=>{const a=o.a*R,b=o.b*R,rot=o.rot+Math.sin(t*.00004+k)*.15;
+  cx.save();cx.rotate(rot);
+  cx.setLineDash(k%2?[2,7]:[]);cx.strokeStyle=`hsla(${o.hue},85%,${dark?65:45}%,${dark?.28:.35})`;cx.lineWidth=1;cx.beginPath();cx.ellipse(0,0,a,b,0,0,6.283);cx.stroke();cx.setLineDash([]);
+  for(let j=0;j<o.n;j++){const ph=t*o.sp+j*6.283/o.n+k;
+   for(let q=0;q<26;q++){const pp=ph-q*.018*Math.sign(o.sp);cx.fillStyle=`hsla(${o.hue},95%,${dark?65:50}%,${(1-q/26)*.5})`;cx.beginPath();cx.arc(a*Math.cos(pp),b*Math.sin(pp),2.6*(1-q/26)+.4,0,6.283);cx.fill()}
+   const x=a*Math.cos(ph),y=b*Math.sin(ph),gl=cx.createRadialGradient(x,y,0,x,y,14);gl.addColorStop(0,`hsla(${o.hue},100%,75%,1)`);gl.addColorStop(1,`hsla(${o.hue},100%,60%,0)`);cx.fillStyle=gl;cx.beginPath();cx.arc(x,y,14,0,6.283);cx.fill()}
+  cx.restore()});
+ cx.restore();
+ // epicycle rosette (Fourier) in a corner
+ cx.save();cx.translate(W*.86-mx*30,H*.2-my*25);const rr=Math.min(W,H)*.09;cx.strokeStyle=`hsla(45,90%,${dark?65:45}%,${dark?.3:.4})`;cx.lineWidth=1;cx.beginPath();
+ for(let u=0;u<=6.283*1.001;u+=.01){const x=rr*(Math.cos(u)+.5*Math.cos(7*u+t*.0004)+.22*Math.cos(-17*u)),y=rr*(Math.sin(u)+.5*Math.sin(7*u+t*.0004)+.22*Math.sin(-17*u));u?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();cx.restore();
+ // drifting symbols
+ cx.textAlign='center';cx.textBaseline='middle';
+ for(const m of syms){if(!reduce){m.x+=m.vx*m.z;m.y+=m.vy*m.z;m.rot+=m.vr}
+  if(m.y<-60){m.y=H+60;m.x=Math.random()*W}if(m.x<-80)m.x=W+80;if(m.x>W+80)m.x=-80;
+  cx.save();cx.translate(m.x-mx*50*m.z,m.y-my*50*m.z);cx.rotate(m.rot);
+  cx.font=`italic ${Math.round(14+m.z*30)}px "STIX Two Text",Georgia,serif`;
+  cx.fillStyle=`hsla(${m.h},80%,${dark?75:35}%,${(dark?.1:.14)+m.z*.18})`;
+  if(dark){cx.shadowColor=`hsla(${m.h},90%,60%,.6)`;cx.shadowBlur=12*m.z}
+  cx.fillText(m.s,0,0);cx.restore()}
+ if(!reduce)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+if(reduce){const ob=new MutationObserver(()=>requestAnimationFrame(frame));ob.observe(document.body,{attributes:true,attributeFilter:['data-mode']})}
+})();
+
+{const b=document.body,L=$('thL'),D=$('thD');
+ let m='dark';try{m=localStorage.getItem('edd-mode')||'dark'}catch(e){}
  const set=x=>{b.dataset.mode=x;L.setAttribute('aria-pressed',x==='light');D.setAttribute('aria-pressed',x==='dark');try{localStorage.setItem('edd-mode',x)}catch(e){}};
- L.onclick=()=>set('light');D.onclick=()=>set('dark');set(m);}
+ L.onclick=()=>set('light');D.onclick=()=>set('dark');set(m);
+ addEventListener('storage',e=>{if(e.key==='edd-mode')set(e.newValue||'dark')});}
 </script>
 </body>
 </html>

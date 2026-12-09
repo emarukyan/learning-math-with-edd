@@ -63,7 +63,8 @@ a{color:var(--cy)}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
-<body data-mode="light">
+<body data-mode="dark">
+<script>try{document.body.dataset.mode=localStorage.getItem("edd-mode")||"dark"}catch(e){document.body.dataset.mode="dark"}</script>
 <nav><div class="navin"><div class="scroll"><a href="#why">0 Why complex?</a><a href="#complex">1 Complex numbers</a><a href="#euler">2 Euler's formula</a><a href="#power">3 Complex powers</a><a href="#arrows">4 ζ as arrows</a><a href="#product">5 Euler product</a><a href="#wall">6 Crossing Re s = 1</a><a href="#half">7 Why ½</a><a href="#primes">8 Primes</a><a href="#map">9 The full map</a><a href="#ex">Exercises</a><a href="#research">2026 research</a></div><div class="seg" role="group" aria-label="Colour theme"><button id="thL" aria-pressed="true">Light</button><button id="thD" aria-pressed="false">Dark</button></div></div></nav>
 
 <header class="band" style="border-top:0"><div class="wrap">
@@ -496,10 +497,11 @@ const zoom=g=>{const a=(V[0]+V[1])/2,b=(V[2]+V[3])/2;V=[a+(V[0]-a)*g,a+(V[1]-a)*
 $('zin').onclick=()=>zoom(0.6);$('zout').onclick=()=>zoom(1/0.6);document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{V=b.dataset.v.split(',').map(Number);render()});
 
 /* ---- theme ---- */
-let mode0='light';try{mode0=localStorage.getItem('zeta-mode')||'light'}catch(e){}
-const apply=m=>{document.body.dataset.mode=m;$('thL').setAttribute('aria-pressed',m==='light');$('thD').setAttribute('aria-pressed',m==='dark');try{localStorage.setItem('zeta-mode',m)}catch(e){}};
+let mode0='dark';try{mode0=localStorage.getItem('edd-mode')||'dark'}catch(e){}
+const apply=m=>{document.body.dataset.mode=m;$('thL').setAttribute('aria-pressed',m==='light');$('thD').setAttribute('aria-pressed',m==='dark');try{localStorage.setItem('edd-mode',m)}catch(e){}};
 $('thL').onclick=()=>apply('light');$('thD').onclick=()=>apply('dark');apply(mode0);
 }
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

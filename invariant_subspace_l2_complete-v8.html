@@ -368,8 +368,36 @@
       margin-right: 6px;
     }
 </style>
+<style id="edd-light">
+body[data-mode=light]{--bg:#f5f7fb;--panel:#ffffff;--panel-alt:#f1f4f9;--border:#d5dbe7;--text:#0f172a;--muted:#55627a;--accent:#0284c7;--gold:#b45309;--trap:#0891b2;--emerald:#059669;--rose:#e11d48}
+body[data-mode=light] #lesson{--surface:#f1f4f9;--surface-light:#e5eaf2;--success:#059669;--warning:#b45309;--danger:#dc2626;--accent-2:#7c3aed}
+body[data-mode=light] header.top{background:radial-gradient(circle at top right,#e0e7ff 0%,#f5f7fb 65%)}
+body[data-mode=light] .card{box-shadow:0 10px 30px -12px rgba(15,23,42,.18)}
+body[data-mode=light] .card h2,body[data-mode=light] summary{color:var(--text)}
+body[data-mode=light] .podcast-text p,body[data-mode=light] .def-item p,body[data-mode=light] details p,body[data-mode=light] .jump-line{color:#334155}
+body[data-mode=light] button:hover,body[data-mode=light] select:hover{background:#e8f1fb}
+body[data-mode=light] button.danger{color:#e11d48;border-color:rgba(225,29,72,.4)}
+body[data-mode=light] .stat{background:#f1f4f9;border-color:var(--border)}
+body[data-mode=light] .stat .val{color:var(--text)}
+body[data-mode=light] .badge{background:rgba(2,132,199,.1)}
+body[data-mode=light] button:hover, body[data-mode=light] select:hover,
+body[data-mode=light] #lesson button:hover,
+body[data-mode=light] #lesson .custom-vector-bar,
+body[data-mode=light] #lesson .stats-bar,
+body[data-mode=light] #lesson .viz-panel,
+body[data-mode=light] #lesson th,
+body[data-mode=light] #lesson .math-box{background:var(--panel-alt)!important}
+body[data-mode=light] [style*="color:#fff"],body[data-mode=light] [style*="color:#cbd5e1"],body[data-mode=light] [style*="color:#e2e8f0"]{color:var(--text)!important}
+body[data-mode=light] [style*="color:#7dd3fc"]{color:#0369a1!important}
+body[data-mode=light] [style*="color:#fbbf24"]{color:#b45309!important}
+/* 3D studio viewport stays a dark "window" in both themes */
+body[data-mode=light] .hs-view button:hover{background:#1e2d4d}
+body[data-mode=light] .hs-view{--panel:#0f172a;--panel-alt:#16213a;--text:#f1f5f9;--muted:#94a3b8;--border:#263554;--accent:#38bdf8;--trap:#22d3ee;--emerald:#34d399;--rose:#fb7185;--gold:#fbbf24;color:var(--text)}
+body[data-mode=light] .hs-view [style*="color:#fff"],body[data-mode=light] .hs-view [style*="color:#cbd5e1"]{color:#f1f5f9!important}
+</style>
 </head>
 <body>
+<script>try{document.body.dataset.mode=localStorage.getItem("edd-mode")||"dark"}catch(e){document.body.dataset.mode="dark"}</script>
 
 <header class="top">
   <h1>The Invariant Subspace Problem on ℓ²</h1>
@@ -1625,5 +1653,6 @@ document.getElementById('btnStopSpeak').addEventListener('click', () => { if ('s
   draw();
 })();
 </script>
+<script src="nav.js"></script>
 </body>
 </html>
