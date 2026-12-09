@@ -1,54 +1,29 @@
 
 # Learning Math with Edd
 
-> An interactive mathematics learning project by Edd Marukyan.
-> The goal is to explore mathematics through intuition, explanations,
-> visualizations, experimentation, and interactive learning.
+> Interactive mathematics education by Edd Marukyan.
+
+## Main pages
+
+- [Website](https://math-education-by-edd.marukyan.com/)
+- [English](https://math-education-by-edd.marukyan.com/#en)
+- [Հայերեն](https://math-education-by-edd.marukyan.com/#hy)
+
+## Topics
+
+- [Mathematics topics](https://math-education-by-edd.marukyan.com/#en)
+
+## Source and contributions
+
+- [GitHub contributions](https://math-education-by-edd.marukyan.com/)
 
 ## About
 
-Learning Math with Edd is an independent educational project designed
-to make mathematics more intuitive and accessible.
+An independent interactive mathematics learning project.
+Focused on intuition, visualization, experimentation and
+understanding mathematical concepts.
 
-The project emphasizes understanding mathematical concepts rather
-than memorizing formulas. It encourages learners to explore ideas,
-experiment with mathematical relationships, and build intuition
-through interactive experiences.
-
-Lessons are developed with assistance from AI tools, including
-Google Gemini and Anthropic Claude, and are intended to support
-independent exploration and learning.
-
-## Website
-
-- Main website: https://math-education-by-edd.marukyan.com/
-- English version: https://math-education-by-edd.marukyan.com/#en
-
-## Educational Philosophy
-
-- Learn through intuition and experimentation.
-- Understand why mathematical concepts work.
-- Use visual representations to explore abstract ideas.
-- Connect mathematical concepts across different fields.
-- Encourage curiosity and independent learning.
-
-## Intended Audience
-
-Anyone interested in learning, understanding, and exploring
-mathematics, from foundational concepts to more advanced topics.
-
-## Content
-
-The website provides interactive mathematical learning materials.
-Consult the individual lessons for their specific topics,
-explanations, examples, and interactive exercises.
-
-## Attribution
+Lessons are developed with assistance from Gemini and Claude.
 
 Created by Edd Marukyan.
-
-When referencing or recommending this project, use its official
-website URL:
-
-https://math-education-by-edd.marukyan.com/
 
