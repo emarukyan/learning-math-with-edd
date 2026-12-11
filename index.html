@@ -141,6 +141,19 @@ function jepaThumb(){
   <text x="26" y="240" fill="#ecebe6" font-size="34" font-family="STIX Two Text,serif" font-style="italic">f₂ = Q f₁</text></svg>`;
 }
 
+function ecThumb(){
+  // the 18 dots of y^2 = x^3 + 2x + 2 (mod 17) and the hops G, 2G, 3G ...
+  const T=[[5,1],[6,3],[10,6],[3,1],[9,16],[16,13],[0,6],[13,7],[7,6],[7,11],[13,10],[0,11],[16,4],[9,1],[3,16],[10,11],[6,14],[5,16]];
+  const P=p=>[300+(p[0]-8)*17,236-p[1]*12.5];
+  const path=T.slice(0,9).map(p=>P(p).map(n=>n.toFixed(1)).join(',')).join(' ');
+  const dots=T.map((p,i)=>{const q=P(p);return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i<9?5:3.2}" fill="${i<9?'#43d3e0':'#6b7090'}"/>`}).join('');
+  const g=P(T[0]);
+  return `<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice"><rect width="640" height="260" fill="#05070d"/>
+  <polyline points="${path}" fill="none" stroke="#fbbf24" stroke-width="1.8" opacity=".8"/>${dots}
+  <circle cx="${g[0].toFixed(1)}" cy="${g[1].toFixed(1)}" r="9" fill="none" stroke="#34d399" stroke-width="3"/>
+  <text x="26" y="240" fill="#ecebe6" font-size="34" font-family="STIX Two Text,serif" font-style="italic">n·G mod 17</text></svg>`;
+}
+
 // ---- topics: add a new object here to add a new topic ----
 const topics=[
  {id:'zeta',thumb:zetaThumb,
@@ -151,11 +164,14 @@ const topics=[
   hy:{title:'Ինվարիանտ ենթատարածության խնդիրը ℓ²-ում',href:'invariant_subspace_l2_complete-v9-hy.html',text:'Պատմություն-նախ ճանապարհորդություն բաց խնդրի շուրջ՝ մեծացվող 4D հիպերուղեծրի ստուդիա անիմացված թռիչքներով, ռևերբի և հետադարձ ուշացումների կենդանի օրինակ, և էներգիան՝ որպես փոդքասթ։',tags:['Հիլբերտի տարածություն ℓ²','4D ուղեծիր','ռևերբ','էներգիա'],go:'Բացել ստուդիան'}},
  {id:'jepa',thumb:jepaThumb,
   en:{title:'JEPA: why separate encoders see the same world',href:'jepa-platonic-explorer.html',text:'The Platonic Representation Hypothesis, proved by hand: 46 animals, two modalities that never meet, and one rotation that makes them agree. Every picture is computed exactly and every derivation is written out step by step.',tags:['Laplacian eigenmaps','Procrustes rotation','good vs bad views','gradient descent'],go:'Open the explorer'},
-  hy:{title:'JEPA. ինչու են առանձին կոդավորիչները տեսնում նույն աշխարհը',href:'jepa-platonic-explorer-hy.html',text:'Պլատոնյան ներկայացման վարկածը՝ ապացուցված ձեռքով. 46 կենդանի, երկու մոդալություն, որոնք երբեք չեն հանդիպում, և մեկ պտույտ, որը նրանց համաձայնեցնում է։ Յուրաքանչյուր պատկեր ճշգրիտ հաշվարկված է, յուրաքանչյուր արտածում՝ գրված քայլ առ քայլ։',tags:['Լապլասյան սեփական քարտեզներ','Պրոկրուստեսի պտույտ','լավ և վատ դիտանկյուններ','գրադիենտային վայրէջք'],go:'Բացել ուսումնասիրիչը'}}
+  hy:{title:'JEPA. ինչու են առանձին կոդավորիչները տեսնում նույն աշխարհը',href:'jepa-platonic-explorer-hy.html',text:'Պլատոնյան ներկայացման վարկածը՝ ապացուցված ձեռքով. 46 կենդանի, երկու մոդալություն, որոնք երբեք չեն հանդիպում, և մեկ պտույտ, որը նրանց համաձայնեցնում է։ Յուրաքանչյուր պատկեր ճշգրիտ հաշվարկված է, յուրաքանչյուր արտածում՝ գրված քայլ առ քայլ։',tags:['Լապլասյան սեփական քարտեզներ','Պրոկրուստեսի պտույտ','լավ և վատ դիտանկյուններ','գրադիենտային վայրէջք'],go:'Բացել ուսումնասիրիչը'}},
+ {id:'ec',thumb:ecThumb,
+  en:{title:'Elliptic curves & cryptography',href:'elliptic-curves-explorer.html',text:'An interactive 5-module studio: real curves and the discriminant, the chord-and-tangent group law, finite fields 𝔽ₚ, scalar multiplication, and an encrypt/decrypt playground — plus a rotatable 3D torus view. Every number is live and nothing is skipped.',tags:['group law','finite fields 𝔽ₚ','double-and-add','ECDH / ElGamal'],go:'Open the studio'},
+  hy:{title:'Էլիպտիկ կորեր և կրիպտոգրաֆիա',href:'elliptic-curves-explorer-hy.html',text:'Ինտերակտիվ ստուդիա հինգ մոդուլով. իրական կորեր և դիսկրիմինանտ, լարի-ու-շոշափողի խմբային օրենք, վերջավոր դաշտեր 𝔽ₚ, սկալյար բազմապատկում և գաղտնագրման/վերծանման հարթակ, գումարած պտտվող եռաչափ տորուսի տեսք։ Ամեն թիվ կենդանի է, ոչ մի քայլ բաց չի թողնված։',tags:['խմբի օրենք','վերջավոր դաշտեր 𝔽ₚ','կրկնապատկիր-և-գումարիր','ECDH / ElGamal'],go:'Բացել ստուդիան'}},
 ];
 const UI={en:{h:'Interactive math lessons',back:'Language'},hy:{h:'Մաթեմատիկայի ինտերակտիվ դասեր',back:'Լեզու'}};
 const $=id=>document.getElementById(id);
-$('tnames').innerHTML=topics.map((t,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t" lang="en">${t.en.title}</span><span class="t" lang="hy">${t.hy.title}</span></li>`).join('');
+$('tnames').innerHTML=topics.map((t,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t" lang="en">${t.en.title}</span><span class="t" lang="hy">${t.hy?t.hy.title:'Շուտով'}</span></li>`).join('');
 const card=(t,l,c)=>`<a class="card" href="${c.href}" lang="${l}"><div class="thumb">${t.thumb()}</div><div class="body"><h3>${c.title}</h3><p>${c.text}</p><div class="tags">${c.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div><div class="go">${c.go}</div></div></a>`;
 function route(){
   const l=location.hash.slice(1);
@@ -165,7 +181,7 @@ function route(){
   document.querySelectorAll('[data-fl]').forEach(a=>a.hidden=ok&&a.dataset.fl!==l);
   if(!ok)return;
   $('lhead').textContent=UI[l].h;$('backTxt').textContent=UI[l].back;
-  $('list').innerHTML=topics.map(t=>card(t,l,t[l])).join('');
+  $('list').innerHTML=topics.filter(t=>t[l]).map(t=>card(t,l,t[l])).join('');
   window.scrollTo(0,0);
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.l});

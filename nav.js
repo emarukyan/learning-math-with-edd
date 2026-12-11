@@ -6,7 +6,9 @@ const LESSONS = [
   { sym: 'ℓ²', en: { t: 'The Invariant Subspace Problem on ℓ²', h: 'invariant_subspace_l2_complete-v8.html' },
                hy: { t: 'Ինվարիանտ ենթատարածության խնդիրը ℓ²-ում', h: 'invariant_subspace_l2_complete-v9-hy.html' } },
   { sym: 'Q', en: { t: 'JEPA: why separate encoders see the same world', h: 'jepa-platonic-explorer.html' },
-              hy: { t: 'JEPA. ինչու են առանձին կոդավորիչները տեսնում նույն աշխարհը', h: 'jepa-platonic-explorer-hy.html' } }
+              hy: { t: 'JEPA. ինչու են առանձին կոդավորիչները տեսնում նույն աշխարհը', h: 'jepa-platonic-explorer-hy.html' } },
+  { sym: 'E', en: { t: 'Elliptic curves & cryptography', h: 'elliptic-curves-explorer.html' },
+              hy: { t: 'Էլիպտիկ կորեր և կրիպտոգրաֆիա', h: 'elliptic-curves-explorer-hy.html' } }
 ];
 const UI = {
   en: { home: 'All lessons', lessons: 'Lessons', more: 'More lessons', other: 'Հայերեն', you: 'you are here' },
@@ -14,7 +16,7 @@ const UI = {
 };
 const here = decodeURIComponent(location.pathname.split('/').pop());
 let lang = 'en', cur = -1;
-LESSONS.forEach((l, i) => ['en', 'hy'].forEach(k => { if (l[k].h === here) { lang = k; cur = i; } }));
+LESSONS.forEach((l, i) => ['en', 'hy'].forEach(k => { if (l[k] && l[k].h === here) { lang = k; cur = i; } }));
 const other = lang === 'en' ? 'hy' : 'en';
 const url = h => encodeURIComponent(h);
 const home = `index.html#${lang}`;
@@ -49,9 +51,9 @@ a{color:inherit;text-decoration:none}
 .links{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;color:#43d3e0}
 @media(max-width:560px){.brand span{display:none}}
 `;
-const items = LESSONS.map((l, i) =>
+const items = LESSONS.map((l, i) => !l[lang] ? '' :
   `<a class="item${i === cur ? ' cur' : ''}" href="${url(l[lang].h)}" lang="${lang}"><b>${l.sym}</b><span>${l[lang].t}</span>${i === cur ? `<small>● ${UI[lang].you}</small>` : ''}</a>`).join('');
-const switchHref = cur >= 0 ? url(LESSONS[cur][other].h) : `index.html#${other}`;
+const switchHref = cur >= 0 && LESSONS[cur][other] ? url(LESSONS[cur][other].h) : `index.html#${other}`;
 
 function mount(where, html) {
   const host = document.createElement('div');
@@ -70,7 +72,7 @@ const top = mount('top', `<header class="bar">
   <button class="btn theme" type="button"></button>
 </header>`);
 mount('bottom', `<footer class="foot"><h4>${UI[lang].more}</h4><div class="grid">${
-  LESSONS.map((l, i) => `<a class="fc${i === cur ? ' cur' : ''}" href="${url(l[lang].h)}"><b>${l.sym}</b><span>${l[lang].t}</span></a>`).join('')
+  LESSONS.map((l, i) => !l[lang] ? '' : `<a class="fc${i === cur ? ' cur' : ''}" href="${url(l[lang].h)}"><b>${l.sym}</b><span>${l[lang].t}</span></a>`).join('')
 }</div><div class="links"><a href="${home}">⌂ ${UI[lang].home}</a><a href="${switchHref}">⇄ ${UI[lang].other}</a></div></footer>`);
 
 // ---- global theme: localStorage 'edd-mode', default dark ----

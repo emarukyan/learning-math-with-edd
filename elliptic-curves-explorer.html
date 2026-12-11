@@ -1,0 +1,2889 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elliptic Curves &amp; Cryptography: From Geometry to Encryption</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            studio: {
+              bg: '#080d1a',
+              panel: '#10182b',
+              elevated: '#16213a',
+              border: '#243252'
+            },
+            cyanAccent: '#38bdf8',
+            gold: '#fbbf24',
+            emeraldAccent: '#34d399',
+            purpleAccent: '#a855f7',
+            roseAccent: '#fb7185'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-color: #080d1a;
+      --panel-color: #10182b;
+      --elevated-color: #16213a;
+      --border-color: #243252;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --canvas-bg: #060a14;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Full Light Mode Theme Support */
+    body[data-mode="light"] {
+      --bg-color: #f8fafc;
+      --panel-color: #ffffff;
+      --elevated-color: #f1f5f9;
+      --border-color: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --canvas-bg: #f8fafc;
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+    }
+
+    body[data-mode="light"] header {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    body[data-mode="light"] .bg-studio-bg {
+      background-color: #f1f5f9 !important;
+    }
+
+    body[data-mode="light"] .bg-studio-bg\/85,
+    body[data-mode="light"] .bg-studio-bg\/90 {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    body[data-mode="light"] .bg-studio-panel,
+    body[data-mode="light"] .bg-studio-panel\/90 {
+      background-color: #ffffff !important;
+    }
+
+    body[data-mode="light"] .bg-studio-elevated,
+    body[data-mode="light"] .bg-studio-elevated\/80,
+    body[data-mode="light"] .bg-studio-elevated\/70 {
+      background-color: #f1f5f9 !important;
+    }
+
+    body[data-mode="light"] .border-studio-border {
+      border-color: #cbd5e1 !important;
+    }
+
+    body[data-mode="light"] .text-white,
+    body[data-mode="light"] .text-slate-100,
+    body[data-mode="light"] .text-slate-200 {
+      color: #0f172a !important;
+    }
+
+    body[data-mode="light"] .text-slate-300 {
+      color: #334155 !important;
+    }
+
+    body[data-mode="light"] .text-slate-400 {
+      color: #64748b !important;
+    }
+
+    body[data-mode="light"] .text-sky-300,
+    body[data-mode="light"] .text-sky-400 {
+      color: #0284c7 !important;
+    }
+
+    body[data-mode="light"] .text-emerald-300,
+    body[data-mode="light"] .text-emerald-400 {
+      color: #059669 !important;
+    }
+
+    body[data-mode="light"] .text-purple-300,
+    body[data-mode="light"] .text-purple-400 {
+      color: #7c3aed !important;
+    }
+
+    body[data-mode="light"] .text-gold {
+      color: #b45309 !important;
+    }
+
+    body[data-mode="light"] .text-rose-300,
+    body[data-mode="light"] .text-rose-400 {
+      color: #e11d48 !important;
+    }
+
+    body[data-mode="light"] .canvas-card {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body[data-mode="light"] input,
+    body[data-mode="light"] select {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    /* Canvas Card Styling */
+    .canvas-card {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #101b33 0%, #060a14 100%);
+      border: 1px solid #243252;
+      border-radius: 0.875rem;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .glow-cyan {
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.14);
+    }
+
+    .glow-emerald {
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.14);
+    }
+
+    .glow-gold {
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.14);
+    }
+
+    /* Navigation Pill Active State */
+    .nav-pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.35);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- STICKY HEADER & SCROLL-SPY PROGRESS BAR -->
+  <header class="sticky top-0 z-50 bg-studio-panel/90 backdrop-blur-md border-b border-studio-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-purple-500 to-amber-400 flex items-center justify-center text-slate-950 font-mono font-extrabold text-base shadow-lg">
+          E(𝔽)
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">
+            Elliptic Curves &amp; Cryptography
+          </h1>
+          <p class="text-[11px] font-mono text-slate-400">
+            From Real Geometry &amp; 3D Torus Topology to Public-Key Encryption
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Pills -->
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-medium" aria-label="Course Modules">
+        <a href="#module1" data-nav="module1" class="nav-pill active px-2.5 py-1.5 rounded-lg border border-studio-border text-slate-300 hover:text-white transition">
+          1. Curves &amp; Δ
+        </a>
+        <a href="#module2" data-nav="module2" class="nav-pill px-2.5 py-1.5 rounded-lg border border-studio-border text-slate-300 hover:text-white transition">
+          2. Group Law ℝ
+        </a>
+        <a href="#module3" data-nav="module3" class="nav-pill px-2.5 py-1.5 rounded-lg border border-studio-border text-slate-300 hover:text-white transition">
+          3. Finite Field &amp; 3D Torus
+        </a>
+        <a href="#module4" data-nav="module4" class="nav-pill px-2.5 py-1.5 rounded-lg border border-studio-border text-slate-300 hover:text-white transition">
+          4. Scalar k·G
+        </a>
+        <a href="#module5" data-nav="module5" class="nav-pill px-2.5 py-1.5 rounded-lg border border-studio-border text-slate-300 hover:text-white transition">
+          5. Crypto Cipher
+        </a>
+      </nav>
+
+      <!-- Theme Toggle -->
+      <button type="button" id="themeToggleBtn" class="px-3 py-1.5 rounded-lg bg-studio-elevated hover:bg-sky-500/20 border border-studio-border text-xs font-mono text-slate-200 transition" title="Toggle Dark / Light Mode">
+        ☀️ Light Mode
+      </button>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="w-full h-1 bg-studio-bg">
+      <div id="scrollProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-purple-400 to-amber-400 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <!-- HERO INTRO BANNER -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+    <div class="bg-studio-panel border border-studio-border rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+      <div class="max-w-3xl space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 font-mono text-xs">
+          INTERACTIVE VISUAL STUDIO • WEIERSTRASS CURVES &amp; TORUS TOPOLOGY
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+          How Cubic Equations Power Modern Encryption
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Explore the complete mathematical journey of Elliptic Curve Cryptography (ECC): start with smooth cubic geometry over ℝ, build the chord-and-tangent abelian group law, fold the modular plane <span class="font-mono text-sky-300">𝔽ₚ × 𝔽ₚ</span> into a <span class="font-mono text-purple-300">3D Torus (T² = S¹ × S¹)</span>, trace fast Double-and-Add scalar hops, and encrypt real numbers using EC ElGamal and ECDH.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-9xl mx-auto px-4 sm:px-6 py-6 space-y-10">
+
+    <!-- =================================================================== -->
+    <!-- MODULE 1: REAL ELLIPTIC CURVES & THE DISCRIMINANT                   -->
+    <!-- =================================================================== -->
+    <section id="module1" class="bg-studio-panel border border-studio-border rounded-2xl p-5 sm:p-7 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Module 01 • Algebraic Geometry over ℝ</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Real Elliptic Curves &amp; The Discriminant
+          </h3>
+        </div>
+        <div class="px-3.5 py-2 rounded-xl bg-studio-bg border border-studio-border font-mono text-sm text-gold">
+          y² = x³ + <span id="m1EqA">-2</span>x + <span id="m1EqB">2</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Canvas -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="canvas-card glow-cyan">
+            <canvas id="canvasMod1" class="w-full h-[380px] sm:h-[430px] block"></canvas>
+            <div class="absolute top-3 left-3 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-xs font-mono">
+              Status: <span id="m1StatusBadge" class="text-emerald-400 font-bold">SMOOTH NON-SINGULAR</span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-[11px] font-mono">
+              <span class="text-sky-300">● Curve y² = x³ + ax + b</span>
+              <span class="text-rose-300">◆ Real Roots (y = 0)</span>
+              <span class="text-gold">▲ Inflection Points</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Controls & Discriminant Telemetry -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span class="text-slate-300">Linear Coefficient <strong>a</strong></span>
+                <span id="m1AVal" class="text-sky-300 font-bold">-2.0</span>
+              </div>
+              <input id="m1ASlider" type="range" min="-5" max="5" step="0.1" value="-2" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span class="text-slate-300">Constant Term <strong>b</strong></span>
+                <span id="m1BVal" class="text-purple-300 font-bold">2.0</span>
+              </div>
+              <input id="m1BSlider" type="range" min="-5" max="5" step="0.1" value="2" class="w-full" />
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-slate-400 mb-2">CURVE PRESETS:</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="m1-preset px-2.5 py-1.5 rounded-lg bg-studio-elevated hover:bg-sky-500/20 border border-studio-border text-xs font-mono text-slate-200 transition" data-a="-2" data-b="2">
+                  Standard Smooth (-2, 2)
+                </button>
+                <button type="button" class="m1-preset px-2.5 py-1.5 rounded-lg bg-studio-elevated hover:bg-sky-500/20 border border-studio-border text-xs font-mono text-slate-200 transition" data-a="0" data-b="7">
+                  secp256k1 (0, 7)
+                </button>
+                <button type="button" class="m1-preset px-2.5 py-1.5 rounded-lg bg-studio-elevated hover:bg-sky-500/20 border border-studio-border text-xs font-mono text-slate-200 transition" data-a="-4" data-b="1">
+                  Two-Component (-4, 1)
+                </button>
+                <button type="button" class="m1-preset px-2.5 py-1.5 rounded-lg bg-studio-elevated hover:bg-rose-500/20 border border-rose-400/40 text-xs font-mono text-rose-300 transition" data-a="0" data-b="0">
+                  Singular Cusp (0, 0)
+                </button>
+                <button type="button" class="m1-preset px-2.5 py-1.5 rounded-lg bg-studio-elevated hover:bg-rose-500/20 border border-rose-400/40 text-xs font-mono text-rose-300 transition" data-a="-3" data-b="2">
+                  Singular Node (-3, 2)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discriminant Breakdown -->
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-3">
+            <div class="text-xs font-mono text-gold font-semibold">DISCRIMINANT NON-SINGULARITY TEST</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              An elliptic curve must have no self-intersections (nodes) or sharp corners (cusps) so that every point has a unique tangent line. This holds if and only if <span class="font-mono text-gold">Δ = -16(4a³ + 27b²) ≠ 0</span>.
+            </p>
+            <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+              <div class="bg-studio-elevated border border-studio-border rounded-lg p-2.5">
+                <div class="text-slate-400 text-[10px]">4a³</div>
+                <div id="m1Term4a3" class="text-sky-300 font-bold mt-0.5">-32.00</div>
+              </div>
+              <div class="bg-studio-elevated border border-studio-border rounded-lg p-2.5">
+                <div class="text-slate-400 text-[10px]">27b²</div>
+                <div id="m1Term27b2" class="text-purple-300 font-bold mt-0.5">108.00</div>
+              </div>
+              <div class="bg-studio-elevated border border-studio-border rounded-lg p-2.5">
+                <div class="text-slate-400 text-[10px]">Δ</div>
+                <div id="m1DiscVal" class="text-emerald-400 font-bold mt-0.5">-1216.0</div>
+              </div>
+            </div>
+            <div id="m1RootsSummary" class="text-xs font-mono text-slate-300 bg-studio-elevated/70 border border-studio-border rounded-lg p-2.5">
+              Real x-intercepts: x ≈ -1.769 (1 real root, single connected branch)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 2: CHORD-AND-TANGENT GROUP LAW OVER ℝ                        -->
+    <!-- =================================================================== -->
+    <section id="module2" class="bg-studio-panel border border-studio-border rounded-2xl p-5 sm:p-7 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-purple-400">Module 02 • Geometric Group Law</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Chord-and-Tangent Point Addition over ℝ
+          </h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 bg-studio-bg p-1 rounded-xl border border-studio-border">
+          <button type="button" data-m2mode="add" class="m2-mode-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition">
+            P + Q (Secant Chord)
+          </button>
+          <button type="button" data-m2mode="double" class="m2-mode-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white transition">
+            2P (Tangent Line)
+          </button>
+          <button type="button" data-m2mode="inverse" class="m2-mode-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white transition">
+            P + (-P) = 𝒪
+          </button>
+        </div>
+      </div>
+
+      <!-- Theory Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-3.5 space-y-1.5">
+          <div class="text-xs font-mono text-sky-400 font-semibold">1. IDENTITY ELEMENT 𝒪</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            A projective point at infinity <span class="font-mono text-white">𝒪</span> sits vertically at <span class="font-mono">y = ±∞</span>. Every vertical line passes through <span class="font-mono">𝒪</span>, and <span class="font-mono text-sky-300">P + 𝒪 = P</span>.
+          </p>
+        </div>
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-3.5 space-y-1.5">
+          <div class="text-xs font-mono text-rose-400 font-semibold">2. ADDITIVE INVERSE -P</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Because <span class="font-mono">(-y)² = y²</span>, reflecting <span class="font-mono">P = (x, y)</span> across the x-axis yields <span class="font-mono text-rose-300">-P = (x, -y)</span>. Their vertical line hits <span class="font-mono">𝒪</span>.
+          </p>
+        </div>
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-3.5 space-y-1.5">
+          <div class="text-xs font-mono text-gold font-semibold">3. VIETA'S CHORD LAW</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Substituting <span class="font-mono">y = λx + ν</span> into <span class="font-mono">x³ + ax + b</span> gives <span class="font-mono">x³ - λ²x² + … = 0</span>. By Vieta's formula, <span class="font-mono text-gold">xₚ + x_Q + x_R = λ²</span>!
+          </p>
+        </div>
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-3.5 space-y-1.5">
+          <div class="text-xs font-mono text-emerald-400 font-semibold">4. TANGENT DOUBLING 2P</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Implicit differentiation <span class="font-mono">2y·dy = (3x² + a)dx</span> gives the tangent slope <span class="font-mono text-emerald-300">λ = (3xₚ² + a) / (2yₚ)</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Interactive Real Group Law Canvas -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="canvas-card glow-cyan">
+            <canvas id="canvasMod2" class="w-full h-[400px] sm:h-[440px] block cursor-grab active:cursor-grabbing touch-none"></canvas>
+            <div class="absolute top-3 left-3 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-xs font-mono text-slate-200">
+              Drag <span class="text-sky-400 font-bold">P</span> or <span class="text-purple-400 font-bold">Q</span> along <span class="text-gold">y² = x³ - 2x + 2</span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-[11px] font-mono">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="text-sky-400">● P</span>
+                <span class="text-purple-400">● Q</span>
+                <span class="text-rose-400">● -R (3rd intersection)</span>
+                <span class="text-emerald-400">● R = P + Q</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-slate-400">Zoom:</span>
+                <input id="m2ZoomSlider" type="range" min="3.5" max="11" step="0.5" value="5.5" class="w-24" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Real Arithmetic Panel -->
+        <div class="lg:col-span-5 bg-studio-bg border border-studio-border rounded-xl p-4 space-y-3 font-mono text-xs">
+          <div class="flex items-center justify-between border-b border-studio-border pb-2">
+            <span class="text-sky-400 font-semibold">LIVE ALGEBRAIC DERIVATION</span>
+            <button type="button" id="m2ResetPtsBtn" class="px-2.5 py-1 rounded bg-studio-elevated hover:bg-sky-500/20 border border-studio-border text-[11px] text-slate-200">
+              Reset P &amp; Q
+            </button>
+          </div>
+          <div id="m2ArithmeticLog" class="space-y-2.5 text-slate-200 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 3: FINITE FIELDS F_p & 3D TORUS TOPOLOGY                     -->
+    <!-- =================================================================== -->
+    <section id="module3" class="bg-studio-panel border border-studio-border rounded-2xl p-5 sm:p-7 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Module 03 • Discrete Modular Geometry &amp; Torus Topology</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Elliptic Curves over Finite Fields 𝔽ₚ &amp; The 3D Torus T²
+          </h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 bg-studio-bg px-3.5 py-2 rounded-xl border border-studio-border font-mono text-xs">
+          <span class="text-slate-400">Group Order:</span>
+          <span id="m3OrderBadge" class="text-emerald-400 font-bold">#E(𝔽₁₇) = 19</span>
+          <span class="text-slate-600">|</span>
+          <span id="m3DiscBadge" class="text-sky-300">Δ ≢ 0 (mod p)</span>
+        </div>
+      </div>
+
+      <!-- Theory Cards: Steps 3.1, 3.2, and 3.3 (3D Torus Topology) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4 space-y-2">
+          <div class="text-xs font-mono text-sky-400 font-semibold">STEP 3.1 • WHY REPLACE ℝ WITH PRIME FIELD 𝔽ₚ?</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Real numbers suffer from floating-point rounding errors and infinite precision blowup. Instead, cryptography restricts coordinates to integers modulo a prime <span class="font-mono text-sky-300">p</span>: <span class="font-mono">𝔽ₚ = {0, 1, 2, …, p - 1}</span>.
+          </p>
+          <ul class="text-xs text-slate-300 space-y-1 pt-1">
+            <li>• <strong class="text-white">Exact Arithmetic:</strong> No rounding errors; every coordinate fits cleanly into fixed-bit integers.</li>
+            <li>• <strong class="text-white">Modular Mirror Symmetry:</strong> Since <span class="font-mono text-purple-300">(p - y)² ≡ (-y)² ≡ y² (mod p)</span>, points reflect across the horizontal midline <span class="font-mono text-purple-300">y = p / 2</span>!</li>
+          </ul>
+        </div>
+
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4 space-y-2">
+          <div class="text-xs font-mono text-gold font-semibold">STEP 3.2 • NO DIVISION → MODULAR MULTIPLICATIVE INVERSE</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Our slope formulas require dividing by <span class="font-mono">Δx = x_Q - xₚ</span> (or <span class="font-mono">2yₚ</span>). In <span class="font-mono">𝔽ₚ</span>, dividing by <span class="font-mono">k</span> means multiplying by its <strong class="text-gold">modular inverse <span class="font-mono">k⁻¹ mod p</span></strong>, the unique integer satisfying:
+          </p>
+          <div class="px-3 py-1.5 rounded-lg bg-studio-bg font-mono text-xs text-gold border border-studio-border">
+            k · k⁻¹ ≡ 1 (mod p) &nbsp; (computed via Extended Euclidean Algorithm)
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            The algebraic formulas <span class="font-mono text-emerald-300">x_R ≡ λ² - xₚ - x_Q (mod p)</span> and <span class="font-mono text-emerald-300">y_R ≡ λ(xₚ - x_R) - yₚ (mod p)</span> remain <strong>100% identical</strong>!
+          </p>
+        </div>
+
+        <!-- Step 3.3: 3D Torus Topology Explanation -->
+        <div class="lg:col-span-2 bg-studio-elevated/80 border border-sky-400/35 rounded-xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono text-purple-400 font-semibold">STEP 3.3 • TOPOLOGY OF 𝔽ₚ × 𝔽ₚ: WHY THE MODULAR GRID IS A 3D TORUS (T² = S¹ × S¹)</span>
+            <span class="px-2.5 py-0.5 rounded bg-studio-bg border border-studio-border font-mono text-[11px] text-sky-300">θ = 2πx/p, &nbsp;φ = 2πy/p</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Because <span class="font-mono text-sky-300">x ≡ x + p (mod p)</span> glues the left and right edges of <span class="font-mono">[0, p)²</span> into a cylinder, and <span class="font-mono text-emerald-300">y ≡ y + p (mod p)</span> glues the top and bottom edges together, the modular lattice is topologically a <strong class="text-white">3D Torus (donut)</strong> embedded in ℝ³ via:
+          </p>
+          <div class="px-3 py-2 rounded-lg bg-studio-bg font-mono text-xs text-sky-300 border border-studio-border overflow-x-auto">
+            X(θ,φ) = (R + r·cos φ)·cos θ, &nbsp;&nbsp; Y(θ,φ) = (R + r·cos φ)·sin θ, &nbsp;&nbsp; Z(θ,φ) = r·sin φ &nbsp;&nbsp;where θ = 2πx/p, φ = 2πy/p
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            On this 3D surface, the jagged sawtooth wrap-around line becomes a <strong class="text-gold">single unbroken helical geodesic</strong>, and reflecting <span class="font-mono text-rose-300">-R = (x_R, y_(-R))</span> to <span class="font-mono text-emerald-300">R = (x_R, p - y_(-R))</span> moves smoothly along a vertical poloidal ring across the inner equator <span class="font-mono text-purple-300">y = p/2 (φ = π)</span>!
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Extended Euclidean Algorithm Calculator + Field Parameter Controls -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-6">
+        <!-- Field Parameter Bar -->
+        <div class="lg:col-span-5 bg-studio-bg border border-studio-border rounded-xl p-4 space-y-3">
+          <div class="text-xs font-mono text-sky-400 font-semibold">FINITE FIELD CURVE PARAMETERS E(𝔽ₚ)</div>
+          <div class="grid grid-cols-3 gap-2.5 font-mono text-xs">
+            <div>
+              <label for="m3PrimeSelect" class="block text-slate-400 text-[11px] mb-1">Prime p</label>
+              <select id="m3PrimeSelect" class="w-full bg-studio-elevated border border-studio-border rounded-lg px-2.5 py-1.5 text-sky-300 font-bold">
+                <option value="11">11</option>
+                <option value="17" selected>17</option>
+                <option value="23">23</option>
+                <option value="29">29</option>
+                <option value="37">37</option>
+                <option value="47">47</option>
+                <option value="61">61</option>
+                <option value="97">97</option>
+              </select>
+            </div>
+            <div>
+              <label for="m3AInput" class="block text-slate-400 text-[11px] mb-1">a (mod p)</label>
+              <input id="m3AInput" type="number" value="2" class="w-full bg-studio-elevated border border-studio-border rounded-lg px-2.5 py-1.5 text-white font-bold" />
+            </div>
+            <div>
+              <label for="m3BInput" class="block text-slate-400 text-[11px] mb-1">b (mod p)</label>
+              <input id="m3BInput" type="number" value="2" class="w-full bg-studio-elevated border border-studio-border rounded-lg px-2.5 py-1.5 text-white font-bold" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 font-mono text-xs pt-1">
+            <div>
+              <label for="m3PSelect" class="block text-sky-400 text-[11px] mb-1">Point P</label>
+              <select id="m3PSelect" class="w-full bg-studio-elevated border border-studio-border rounded-lg px-2 py-1.5 text-sky-300"></select>
+            </div>
+            <div>
+              <label for="m3QSelect" class="block text-purple-400 text-[11px] mb-1">Point Q</label>
+              <select id="m3QSelect" class="w-full bg-studio-elevated border border-studio-border rounded-lg px-2 py-1.5 text-purple-300"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Extended Euclidean Algorithm Solver -->
+        <div class="lg:col-span-7 bg-studio-bg border border-studio-border rounded-xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono text-gold font-semibold">EXTENDED EUCLIDEAN INVERSE SOLVER (k⁻¹ mod p)</span>
+            <div class="flex items-center gap-2 font-mono text-xs">
+              <label for="eeaKInput" class="text-slate-400">Find inverse of k =</label>
+              <input id="eeaKInput" type="number" value="5" min="1" class="w-20 bg-studio-elevated border border-studio-border rounded-lg px-2 py-1 text-gold font-bold" />
+              <span id="eeaResultBadge" class="px-2.5 py-1 rounded bg-gold/15 border border-gold/40 text-gold font-bold">5⁻¹ ≡ 7 (mod 17)</span>
+            </div>
+          </div>
+          <div id="eeaStepsTable" class="overflow-x-auto max-h-28 text-[11px] font-mono text-slate-300 bg-studio-elevated/60 border border-studio-border rounded-lg p-2"></div>
+        </div>
+      </div>
+
+      <!-- Main Modular Lattice + 3D Torus + Arithmetic Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 Cols: Toolbar + Dual 2D Lattice & 3D Torus Viewports -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-studio-elevated p-2.5 rounded-xl border border-studio-border">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="m3DoublePBtn" class="px-3 py-1.5 rounded-lg bg-gold/20 hover:bg-gold/30 border border-gold/50 text-gold text-xs font-semibold transition">
+                Double P (2P)
+              </button>
+              <button type="button" id="m3AdvanceBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-xs font-semibold transition">
+                Set P ← R (Keep Adding)
+              </button>
+              <label class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 ml-1 cursor-pointer">
+                <input id="m3ShowWrap" type="checkbox" checked class="accent-sky-400 rounded" />
+                <span>Show Wrap Line</span>
+              </label>
+            </div>
+
+            <!-- 2D / 3D Torus View Switcher -->
+            <div class="flex items-center gap-1 bg-studio-bg p-1 rounded-lg border border-studio-border">
+              <button type="button" data-m3view="split" class="m3-view-btn px-2.5 py-1 rounded text-[11px] font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition">
+                Split 2D + 3D Torus
+              </button>
+              <button type="button" data-m3view="torus" class="m3-view-btn px-2.5 py-1 rounded text-[11px] font-mono font-semibold text-slate-300 hover:text-white transition">
+                3D Torus Focus
+              </button>
+              <button type="button" data-m3view="flat" class="m3-view-btn px-2.5 py-1 rounded text-[11px] font-mono font-semibold text-slate-300 hover:text-white transition">
+                2D Lattice Focus
+              </button>
+            </div>
+          </div>
+
+          <!-- Dual / Switchable 2D Lattice & 3D Torus Grid -->
+          <div id="m3CanvasesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- 2D Fundamental Square Card -->
+            <div id="m3FlatCard" class="canvas-card glow-emerald">
+              <div class="absolute top-2.5 left-2.5 z-10 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-2.5 py-1 text-[11px] font-mono text-slate-200">
+                2D Fundamental Square <span class="text-sky-300">[0, p)²</span>
+              </div>
+              <canvas id="canvasMod3" class="w-full h-[390px] sm:h-[430px] block cursor-pointer"></canvas>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-2.5 py-1.5 text-[11px] font-mono">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400 inline-block"></span> P</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-400 inline-block"></span> Q</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400 inline-block"></span> -R</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> R</span>
+                </div>
+                <span class="text-purple-300">y = p/2 mirror</span>
+              </div>
+            </div>
+
+            <!-- 3D Torus Card -->
+            <div id="m3TorusCard" class="canvas-card glow-cyan">
+              <div class="absolute top-2.5 left-2.5 z-10 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-2.5 py-1 text-[11px] font-mono text-slate-200">
+                3D Torus <span class="text-purple-300">T² = S¹ × S¹</span>
+              </div>
+              <!-- Floating 3D Controls -->
+              <div class="absolute top-2.5 right-2.5 z-10 flex items-center gap-1">
+                <button type="button" id="m3TorusSpinBtn" class="px-2 py-1 rounded bg-studio-bg/85 hover:bg-sky-500/20 border border-studio-border text-[11px] font-mono text-sky-300 transition" title="Toggle Auto-Spin">
+                  ↻ Auto-Spin
+                </button>
+                <button type="button" id="m3TorusZoomIn" class="px-2 py-1 rounded bg-studio-bg/85 hover:bg-sky-500/20 border border-studio-border text-[11px] font-mono text-slate-200 transition" title="Zoom +">
+                  Zoom +
+                </button>
+                <button type="button" id="m3TorusZoomOut" class="px-2 py-1 rounded bg-studio-bg/85 hover:bg-sky-500/20 border border-studio-border text-[11px] font-mono text-slate-200 transition" title="Zoom -">
+                  Zoom -
+                </button>
+                <button type="button" id="m3TorusResetBtn" class="px-2 py-1 rounded bg-studio-bg/85 hover:bg-sky-500/20 border border-studio-border text-[11px] font-mono text-slate-200 transition" title="Reset 3D View">
+                  Reset 3D View
+                </button>
+              </div>
+              <canvas id="canvasMod3Torus" class="w-full h-[390px] sm:h-[430px] block cursor-grab active:cursor-grabbing touch-none"></canvas>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-2.5 py-1.5 text-[11px] font-mono">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="text-sky-300">● x=0 seam</span>
+                  <span class="text-emerald-300">● y=0 seam</span>
+                  <span class="text-gold">〜 Helical geodesic</span>
+                </div>
+                <span class="text-slate-300">Drag orbit • Scroll zoom • Click pt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Step-by-Step Modular Arithmetic + Subgroup Order Chart -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-2.5 font-mono text-xs">
+            <div class="text-emerald-400 font-semibold border-b border-studio-border pb-2">
+              STEP-BY-STEP MODULAR ADDITION (mod p)
+            </div>
+            <div id="m3ArithmeticLog" class="space-y-2 text-slate-200 leading-relaxed"></div>
+          </div>
+
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-purple-400 font-semibold">SUBGROUP ORDERS &amp; GENERATORS</span>
+              <span id="m3GenCountBadge" class="text-slate-400">Cyclic generators highlighted</span>
+            </div>
+            <div class="canvas-card">
+              <canvas id="canvasMod3Chart" class="w-full h-[175px] block"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 4: SCALAR MULTIPLICATION k·G & DOUBLE-AND-ADD                -->
+    <!-- =================================================================== -->
+    <section id="module4" class="bg-studio-panel border border-studio-border rounded-2xl p-5 sm:p-7 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-gold">Module 04 • The One-Way Trapdoor Function</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Scalar Multiplication k·G &amp; Binary Double-and-Add
+          </h3>
+        </div>
+        <div class="px-3.5 py-2 rounded-xl bg-studio-bg border border-studio-border font-mono text-xs text-slate-300">
+          Forward <span class="text-emerald-400 font-bold">k·G</span>: O(log₂ k) steps &nbsp;|&nbsp; Inverse <span class="text-rose-400 font-bold">ECDLP</span>: O(√n) steps
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-studio-bg border border-studio-border rounded-xl p-4 mb-6 items-center">
+        <div class="md:col-span-4">
+          <label for="m4GenSelect" class="block text-xs font-mono text-sky-400 mb-1">Base Generator Point G</label>
+          <select id="m4GenSelect" class="w-full bg-studio-elevated border border-studio-border rounded-lg px-3 py-2 font-mono text-xs text-sky-300"></select>
+        </div>
+
+        <div class="md:col-span-5">
+          <div class="flex justify-between text-xs font-mono mb-1">
+            <span class="text-slate-300">Private Scalar Multiplier <strong class="text-gold">k</strong></span>
+            <span id="m4KDisplay" class="text-gold font-bold">k = 11 (1011₂)</span>
+          </div>
+          <input id="m4KSlider" type="range" min="1" max="30" value="11" class="w-full" />
+        </div>
+
+        <div class="md:col-span-3 flex flex-wrap gap-2 justify-end">
+          <button type="button" id="m4AnimateBtn" class="w-full px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-xs shadow-lg transition">
+            ▶ Trace Hops
+          </button>
+        </div>
+      </div>
+
+      <!-- Orbit Jump Canvas (2D Grid / 3D Torus Orbit) + Binary Trace Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6">
+          <div class="canvas-card glow-cyan">
+            <canvas id="canvasMod4" class="w-full h-[390px] sm:h-[430px] block cursor-grab active:cursor-grabbing touch-none"></canvas>
+            <div class="absolute top-3 left-3 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-xs font-mono">
+              <span class="text-slate-400">Result:</span> <span id="m4ResultOverlay" class="text-gold font-bold">11 · G = (x, y)</span>
+            </div>
+
+            <!-- 2D Grid Orbit / 3D Torus Orbit Toggle -->
+            <div class="absolute top-3 right-3 z-10 flex items-center gap-1 bg-studio-bg/90 backdrop-blur p-1 rounded-lg border border-studio-border">
+              <button type="button" data-m4view="2d" class="m4-view-btn px-2.5 py-1 rounded text-[11px] font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition">
+                2D Grid Orbit
+              </button>
+              <button type="button" data-m4view="3d" class="m4-view-btn px-2.5 py-1 rounded text-[11px] font-mono font-semibold text-slate-300 hover:text-white transition">
+                3D Torus Orbit
+              </button>
+            </div>
+
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-[11px] font-mono">
+              <span class="text-sky-300">● Start: 1·G</span>
+              <span id="m4TrajectoryHint" class="text-purple-300">⟶ Pseudo-random trajectory</span>
+              <span class="text-gold font-bold">★ End: k·G</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-studio-bg border border-studio-border rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-studio-border pb-2">
+            <span class="text-xs font-mono text-gold font-semibold">DOUBLE-AND-ADD EXECUTION TRACE</span>
+            <span id="m4OpsBadge" class="text-xs font-mono text-emerald-400">3 Doublings, 2 Additions</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Instead of adding <span class="font-mono">G</span> to itself <span class="font-mono">k</span> times, scan the binary bits of <span class="font-mono text-gold">k</span> from left to right: <strong>Double</strong> at every bit, and <strong>Add G</strong> whenever the bit is <span class="font-mono text-emerald-400">1</span>.
+          </p>
+          <div class="overflow-x-auto max-h-[310px] border border-studio-border rounded-lg">
+            <table class="w-full text-left font-mono text-xs">
+              <thead class="bg-studio-elevated text-slate-400 border-b border-studio-border">
+                <tr>
+                  <th class="px-3 py-2">Bit</th>
+                  <th class="px-3 py-2">Operation</th>
+                  <th class="px-3 py-2">Multiple</th>
+                  <th class="px-3 py-2">Curve Point</th>
+                </tr>
+              </thead>
+              <tbody id="m4TraceBody" class="divide-y divide-studio-border text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 5: INTERACTIVE NUMBER ENCRYPTION & DECRYPTION PLAYGROUND     -->
+    <!-- =================================================================== -->
+    <section id="module5" class="bg-studio-panel border border-studio-border rounded-2xl p-5 sm:p-7 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Module 05 • Applied Elliptic Curve Cryptography</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Interactive Number Encryption &amp; Decryption Playground
+          </h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 bg-studio-bg p-1 rounded-xl border border-studio-border">
+          <button type="button" data-m5tab="elgamal" class="m5-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition">
+            Tab A: EC ElGamal Point Cipher
+          </button>
+          <button type="button" data-m5tab="ecdh" class="m5-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white transition">
+            Tab B: ECDH Key Agreement + Cipher
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB A: EC ELGAMAL POINT CIPHER -->
+      <div id="m5TabElGamal" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Step 1: Plaintext Encoding -->
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-3">
+            <div class="text-xs font-mono text-sky-400 font-semibold">1. ENCODE NUMBER m → CURVE POINT M</div>
+            <div class="space-y-2 font-mono text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <label for="m5PlainM" class="text-slate-300">Secret Number m:</label>
+                <input id="m5PlainM" type="number" value="4" min="1" max="50" class="w-24 bg-studio-elevated border border-studio-border rounded-lg px-2.5 py-1 text-gold font-bold" />
+              </div>
+              <div>
+                <label for="m5EncodeMode" class="block text-slate-400 text-[11px] mb-1">Encoding Method:</label>
+                <select id="m5EncodeMode" class="w-full bg-studio-elevated border border-studio-border rounded-lg px-2.5 py-1.5 text-slate-200">
+                  <option value="scalar">Scalar Point Encoding: M = m · G</option>
+                  <option value="koblitz">Koblitz x-Coordinate Embedding</option>
+                </select>
+              </div>
+            </div>
+            <div id="m5EncodedBox" class="p-3 rounded-lg bg-studio-elevated border border-studio-border font-mono text-xs text-sky-300"></div>
+          </div>
+
+          <!-- Step 2: Alice Keys & Bob Encryption -->
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-3">
+            <div class="text-xs font-mono text-purple-400 font-semibold">2. BOB ENCRYPTS WITH ALICE'S PUBLIC KEY Q_A</div>
+            <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+              <div>
+                <label for="m5AlicePriv" class="block text-slate-400 text-[11px] mb-1">Alice Private d_A</label>
+                <input id="m5AlicePriv" type="number" value="5" min="2" max="50" class="w-full bg-studio-elevated border border-studio-border rounded-lg px-2.5 py-1 text-rose-300 font-bold" />
+              </div>
+              <div>
+                <label for="m5BobNonce" class="block text-slate-400 text-[11px] mb-1">Bob Nonce k</label>
+                <input id="m5BobNonce" type="number" value="3" min="1" max="50" class="w-full bg-studio-elevated border border-studio-border rounded-lg px-2.5 py-1 text-purple-300 font-bold" />
+              </div>
+            </div>
+            <button type="button" id="m5RandomNonceBtn" class="w-full py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/50 text-purple-300 font-mono text-xs font-semibold transition">
+              🎲 Pick Fresh Random Ephemeral Nonce k
+            </button>
+            <div id="m5CipherBox" class="p-3 rounded-lg bg-studio-elevated border border-studio-border font-mono text-xs text-purple-200 space-y-1"></div>
+          </div>
+
+          <!-- Step 3: Alice Decryption -->
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-3">
+            <div class="text-xs font-mono text-emerald-400 font-semibold">3. ALICE DECRYPTS: M' = C₂ - d_A · C₁</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Because <span class="font-mono text-purple-300">d_A · C₁ = d_A(k·G) = k(d_A·G) = k·Q_A</span>, subtracting the shared mask recovers <span class="font-mono text-emerald-300">M</span>!
+            </p>
+            <div id="m5DecryptBox" class="p-3 rounded-lg bg-studio-elevated border border-emerald-400/40 font-mono text-xs text-emerald-300 space-y-1"></div>
+            <div id="m5VerifyBadge" class="px-3 py-2 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-xs font-bold text-center">
+              ✓ ROUND-TRIP VERIFIED: Recovered m' = m
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB B: ECDH KEY AGREEMENT + CIPHER -->
+      <div id="m5TabECDH" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 font-mono text-xs">
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-2.5">
+            <div class="text-sky-400 font-semibold">ALICE'S KEYPAIR</div>
+            <div class="flex items-center justify-between">
+              <label for="ecdhPrivA" class="text-slate-300">Private Secret d_A:</label>
+              <input id="ecdhPrivA" type="number" value="6" min="1" max="50" class="w-20 bg-studio-elevated border border-studio-border rounded-lg px-2 py-1 text-sky-300 font-bold" />
+            </div>
+            <div id="ecdhPubA" class="p-2.5 rounded-lg bg-studio-elevated border border-studio-border text-sky-300"></div>
+          </div>
+
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-2.5">
+            <div class="text-purple-400 font-semibold">BOB'S KEYPAIR</div>
+            <div class="flex items-center justify-between">
+              <label for="ecdhPrivB" class="text-slate-300">Private Secret d_B:</label>
+              <input id="ecdhPrivB" type="number" value="9" min="1" max="50" class="w-20 bg-studio-elevated border border-studio-border rounded-lg px-2 py-1 text-purple-300 font-bold" />
+            </div>
+            <div id="ecdhPubB" class="p-2.5 rounded-lg bg-studio-elevated border border-studio-border text-purple-300"></div>
+          </div>
+
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-2.5">
+            <div class="text-emerald-400 font-semibold">SHARED SECRET S = d_A·Q_B = d_B·Q_A</div>
+            <div id="ecdhSharedBox" class="p-2.5 rounded-lg bg-studio-elevated border border-emerald-400/40 text-emerald-300 space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eve's Brute Force ECDLP Simulator & Security Scale Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mt-6 pt-6 border-t border-studio-border">
+        <div class="lg:col-span-5 bg-studio-bg border border-studio-border rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-rose-400 font-semibold">EVE'S BRUTE-FORCE ECDLP ATTACKER</span>
+            <button type="button" id="m5EveCrackBtn" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-300 font-mono text-xs font-semibold transition">
+              🕵️ Crack Alice's d_A
+            </button>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Eve sees <span class="font-mono text-sky-300">G</span> and <span class="font-mono text-sky-300">Q_A = d_A·G</span>. On our toy field <span class="font-mono">𝔽ₚ</span>, she can test <span class="font-mono">1·G, 2·G, 3·G…</span>—demonstrating why real curves use 256-bit primes (<span class="font-mono text-gold">p ≈ 2²⁵⁶</span>)!
+          </p>
+          <div id="m5EveLog" class="p-3 rounded-lg bg-studio-elevated border border-studio-border font-mono text-xs text-slate-300 max-h-32 overflow-y-auto">
+            Click "Crack Alice's d_A" to simulate Eve scanning scalar multiples on E(𝔽ₚ).
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-studio-bg border border-studio-border rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-gold font-semibold">KEY SIZE SECURITY COMPARISON (BITS OF WORK)</span>
+            <span class="text-slate-400">256-bit ECC ≈ 3072-bit RSA</span>
+          </div>
+          <div class="canvas-card">
+            <canvas id="canvasMod5Security" class="w-full h-[185px] block"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-xs font-mono text-slate-400 border-t border-studio-border mt-8">
+    Elliptic Curves &amp; Cryptography Interactive Explorer • Weierstrass Geometry, 3D Torus Topology &amp; Public-Key Encryption
+  </footer>
+
+  <!-- SINGLE CLEAN SCRIPT BLOCK -->
+  <script>
+  (() => {
+    'use strict';
+
+    // =========================================================================
+    // GLOBAL APPLICATION STATE
+    // =========================================================================
+    const state = {
+      // Module 1: Real curve parameters
+      a: -2,
+      b: 2,
+
+      // Module 2: Chord-and-tangent over R
+      m2Mode: 'add', // 'add' | 'double' | 'inverse'
+      m2Zoom: 5.5,
+      pX: -1.45,
+      pSign: 1,
+      qX: 0.45,
+      qSign: 1,
+      draggingPt: null,
+
+      // Module 3, 4, 5 shared Finite Field parameters
+      p: 17,
+      fa: 2,
+      fb: 2,
+      points: [],      // all valid (x, y) in E(F_p)
+      pointOrders: [], // cyclic order of each point
+      maxOrder: 1,
+      m3PIdx: 1,
+      m3QIdx: 4,
+      m3View: 'split', // 'split' | 'torus' | 'flat'
+      torusCam: {
+        yaw: 0.62,
+        pitch: 0.56,
+        zoom: 1.0,
+        autoSpin: false,
+        dragging: false,
+        moved: false,
+        lastX: 0,
+        lastY: 0,
+        projectedPts: []
+      },
+
+      // Module 4: Scalar multiplication
+      m4GenIdx: 1,
+      m4K: 11,
+      m4AnimStep: null,
+      m4View: '2d', // '2d' | '3d'
+      m4TorusCam: {
+        yaw: 0.58,
+        pitch: 0.54,
+        zoom: 1.0,
+        dragging: false,
+        lastX: 0,
+        lastY: 0
+      },
+
+      // Module 5: Crypto playground
+      m5Tab: 'elgamal'
+    };
+
+    // =========================================================================
+    // UTILITIES: HiDPI CANVAS SETUP & MODULAR ARITHMETIC
+    // =========================================================================
+    function setupHiDPICanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(10, Math.round(rect.width));
+      const height = Math.max(10, Math.round(rect.height));
+      if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, width, height };
+    }
+
+    function mod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
+    function extendedGCD(a, b) {
+      const steps = [];
+      let oldR = a, r = b;
+      let oldS = 1, s = 0;
+      let oldT = 0, t = 1;
+      while (r !== 0) {
+        const q = Math.floor(oldR / r);
+        steps.push({ q, r: oldR, nextR: r, s: oldS, t: oldT });
+        [oldR, r] = [r, oldR - q * r];
+        [oldS, s] = [s, oldS - q * s];
+        [oldT, t] = [t, oldT - q * t];
+      }
+      steps.push({ q: '-', r: oldR, nextR: 0, s: oldS, t: oldT });
+      return { gcd: oldR, x: oldS, y: oldT, steps };
+    }
+
+    function modInv(k, p) {
+      const km = mod(k, p);
+      if (km === 0) return null;
+      const res = extendedGCD(km, p);
+      if (res.gcd !== 1) return null;
+      return mod(res.x, p);
+    }
+
+    // Elliptic Curve Point Addition over F_p (null represents Identity O)
+    function fpAdd(P, Q, a, p) {
+      if (P === null) {
+        return { R: Q, negR: Q, steps: { isIdentityInput: true, desc: '𝒪 + Q = Q' } };
+      }
+      if (Q === null) {
+        return { R: P, negR: P, steps: { isIdentityInput: true, desc: 'P + 𝒪 = P' } };
+      }
+
+      const sameX = P.x === Q.x;
+      const sameY = P.y === Q.y;
+
+      // Vertical line: P + (-P) = O
+      if (sameX && mod(P.y + Q.y, p) === 0) {
+        return {
+          R: null,
+          negR: null,
+          steps: {
+            isInfinity: true,
+            isDoubling: sameY,
+            P,
+            Q,
+            reason: sameY ? '2yₚ ≡ 0 (mod p) → vertical tangent' : 'xₚ = x_Q and y_Q ≡ -yₚ (mod p) → vertical chord'
+          }
+        };
+      }
+
+      let lambda, num, den, denInv;
+      const isDoubling = sameX && sameY;
+
+      if (isDoubling) {
+        num = mod(3 * P.x * P.x + a, p);
+        den = mod(2 * P.y, p);
+        denInv = modInv(den, p);
+        lambda = mod(num * denInv, p);
+      } else {
+        num = mod(Q.y - P.y, p);
+        den = mod(Q.x - P.x, p);
+        denInv = modInv(den, p);
+        lambda = mod(num * denInv, p);
+      }
+
+      const xR = mod(lambda * lambda - P.x - Q.x, p);
+      const yNegR = mod(P.y + lambda * (xR - P.x), p);
+      const yR = mod(lambda * (P.x - xR) - P.y, p);
+
+      return {
+        R: { x: xR, y: yR },
+        negR: { x: xR, y: yNegR },
+        steps: {
+          isInfinity: false,
+          isDoubling,
+          P,
+          Q,
+          num,
+          den,
+          denInv,
+          lambda,
+          xR,
+          yNegR,
+          yR
+        }
+      };
+    }
+
+    function fpScalarMul(k, G, a, p) {
+      let acc = null;
+      let curr = G;
+      let n = k;
+      while (n > 0) {
+        if (n & 1) acc = fpAdd(acc, curr, a, p).R;
+        curr = fpAdd(curr, curr, a, p).R;
+        n >>= 1;
+      }
+      return acc;
+    }
+
+    function computePointOrder(G, a, p) {
+      let curr = G;
+      let ord = 1;
+      const limit = p + 2 * Math.ceil(Math.sqrt(p)) + 5;
+      while (curr !== null && ord <= limit) {
+        curr = fpAdd(curr, G, a, p).R;
+        ord++;
+      }
+      return ord;
+    }
+
+    function drawMarker(ctx, px, py, color, label, highlight = false) {
+      if (highlight) {
+        ctx.fillStyle = color + '38';
+        ctx.beginPath();
+        ctx.arc(px, py, 12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(px, py, highlight ? 5.8 : 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#060a14';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      if (label) {
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = color;
+        ctx.fillText(label, px + 8, py - 6);
+      }
+    }
+
+    // =========================================================================
+    // HEADER NAVIGATION, SCROLL-SPY & THEME TOGGLE
+    // =========================================================================
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    themeToggleBtn.addEventListener('click', () => {
+      const isLight = document.body.getAttribute('data-mode') === 'light';
+      if (isLight) {
+        document.body.removeAttribute('data-mode');
+        themeToggleBtn.textContent = '☀️ Light Mode';
+      } else {
+        document.body.setAttribute('data-mode', 'light');
+        themeToggleBtn.textContent = '🌙 Dark Mode';
+      }
+      renderAll();
+    });
+
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      document.getElementById('scrollProgressBar').style.width = `${pct.toFixed(1)}%`;
+
+      const sections = ['module1', 'module2', 'module3', 'module4', 'module5'];
+      let activeId = 'module1';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 180) {
+          activeId = id;
+        }
+      }
+      document.querySelectorAll('.nav-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.nav === activeId);
+      });
+    }, { passive: true });
+
+    // =========================================================================
+    // MODULE 1: REAL ELLIPTIC CURVES & THE DISCRIMINANT
+    // =========================================================================
+    function findCubicRoots(a, b) {
+      const roots = [];
+      const f = x => x * x * x + a * x + b;
+      const steps = 600;
+      const xMin = -6, xMax = 6;
+      const dx = (xMax - xMin) / steps;
+      let prevX = xMin;
+      let prevY = f(prevX);
+
+      for (let i = 1; i <= steps; i++) {
+        const x = xMin + i * dx;
+        const y = f(x);
+        if (Math.abs(y) < 1e-6) {
+          roots.push(x);
+        } else if (prevY * y < 0) {
+          let lo = prevX, hi = x;
+          for (let iter = 0; iter < 30; iter++) {
+            const mid = 0.5 * (lo + hi);
+            if (f(lo) * f(mid) <= 0) hi = mid;
+            else lo = mid;
+          }
+          roots.push(0.5 * (lo + hi));
+        }
+        prevX = x;
+        prevY = y;
+      }
+      return roots.filter((r, idx) => idx === 0 || Math.abs(r - roots[idx - 1]) > 0.03);
+    }
+
+    function updateModule1() {
+      const a = state.a;
+      const b = state.b;
+
+      document.getElementById('m1EqA').textContent = a.toFixed(1);
+      document.getElementById('m1EqB').textContent = b.toFixed(1);
+      document.getElementById('m1AVal').textContent = a.toFixed(1);
+      document.getElementById('m1BVal').textContent = b.toFixed(1);
+
+      const term4a3 = 4 * a * a * a;
+      const term27b2 = 27 * b * b;
+      const disc = -16 * (term4a3 + term27b2);
+
+      document.getElementById('m1Term4a3').textContent = term4a3.toFixed(2);
+      document.getElementById('m1Term27b2').textContent = term27b2.toFixed(2);
+      document.getElementById('m1DiscVal').textContent = disc.toFixed(1);
+
+      const statusBadge = document.getElementById('m1StatusBadge');
+      const discEl = document.getElementById('m1DiscVal');
+      const isSingular = Math.abs(disc) < 0.25;
+
+      if (isSingular) {
+        statusBadge.textContent = (Math.abs(a) < 0.05 && Math.abs(b) < 0.05)
+          ? 'SINGULAR CUSP (Δ = 0)'
+          : 'SINGULAR NODE (Δ = 0)';
+        statusBadge.className = 'text-rose-400 font-bold';
+        discEl.className = 'text-rose-400 font-bold mt-0.5';
+      } else {
+        statusBadge.textContent = disc > 0
+          ? 'SMOOTH • 2 COMPONENTS (Δ > 0)'
+          : 'SMOOTH • 1 COMPONENT (Δ < 0)';
+        statusBadge.className = 'text-emerald-400 font-bold';
+        discEl.className = 'text-emerald-400 font-bold mt-0.5';
+      }
+
+      const roots = findCubicRoots(a, b);
+      document.getElementById('m1RootsSummary').textContent = roots.length > 0
+        ? `Real x-intercepts (y = 0): ${roots.map(r => `x ≈ ${r.toFixed(3)}`).join(', ')}`
+        : 'No real roots in [-6, 6]';
+
+      renderCanvasMod1(roots);
+    }
+
+    function renderCanvasMod1(roots) {
+      const canvas = document.getElementById('canvasMod1');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      ctx.clearRect(0, 0, width, height);
+
+      const xRange = 5.2;
+      const yRange = xRange * (height / width);
+      const toPx = (x, y) => ({
+        px: width * 0.5 + (x / xRange) * (width * 0.5),
+        py: height * 0.5 - (y / yRange) * (height * 0.5)
+      });
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1;
+      for (let gx = -5; gx <= 5; gx++) {
+        const s = toPx(gx, 0);
+        ctx.beginPath();
+        ctx.moveTo(s.px, 0);
+        ctx.lineTo(s.px, height);
+        ctx.stroke();
+      }
+      for (let gy = -5; gy <= 5; gy++) {
+        const s = toPx(0, gy);
+        ctx.beginPath();
+        ctx.moveTo(0, s.py);
+        ctx.lineTo(width, s.py);
+        ctx.stroke();
+      }
+
+      // Main Axes
+      const origin = toPx(0, 0);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, origin.py);
+      ctx.lineTo(width, origin.py);
+      ctx.moveTo(origin.px, 0);
+      ctx.lineTo(origin.px, height);
+      ctx.stroke();
+
+      // Plot Upper & Lower Branches of y^2 = x^3 + ax + b
+      const a = state.a;
+      const b = state.b;
+      const samples = 750;
+      [1, -1].forEach(sign => {
+        ctx.beginPath();
+        let penDown = false;
+        for (let i = 0; i <= samples; i++) {
+          const x = -xRange + (i / samples) * (2 * xRange);
+          const rhs = x * x * x + a * x + b;
+          if (rhs >= 0) {
+            const y = sign * Math.sqrt(rhs);
+            const pt = toPx(x, y);
+            if (!penDown) {
+              ctx.moveTo(pt.px, pt.py);
+              penDown = true;
+            } else {
+              ctx.lineTo(pt.px, pt.py);
+            }
+          } else {
+            penDown = false;
+          }
+        }
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+      });
+
+      // Mark Real Roots
+      roots.forEach(rx => {
+        const pt = toPx(rx, 0);
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath();
+        ctx.arc(pt.px, pt.py, 5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Mark Inflection Points where 3x^4 + 6ax^2 + 12bx - a^2 = 0
+      const infFunc = x => 3 * Math.pow(x, 4) + 6 * a * x * x + 12 * b * x - a * a;
+      let prevX = -xRange;
+      let prevV = infFunc(prevX);
+      for (let i = 1; i <= 400; i++) {
+        const x = -xRange + (i / 400) * (2 * xRange);
+        const v = infFunc(x);
+        if (prevV * v <= 0) {
+          const ix = 0.5 * (prevX + x);
+          const rhs = ix * ix * ix + a * ix + b;
+          if (rhs > 0.02) {
+            const iy = Math.sqrt(rhs);
+            [iy, -iy].forEach(yVal => {
+              const pt = toPx(ix, yVal);
+              ctx.fillStyle = '#fbbf24';
+              ctx.beginPath();
+              ctx.moveTo(pt.px, pt.py - 6);
+              ctx.lineTo(pt.px + 5, pt.py + 4);
+              ctx.lineTo(pt.px - 5, pt.py + 4);
+              ctx.closePath();
+              ctx.fill();
+            });
+          }
+        }
+        prevX = x;
+        prevV = v;
+      }
+    }
+
+    document.getElementById('m1ASlider').addEventListener('input', e => {
+      state.a = parseFloat(e.target.value);
+      updateModule1();
+    });
+    document.getElementById('m1BSlider').addEventListener('input', e => {
+      state.b = parseFloat(e.target.value);
+      updateModule1();
+    });
+    document.querySelectorAll('.m1-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.a = parseFloat(btn.dataset.a);
+        state.b = parseFloat(btn.dataset.b);
+        document.getElementById('m1ASlider').value = state.a;
+        document.getElementById('m1BSlider').value = state.b;
+        updateModule1();
+      });
+    });
+
+    // =========================================================================
+    // MODULE 2: CHORD-AND-TANGENT GROUP LAW OVER ℝ
+    // =========================================================================
+    const M2_A = -2;
+    const M2_B = 2;
+    const M2_MIN_X = -1.76929;
+
+    function clampCurveX(x) {
+      let cx = Math.max(M2_MIN_X + 0.015, Math.min(3.4, x));
+      while (cx * cx * cx + M2_A * cx + M2_B < 0) {
+        cx += 0.01;
+      }
+      return cx;
+    }
+
+    function evalCurveY(x, sign) {
+      const rhs = Math.max(0, x * x * x + M2_A * x + M2_B);
+      return sign * Math.sqrt(rhs);
+    }
+
+    function updateModule2() {
+      state.pX = clampCurveX(state.pX);
+      state.qX = clampCurveX(state.qX);
+
+      const Px = state.pX;
+      const Py = evalCurveY(Px, state.pSign);
+
+      let Qx = state.qX;
+      let Qy = evalCurveY(Qx, state.qSign);
+
+      if (state.m2Mode === 'double') {
+        Qx = Px;
+        Qy = Py;
+      } else if (state.m2Mode === 'inverse') {
+        Qx = Px;
+        Qy = -Py;
+      }
+
+      const logEl = document.getElementById('m2ArithmeticLog');
+      let geom = { Px, Py, Qx, Qy, isVertical: false };
+
+      if (state.m2Mode === 'inverse' || (Math.abs(Px - Qx) < 0.04 && Math.abs(Py + Qy) < 0.08)) {
+        geom.isVertical = true;
+        logEl.innerHTML = `
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-studio-border">
+            <span class="text-sky-400">P</span> = (${Px.toFixed(3)}, ${Py.toFixed(3)})<br/>
+            <span class="text-rose-400">-P</span> = (${Px.toFixed(3)}, ${(-Py).toFixed(3)})
+          </div>
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-rose-400/40 text-rose-300">
+            Vertical chord <span class="text-white">x = ${Px.toFixed(3)}</span> intersects the curve only at P, -P, and the projective point at infinity <span class="text-gold font-bold">𝒪</span>.<br/>
+            Therefore: <strong class="text-white">P + (-P) = 𝒪</strong>.
+          </div>
+        `;
+      } else {
+        const isDoubling = state.m2Mode === 'double' || Math.hypot(Px - Qx, Py - Qy) < 0.05;
+        const lambda = isDoubling
+          ? (3 * Px * Px + M2_A) / (2 * Py)
+          : (Qy - Py) / (Qx - Px);
+        const Rx = lambda * lambda - Px - Qx;
+        const negRy = Py + lambda * (Rx - Px);
+        const Ry = -negRy;
+
+        geom = { ...geom, isDoubling, lambda, Rx, negRy, Ry };
+
+        logEl.innerHTML = `
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-studio-border">
+            <span class="text-sky-400">P</span> = (${Px.toFixed(3)}, ${Py.toFixed(3)})<br/>
+            <span class="text-purple-400">${isDoubling ? '2P Tangent at P' : 'Q'}</span> = (${Qx.toFixed(3)}, ${Qy.toFixed(3)})
+          </div>
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-studio-border">
+            <span class="text-gold">1. Slope λ:</span><br/>
+            ${isDoubling
+              ? `λ = (3(${Px.toFixed(2)})² - 2) / (2·${Py.toFixed(2)}) = <strong class="text-gold">${lambda.toFixed(4)}</strong>`
+              : `λ = (${Qy.toFixed(2)} - ${Py.toFixed(2)}) / (${Qx.toFixed(2)} - ${Px.toFixed(2)}) = <strong class="text-gold">${lambda.toFixed(4)}</strong>`}
+          </div>
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-studio-border">
+            <span class="text-rose-400">2. Vieta 3rd Intersection -R:</span><br/>
+            x_R = λ² - xₚ - x_Q = <strong class="text-white">${Rx.toFixed(4)}</strong><br/>
+            y_(-R) = yₚ + λ(x_R - xₚ) = <strong class="text-rose-300">${negRy.toFixed(4)}</strong>
+          </div>
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-emerald-400/40">
+            <span class="text-emerald-400 font-bold">3. Reflect Across x-Axis → R = ${isDoubling ? '2P' : 'P + Q'}:</span><br/>
+            <strong class="text-emerald-300 text-sm">R = (${Rx.toFixed(4)}, ${Ry.toFixed(4)})</strong>
+          </div>
+        `;
+      }
+
+      renderCanvasMod2(geom);
+    }
+
+    function renderCanvasMod2(geom) {
+      const canvas = document.getElementById('canvasMod2');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      ctx.clearRect(0, 0, width, height);
+
+      const xRange = state.m2Zoom;
+      const yRange = xRange * (height / width);
+      const toPx = (x, y) => ({
+        px: width * 0.5 + (x / xRange) * (width * 0.5),
+        py: height * 0.5 - (y / yRange) * (height * 0.5)
+      });
+
+      // Subtle Grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
+      ctx.lineWidth = 1;
+      const step = Math.ceil(xRange);
+      for (let gx = -step; gx <= step; gx++) {
+        const s = toPx(gx, 0);
+        ctx.beginPath();
+        ctx.moveTo(s.px, 0);
+        ctx.lineTo(s.px, height);
+        ctx.stroke();
+      }
+      for (let gy = -step; gy <= step; gy++) {
+        const s = toPx(0, gy);
+        ctx.beginPath();
+        ctx.moveTo(0, s.py);
+        ctx.lineTo(width, s.py);
+        ctx.stroke();
+      }
+
+      // Axes
+      const origin = toPx(0, 0);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, origin.py);
+      ctx.lineTo(width, origin.py);
+      ctx.moveTo(origin.px, 0);
+      ctx.lineTo(origin.px, height);
+      ctx.stroke();
+
+      // Curve y^2 = x^3 - 2x + 2
+      [1, -1].forEach(sign => {
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= 700; i++) {
+          const x = M2_MIN_X + (i / 700) * (xRange - M2_MIN_X);
+          const rhs = x * x * x + M2_A * x + M2_B;
+          if (rhs >= 0) {
+            const pt = toPx(x, sign * Math.sqrt(rhs));
+            if (!started) {
+              ctx.moveTo(pt.px, pt.py);
+              started = true;
+            } else {
+              ctx.lineTo(pt.px, pt.py);
+            }
+          }
+        }
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+      });
+
+      const pScr = toPx(geom.Px, geom.Py);
+      const qScr = toPx(geom.Qx, geom.Qy);
+
+      if (geom.isVertical) {
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pScr.px, 0);
+        ctx.lineTo(pScr.px, height);
+        ctx.stroke();
+
+        drawMarker(ctx, pScr.px, pScr.py, '#38bdf8', 'P', true);
+        drawMarker(ctx, qScr.px, qScr.py, '#fb7185', '-P', true);
+        return;
+      }
+
+      // Secant / Tangent Line
+      const xLeft = -xRange;
+      const xRight = xRange;
+      const yLeft = geom.Py + geom.lambda * (xLeft - geom.Px);
+      const yRight = geom.Py + geom.lambda * (xRight - geom.Px);
+      const l0 = toPx(xLeft, yLeft);
+      const l1 = toPx(xRight, yRight);
+
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(l0.px, l0.py);
+      ctx.lineTo(l1.px, l1.py);
+      ctx.stroke();
+
+      // Dashed Vertical Reflection Line from -R to R
+      const negRScr = toPx(geom.Rx, geom.negRy);
+      const rScr = toPx(geom.Rx, geom.Ry);
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(negRScr.px, negRScr.py);
+      ctx.lineTo(rScr.px, rScr.py);
+      ctx.stroke();
+      ctx.restore();
+
+      drawMarker(ctx, negRScr.px, negRScr.py, '#fb7185', '-R', false);
+      drawMarker(ctx, rScr.px, rScr.py, '#34d399', geom.isDoubling ? 'R = 2P' : 'R = P+Q', true);
+      drawMarker(ctx, pScr.px, pScr.py, '#38bdf8', 'P', true);
+      if (!geom.isDoubling) {
+        drawMarker(ctx, qScr.px, qScr.py, '#a855f7', 'Q', true);
+      }
+    }
+
+    // Drag P or Q along real curve
+    const canvasMod2 = document.getElementById('canvasMod2');
+    function getM2Pointer(evt) {
+      const rect = canvasMod2.getBoundingClientRect();
+      const cx = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const cy = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return { px: cx - rect.left, py: cy - rect.top, width: rect.width, height: rect.height };
+    }
+
+    function startM2Drag(evt) {
+      const pos = getM2Pointer(evt);
+      const xRange = state.m2Zoom;
+      const yRange = xRange * (pos.height / pos.width);
+      const toPx = (x, y) => ({
+        px: pos.width * 0.5 + (x / xRange) * (pos.width * 0.5),
+        py: pos.height * 0.5 - (y / yRange) * (pos.height * 0.5)
+      });
+      const pScr = toPx(state.pX, evalCurveY(state.pX, state.pSign));
+      const qScr = toPx(state.qX, evalCurveY(state.qX, state.qSign));
+
+      const dP = Math.hypot(pos.px - pScr.px, pos.py - pScr.py);
+      const dQ = state.m2Mode === 'add' ? Math.hypot(pos.px - qScr.px, pos.py - qScr.py) : 999;
+
+      if (dP < 28 && dP <= dQ) state.draggingPt = 'P';
+      else if (dQ < 28) state.draggingPt = 'Q';
+    }
+
+    function moveM2Drag(evt) {
+      if (!state.draggingPt) return;
+      if (evt.cancelable) evt.preventDefault();
+      const pos = getM2Pointer(evt);
+      const xRange = state.m2Zoom;
+      const yRange = xRange * (pos.height / pos.width);
+      const mathX = ((pos.px - pos.width * 0.5) / (pos.width * 0.5)) * xRange;
+      const mathY = ((pos.height * 0.5 - pos.py) / (pos.height * 0.5)) * yRange;
+
+      if (state.draggingPt === 'P') {
+        state.pX = clampCurveX(mathX);
+        state.pSign = mathY >= 0 ? 1 : -1;
+      } else if (state.draggingPt === 'Q') {
+        state.qX = clampCurveX(mathX);
+        state.qSign = mathY >= 0 ? 1 : -1;
+      }
+      updateModule2();
+    }
+
+    canvasMod2.addEventListener('mousedown', startM2Drag);
+    window.addEventListener('mousemove', moveM2Drag);
+    window.addEventListener('mouseup', () => { state.draggingPt = null; });
+
+    canvasMod2.addEventListener('touchstart', startM2Drag, { passive: true });
+    canvasMod2.addEventListener('touchmove', moveM2Drag, { passive: false });
+    canvasMod2.addEventListener('touchend', () => { state.draggingPt = null; });
+
+    document.querySelectorAll('.m2-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.m2Mode = btn.dataset.m2mode;
+        document.querySelectorAll('.m2-mode-btn').forEach(b => {
+          b.className = 'm2-mode-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white transition';
+        });
+        btn.className = 'm2-mode-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition';
+        updateModule2();
+      });
+    });
+
+    document.getElementById('m2ZoomSlider').addEventListener('input', e => {
+      state.m2Zoom = parseFloat(e.target.value);
+      updateModule2();
+    });
+
+    document.getElementById('m2ResetPtsBtn').addEventListener('click', () => {
+      state.pX = -1.45;
+      state.pSign = 1;
+      state.qX = 0.45;
+      state.qSign = 1;
+      updateModule2();
+    });
+
+    // =========================================================================
+    // MODULE 3: FINITE FIELDS F_p, 2D LATTICE & 3D TORUS (T^2 = S^1 x S^1)
+    // =========================================================================
+    let m3NextSelectP = true;
+
+    function updateEEASolver() {
+      const p = state.p;
+      const kInput = document.getElementById('eeaKInput');
+      let k = mod(parseInt(kInput.value, 10) || 1, p);
+      if (k === 0) k = 1;
+
+      const res = extendedGCD(k, p);
+      const inv = mod(res.x, p);
+      document.getElementById('eeaResultBadge').textContent = `${k}⁻¹ ≡ ${inv} (mod ${p})`;
+
+      let html = `<div class="mb-1 text-slate-400">Bezout Identity: (${k})(${res.x}) + (${p})(${res.y}) = ${res.gcd} ⇒ ${k}·${inv} ≡ 1 (mod ${p})</div>`;
+      html += '<table class="w-full text-left"><thead><tr class="text-slate-400 border-b border-studio-border"><th>Step</th><th>Quotient q</th><th>Remainder r</th><th>Bezout s</th><th>Bezout t</th></tr></thead><tbody>';
+      res.steps.forEach((st, idx) => {
+        html += `<tr><td>${idx}</td><td>${st.q}</td><td>${st.r}</td><td class="text-gold">${st.s}</td><td>${st.t}</td></tr>`;
+      });
+      html += '</tbody></table>';
+      document.getElementById('eeaStepsTable').innerHTML = html;
+    }
+
+    function recomputeFiniteFieldCurve() {
+      const p = state.p;
+      const a = mod(state.fa, p);
+      const b = mod(state.fb, p);
+      state.fa = a;
+      state.fb = b;
+
+      const disc = mod(-16 * (4 * a * a * a + 27 * b * b), p);
+      const discBadge = document.getElementById('m3DiscBadge');
+      if (disc === 0) {
+        discBadge.textContent = 'Δ ≡ 0 (mod p) SINGULAR';
+        discBadge.className = 'text-rose-400 font-bold';
+      } else {
+        discBadge.textContent = `Δ ≡ ${disc} ≢ 0 (mod p)`;
+        discBadge.className = 'text-sky-300';
+      }
+
+      const pts = [];
+      for (let x = 0; x < p; x++) {
+        const rhs = mod(x * x * x + a * x + b, p);
+        for (let y = 0; y < p; y++) {
+          if (mod(y * y, p) === rhs) {
+            pts.push({ x, y });
+          }
+        }
+      }
+      state.points = pts;
+      const groupOrder = pts.length + 1;
+      document.getElementById('m3OrderBadge').textContent = `#E(𝔽_${p}) = ${groupOrder}`;
+
+      state.pointOrders = pts.map(pt => computePointOrder(pt, a, p));
+      state.maxOrder = Math.max(1, ...state.pointOrders);
+
+      const pSel = document.getElementById('m3PSelect');
+      const qSel = document.getElementById('m3QSelect');
+      const gSel = document.getElementById('m4GenSelect');
+      pSel.innerHTML = '';
+      qSel.innerHTML = '';
+      gSel.innerHTML = '';
+
+      pts.forEach((pt, idx) => {
+        const ord = state.pointOrders[idx];
+        const isGen = ord === groupOrder;
+        const label = `(${pt.x}, ${pt.y}) [ord=${ord}${isGen ? ' ★' : ''}]`;
+        pSel.add(new Option(label, idx));
+        qSel.add(new Option(label, idx));
+        gSel.add(new Option(label, idx));
+      });
+
+      if (pts.length > 0) {
+        state.m3PIdx = Math.min(state.m3PIdx, pts.length - 1);
+        state.m3QIdx = Math.min(state.m3QIdx, pts.length - 1);
+        pSel.value = state.m3PIdx;
+        qSel.value = state.m3QIdx;
+
+        // Prefer a full-order generator for Module 4
+        const genIdx = state.pointOrders.findIndex(o => o === groupOrder);
+        state.m4GenIdx = genIdx !== -1 ? genIdx : 0;
+        gSel.value = state.m4GenIdx;
+      }
+
+      updateEEASolver();
+      updateModule3();
+      updateModule4();
+      updateModule5();
+    }
+
+    function updateModule3() {
+      const logEl = document.getElementById('m3ArithmeticLog');
+      if (state.points.length === 0) {
+        logEl.innerHTML = '<div class="text-rose-400">No affine points found on this curve mod p.</div>';
+        renderCanvasMod3(null);
+        renderCanvasMod3Torus(null);
+        renderCanvasMod3Chart();
+        return;
+      }
+
+      const P = state.points[state.m3PIdx];
+      const Q = state.points[state.m3QIdx];
+      document.getElementById('m3PSelect').value = state.m3PIdx;
+      document.getElementById('m3QSelect').value = state.m3QIdx;
+
+      const res = fpAdd(P, Q, state.fa, state.p);
+      const st = res.steps;
+
+      if (st.isInfinity) {
+        logEl.innerHTML = `
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-studio-border">
+            <span class="text-sky-400">P</span> = (${P.x}, ${P.y}), &nbsp; <span class="text-purple-400">Q</span> = (${Q.x}, ${Q.y})
+          </div>
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-rose-400/40 text-rose-300">
+            ${st.reason}.<br/>
+            Result: <strong class="text-gold">R = 𝒪 (Point at Infinity)</strong>
+          </div>
+        `;
+      } else {
+        logEl.innerHTML = `
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-studio-border">
+            <span class="text-sky-400">P</span> = (${P.x}, ${P.y}), &nbsp;
+            <span class="text-purple-400">${st.isDoubling ? 'Q = P (Doubling)' : 'Q'}</span> = (${Q.x}, ${Q.y})
+          </div>
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-studio-border">
+            <span class="text-gold">1. Modular Slope λ (mod ${state.p}):</span><br/>
+            ${st.isDoubling
+              ? `num = 3(${P.x})² + ${state.fa} ≡ <strong class="text-white">${st.num}</strong>, &nbsp; den = 2(${P.y}) ≡ <strong class="text-white">${st.den}</strong>`
+              : `num = ${Q.y} - ${P.y} ≡ <strong class="text-white">${st.num}</strong>, &nbsp; den = ${Q.x} - ${P.x} ≡ <strong class="text-white">${st.den}</strong>`}<br/>
+            den⁻¹ ≡ <strong class="text-gold">${st.denInv}</strong> (mod ${state.p}) ⇒ λ ≡ ${st.num} · ${st.denInv} ≡ <strong class="text-gold">${st.lambda}</strong>
+          </div>
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-studio-border">
+            <span class="text-rose-400">2. Third Intersection -R:</span><br/>
+            x_R ≡ ${st.lambda}² - ${P.x} - ${Q.x} ≡ <strong class="text-white">${st.xR}</strong> (mod ${state.p})<br/>
+            y_(-R) ≡ ${P.y} + ${st.lambda}(${st.xR} - ${P.x}) ≡ <strong class="text-rose-300">${st.yNegR}</strong> (mod ${state.p})
+          </div>
+          <div class="p-2.5 rounded-lg bg-studio-elevated border border-emerald-400/40">
+            <span class="text-emerald-400 font-bold">3. Mirror Across y = p/2 → R = ${st.isDoubling ? '2P' : 'P + Q'}:</span><br/>
+            y_R ≡ ${state.p} - ${st.yNegR} ≡ <strong class="text-emerald-300">${st.yR}</strong> (mod ${state.p}) ⇒
+            <strong class="text-emerald-300 text-sm">R = (${st.xR}, ${st.yR})</strong>
+          </div>
+        `;
+      }
+
+      renderCanvasMod3(res);
+      renderCanvasMod3Torus(res);
+      renderCanvasMod3Chart();
+    }
+
+    function getLatticeMapper(width, height, p) {
+      const padL = 34, padR = 16, padT = 34, padB = 34;
+      const plotW = Math.max(20, width - padL - padR);
+      const plotH = Math.max(20, height - padT - padB);
+      const stepX = plotW / p;
+      const stepY = plotH / p;
+      const toPx = (x, y) => ({
+        px: padL + (x + 0.5) * stepX,
+        py: height - padB - (y + 0.5) * stepY
+      });
+      return { padL, padR, padT, padB, plotW, plotH, stepX, stepY, toPx };
+    }
+
+    function renderCanvasMod3(res) {
+      const canvas = document.getElementById('canvasMod3');
+      if (!canvas || canvas.offsetParent === null) return;
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      ctx.clearRect(0, 0, width, height);
+
+      const p = state.p;
+      const { padL, padT, plotW, plotH, stepX, stepY, toPx } = getLatticeMapper(width, height, p);
+
+      // Lattice Grid & Axis Ticks
+      ctx.strokeStyle = 'rgba(36, 50, 82, 0.42)';
+      ctx.lineWidth = 1;
+      const tickStep = p > 50 ? 10 : (p > 25 ? 5 : 2);
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#94a3b8';
+
+      for (let i = 0; i < p; i++) {
+        const cx = padL + (i + 0.5) * stepX;
+        const cy = height - 34 - (i + 0.5) * stepY;
+        if (i % tickStep === 0) {
+          ctx.beginPath();
+          ctx.moveTo(cx, padT);
+          ctx.lineTo(cx, padT + plotH);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(padL, cy);
+          ctx.lineTo(padL + plotW, cy);
+          ctx.stroke();
+
+          ctx.fillText(String(i), cx - 5, height - 18);
+          ctx.fillText(String(i), 10, cy + 3);
+        }
+      }
+
+      // Horizontal Mirror Symmetry Line y = p / 2
+      const midY = height - 34 - (p * 0.5) * stepY;
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.55)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(padL, midY);
+      ctx.lineTo(padL + plotW, midY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Modular Wrap-Around Line Segments
+      const showWrap = document.getElementById('m3ShowWrap').checked;
+      if (showWrap && res && !res.steps.isInfinity && res.steps.lambda !== undefined) {
+        const { P, lambda } = res.steps;
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+        ctx.lineWidth = 1.7;
+        const subSteps = Math.max(120, p * 12);
+        let prevScr = null;
+        let prevRawY = null;
+        for (let s = 0; s <= subSteps; s++) {
+          const x = (s / subSteps) * (p - 0.001);
+          const rawY = mod(P.y + lambda * (x - P.x), p);
+          const scr = toPx(x, rawY);
+          if (prevScr && Math.abs(rawY - prevRawY) < p * 0.45) {
+            ctx.beginPath();
+            ctx.moveTo(prevScr.px, prevScr.py);
+            ctx.lineTo(scr.px, scr.py);
+            ctx.stroke();
+          }
+          prevScr = scr;
+          prevRawY = rawY;
+        }
+      }
+
+      // Vertical Reflection Line from -R to R
+      if (res && !res.steps.isInfinity && res.R && res.negR) {
+        const negScr = toPx(res.negR.x, res.negR.y);
+        const rScr = toPx(res.R.x, res.R.y);
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(negScr.px, negScr.py);
+        ctx.lineTo(rScr.px, rScr.py);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // All Valid Curve Points E(F_p)
+      const dotR = p > 50 ? 2.5 : (p > 25 ? 3.5 : 4.5);
+      state.points.forEach(pt => {
+        const { px, py } = toPx(pt.x, pt.y);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.beginPath();
+        ctx.arc(px, py, dotR, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (state.points.length === 0) return;
+      const P = state.points[state.m3PIdx];
+      const Q = state.points[state.m3QIdx];
+
+      if (res && !res.steps.isInfinity && res.R) {
+        const negScr = toPx(res.negR.x, res.negR.y);
+        const rScr = toPx(res.R.x, res.R.y);
+        drawMarker(ctx, negScr.px, negScr.py, '#fb7185', '-R');
+        drawMarker(ctx, rScr.px, rScr.py, '#34d399', `R(${res.R.x},${res.R.y})`, true);
+      }
+
+      const pScr = toPx(P.x, P.y);
+      drawMarker(ctx, pScr.px, pScr.py, '#38bdf8', `P(${P.x},${P.y})`, true);
+
+      if (P.x !== Q.x || P.y !== Q.y) {
+        const qScr = toPx(Q.x, Q.y);
+        drawMarker(ctx, qScr.px, qScr.py, '#a855f7', `Q(${Q.x},${Q.y})`, true);
+      }
+    }
+
+    // Click on 2D Lattice Point to Select P or Q
+    document.getElementById('canvasMod3').addEventListener('click', e => {
+      if (state.points.length === 0) return;
+      const canvas = e.currentTarget;
+      const rect = canvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+      const { toPx } = getLatticeMapper(rect.width, rect.height, state.p);
+
+      let bestIdx = -1;
+      let bestDist = 18;
+      state.points.forEach((pt, idx) => {
+        const { px, py } = toPx(pt.x, pt.y);
+        const d = Math.hypot(clickX - px, clickY - py);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+
+      if (bestIdx !== -1) {
+        if (m3NextSelectP) state.m3PIdx = bestIdx;
+        else state.m3QIdx = bestIdx;
+        m3NextSelectP = !m3NextSelectP;
+        updateModule3();
+      }
+    });
+
+    // =========================================================================
+    // 3D TORUS (T^2 = S^1 x S^1) PROJECTION & INTERACTIVE RENDERER
+    // =========================================================================
+    function torusPoint3D(xMod, yMod, p, R = 2.15, r = 0.88) {
+      const theta = (2 * Math.PI * xMod) / p;
+      const phi = (2 * Math.PI * yMod) / p;
+      const radial = R + r * Math.cos(phi);
+      // X = (R + r cos phi) cos theta, Y = (R + r cos phi) sin theta, Z = r sin phi
+      // Mapped cleanly into screen-up coordinates
+      return {
+        X: radial * Math.cos(theta),
+        Y: r * Math.sin(phi),
+        Z: radial * Math.sin(theta)
+      };
+    }
+
+    function projectTorus3D(pt3, width, height, camObj) {
+      const cy = Math.cos(camObj.yaw);
+      const sy = Math.sin(camObj.yaw);
+      const x1 = pt3.X * cy - pt3.Z * sy;
+      const z1 = pt3.X * sy + pt3.Z * cy;
+
+      const cp = Math.cos(camObj.pitch);
+      const sp = Math.sin(camObj.pitch);
+      const y2 = pt3.Y * cp - z1 * sp;
+      const z2 = pt3.Y * sp + z1 * cp;
+
+      const fov = 7.2;
+      const dist = fov + z2;
+      const persp = fov / Math.max(1.5, dist);
+      const baseScale = Math.min(width, height) * 0.165 * camObj.zoom;
+
+      return {
+        px: width * 0.5 + x1 * persp * baseScale,
+        py: height * 0.5 - y2 * persp * baseScale,
+        depth: z2,
+        persp
+      };
+    }
+
+    function renderTorusBackdropMesh(ctx, width, height, p, camObj) {
+      const R = 2.15;
+      const r = 0.88;
+      const torSegs = 48;
+      const polSegs = 28;
+
+      // 1. Subtle Toroidal Rings (constant poloidal angle phi / y)
+      const latCount = Math.min(12, Math.max(6, Math.floor(p / 2)));
+      for (let j = 0; j < latCount; j++) {
+        const yVal = (j / latCount) * p;
+        ctx.beginPath();
+        for (let i = 0; i <= torSegs; i++) {
+          const xVal = (i / torSegs) * p;
+          const scr = projectTorus3D(torusPoint3D(xVal, yVal, p, R, r), width, height, camObj);
+          if (i === 0) ctx.moveTo(scr.px, scr.py);
+          else ctx.lineTo(scr.px, scr.py);
+        }
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.13)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // 2. Subtle Poloidal Meridians (constant toroidal angle theta / x)
+      const lonCount = Math.min(16, Math.max(8, p));
+      for (let i = 0; i < lonCount; i++) {
+        const xVal = (i / lonCount) * p;
+        ctx.beginPath();
+        for (let j = 0; j <= polSegs; j++) {
+          const yVal = (j / polSegs) * p;
+          const scr = projectTorus3D(torusPoint3D(xVal, yVal, p, R, r), width, height, camObj);
+          if (j === 0) ctx.moveTo(scr.px, scr.py);
+          else ctx.lineTo(scr.px, scr.py);
+        }
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // 3. Highlighted Gluing Seam x = 0 (Cyan poloidal ring)
+      ctx.beginPath();
+      for (let j = 0; j <= polSegs; j++) {
+        const yVal = (j / polSegs) * p;
+        const scr = projectTorus3D(torusPoint3D(0, yVal, p, R, r), width, height, camObj);
+        if (j === 0) ctx.moveTo(scr.px, scr.py);
+        else ctx.lineTo(scr.px, scr.py);
+      }
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.48)';
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
+
+      // 4. Highlighted Gluing Seam y = 0 (Emerald outer equator)
+      ctx.beginPath();
+      for (let i = 0; i <= torSegs; i++) {
+        const xVal = (i / torSegs) * p;
+        const scr = projectTorus3D(torusPoint3D(xVal, 0, p, R, r), width, height, camObj);
+        if (i === 0) ctx.moveTo(scr.px, scr.py);
+        else ctx.lineTo(scr.px, scr.py);
+      }
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.48)';
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
+
+      // 5. Inner Equator Mirror-Symmetry Ring y = p / 2 (phi = pi, Dashed Purple)
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= torSegs; i++) {
+        const xVal = (i / torSegs) * p;
+        const scr = projectTorus3D(torusPoint3D(xVal, p / 2, p, R, r), width, height, camObj);
+        if (i === 0) ctx.moveTo(scr.px, scr.py);
+        else ctx.lineTo(scr.px, scr.py);
+      }
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.6)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderCanvasMod3Torus(res) {
+      const canvas = document.getElementById('canvasMod3Torus');
+      if (!canvas || canvas.offsetParent === null) return;
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      ctx.clearRect(0, 0, width, height);
+
+      const p = state.p;
+      const camObj = state.torusCam;
+      const R = 2.15;
+      const r = 0.88;
+
+      renderTorusBackdropMesh(ctx, width, height, p, camObj);
+
+      // Continuous Unbroken Helical Secant / Tangent Geodesic around 3D Torus
+      const showWrap = document.getElementById('m3ShowWrap').checked;
+      if (showWrap && res && !res.steps.isInfinity && res.steps.lambda !== undefined) {
+        const { P, lambda } = res.steps;
+        const helixSteps = Math.max(180, p * 18);
+        for (let i = 0; i < helixSteps; i++) {
+          const x0 = (i / helixSteps) * p;
+          const x1 = ((i + 1) / helixSteps) * p;
+          const y0 = lambda * (x0 - P.x) + P.y;
+          const y1 = lambda * (x1 - P.x) + P.y;
+          const s0 = projectTorus3D(torusPoint3D(x0, y0, p, R, r), width, height, camObj);
+          const s1 = projectTorus3D(torusPoint3D(x1, y1, p, R, r), width, height, camObj);
+          const avgDepth = 0.5 * (s0.depth + s1.depth);
+          const isFront = avgDepth < 0.25;
+          ctx.strokeStyle = isFront ? 'rgba(251, 191, 36, 0.9)' : 'rgba(251, 191, 36, 0.24)';
+          ctx.lineWidth = isFront ? 2.2 : 1.1;
+          ctx.beginPath();
+          ctx.moveTo(s0.px, s0.py);
+          ctx.lineTo(s1.px, s1.py);
+          ctx.stroke();
+        }
+      }
+
+      // Poloidal Meridian Reflection Arc connecting -R = (x_R, y_{-R}) to R = (x_R, y_R)
+      if (res && !res.steps.isInfinity && res.R && res.negR) {
+        const xR = res.R.x;
+        const yStart = res.negR.y;
+        const yEnd = res.R.y;
+        const arcSteps = 28;
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        for (let s = 0; s <= arcSteps; s++) {
+          const t = s / arcSteps;
+          const yInterp = yStart + (yEnd - yStart) * t;
+          const scr = projectTorus3D(torusPoint3D(xR, yInterp, p, R, r), width, height, camObj);
+          if (s === 0) ctx.moveTo(scr.px, scr.py);
+          else ctx.lineTo(scr.px, scr.py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Painter's Algorithm Depth-Sorted Curve Points E(F_p) on 3D Torus Surface
+      const projected = state.points.map((pt, idx) => {
+        const scr = projectTorus3D(torusPoint3D(pt.x, pt.y, p, R, r), width, height, camObj);
+        return { pt, idx, ...scr };
+      });
+      camObj.projectedPts = projected;
+
+      const sorted = [...projected].sort((a, b) => b.depth - a.depth);
+      const baseDot = p > 50 ? 2.4 : (p > 25 ? 3.4 : 4.5);
+
+      sorted.forEach(item => {
+        const isFront = item.depth < 0.2;
+        ctx.fillStyle = isFront ? 'rgba(56, 189, 248, 0.85)' : 'rgba(56, 189, 248, 0.24)';
+        ctx.beginPath();
+        ctx.arc(item.px, item.py, baseDot * (isFront ? 1.08 : 0.78), 0, Math.PI * 2);
+        ctx.fill();
+        if (isFront) {
+          ctx.strokeStyle = 'rgba(8, 13, 26, 0.75)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      });
+
+      if (state.points.length === 0) return;
+      const P = state.points[state.m3PIdx];
+      const Q = state.points[state.m3QIdx];
+
+      if (res && !res.steps.isInfinity && res.R) {
+        const negScr = projectTorus3D(torusPoint3D(res.negR.x, res.negR.y, p, R, r), width, height, camObj);
+        const rScr = projectTorus3D(torusPoint3D(res.R.x, res.R.y, p, R, r), width, height, camObj);
+        drawMarker(ctx, negScr.px, negScr.py, '#fb7185', '-R');
+        drawMarker(ctx, rScr.px, rScr.py, '#34d399', `R(${res.R.x},${res.R.y})`, true);
+      }
+
+      const pScr = projectTorus3D(torusPoint3D(P.x, P.y, p, R, r), width, height, camObj);
+      drawMarker(ctx, pScr.px, pScr.py, '#38bdf8', `P(${P.x},${P.y})`, true);
+
+      if (P.x !== Q.x || P.y !== Q.y) {
+        const qScr = projectTorus3D(torusPoint3D(Q.x, Q.y, p, R, r), width, height, camObj);
+        drawMarker(ctx, qScr.px, qScr.py, '#a855f7', `Q(${Q.x},${Q.y})`, true);
+      }
+    }
+
+    // 3D Torus Mouse/Touch Drag, Wheel Zoom, Click-to-Select & Auto-Spin
+    const canvasMod3Torus = document.getElementById('canvasMod3Torus');
+    function getTorusPointer(evt) {
+      const rect = canvasMod3Torus.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    canvasMod3Torus.addEventListener('mousedown', e => {
+      const pos = getTorusPointer(e);
+      state.torusCam.dragging = true;
+      state.torusCam.moved = false;
+      state.torusCam.lastX = pos.x;
+      state.torusCam.lastY = pos.y;
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (!state.torusCam.dragging) return;
+      const pos = getTorusPointer(e);
+      const dx = pos.x - state.torusCam.lastX;
+      const dy = pos.y - state.torusCam.lastY;
+      if (Math.hypot(dx, dy) > 3) state.torusCam.moved = true;
+      state.torusCam.yaw += dx * 0.011;
+      state.torusCam.pitch = Math.max(-1.42, Math.min(1.42, state.torusCam.pitch + dy * 0.011));
+      state.torusCam.lastX = pos.x;
+      state.torusCam.lastY = pos.y;
+      const res = state.points.length ? fpAdd(state.points[state.m3PIdx], state.points[state.m3QIdx], state.fa, state.p) : null;
+      renderCanvasMod3Torus(res);
+    });
+
+    window.addEventListener('mouseup', () => {
+      state.torusCam.dragging = false;
+    });
+
+    canvasMod3Torus.addEventListener('touchstart', e => {
+      const pos = getTorusPointer(e);
+      state.torusCam.dragging = true;
+      state.torusCam.moved = false;
+      state.torusCam.lastX = pos.x;
+      state.torusCam.lastY = pos.y;
+    }, { passive: true });
+
+    canvasMod3Torus.addEventListener('touchmove', e => {
+      if (!state.torusCam.dragging) return;
+      e.preventDefault();
+      const pos = getTorusPointer(e);
+      const dx = pos.x - state.torusCam.lastX;
+      const dy = pos.y - state.torusCam.lastY;
+      if (Math.hypot(dx, dy) > 3) state.torusCam.moved = true;
+      state.torusCam.yaw += dx * 0.012;
+      state.torusCam.pitch = Math.max(-1.42, Math.min(1.42, state.torusCam.pitch + dy * 0.012));
+      state.torusCam.lastX = pos.x;
+      state.torusCam.lastY = pos.y;
+      const res = state.points.length ? fpAdd(state.points[state.m3PIdx], state.points[state.m3QIdx], state.fa, state.p) : null;
+      renderCanvasMod3Torus(res);
+    }, { passive: false });
+
+    canvasMod3Torus.addEventListener('touchend', () => {
+      state.torusCam.dragging = false;
+    });
+
+    canvasMod3Torus.addEventListener('wheel', e => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.08 : 0.92;
+      state.torusCam.zoom = Math.max(0.55, Math.min(2.6, state.torusCam.zoom * factor));
+      const res = state.points.length ? fpAdd(state.points[state.m3PIdx], state.points[state.m3QIdx], state.fa, state.p) : null;
+      renderCanvasMod3Torus(res);
+    }, { passive: false });
+
+    canvasMod3Torus.addEventListener('click', e => {
+      if (state.torusCam.moved || state.points.length === 0) return;
+      const pos = getTorusPointer(e);
+      let bestIdx = -1;
+      let bestDist = 18;
+      state.torusCam.projectedPts.forEach(item => {
+        if (item.depth > 0.35) return;
+        const d = Math.hypot(pos.x - item.px, pos.y - item.py);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = item.idx;
+        }
+      });
+      if (bestIdx !== -1) {
+        if (m3NextSelectP) state.m3PIdx = bestIdx;
+        else state.m3QIdx = bestIdx;
+        m3NextSelectP = !m3NextSelectP;
+        updateModule3();
+      }
+    });
+
+    let torusSpinTimer = null;
+    document.getElementById('m3TorusSpinBtn').addEventListener('click', e => {
+      state.torusCam.autoSpin = !state.torusCam.autoSpin;
+      e.currentTarget.classList.toggle('bg-sky-500/25', state.torusCam.autoSpin);
+      if (state.torusCam.autoSpin && !torusSpinTimer) {
+        torusSpinTimer = setInterval(() => {
+          if (!state.torusCam.autoSpin) {
+            clearInterval(torusSpinTimer);
+            torusSpinTimer = null;
+            return;
+          }
+          if (!state.torusCam.dragging) {
+            state.torusCam.yaw += 0.022;
+            const res = state.points.length ? fpAdd(state.points[state.m3PIdx], state.points[state.m3QIdx], state.fa, state.p) : null;
+            renderCanvasMod3Torus(res);
+          }
+        }, 30);
+      }
+    });
+
+    document.getElementById('m3TorusZoomIn').addEventListener('click', () => {
+      state.torusCam.zoom = Math.min(2.6, state.torusCam.zoom * 1.15);
+      const res = state.points.length ? fpAdd(state.points[state.m3PIdx], state.points[state.m3QIdx], state.fa, state.p) : null;
+      renderCanvasMod3Torus(res);
+    });
+
+    document.getElementById('m3TorusZoomOut').addEventListener('click', () => {
+      state.torusCam.zoom = Math.max(0.55, state.torusCam.zoom * 0.87);
+      const res = state.points.length ? fpAdd(state.points[state.m3PIdx], state.points[state.m3QIdx], state.fa, state.p) : null;
+      renderCanvasMod3Torus(res);
+    });
+
+    document.getElementById('m3TorusResetBtn').addEventListener('click', () => {
+      state.torusCam.yaw = 0.62;
+      state.torusCam.pitch = 0.56;
+      state.torusCam.zoom = 1.0;
+      const res = state.points.length ? fpAdd(state.points[state.m3PIdx], state.points[state.m3QIdx], state.fa, state.p) : null;
+      renderCanvasMod3Torus(res);
+    });
+
+    document.querySelectorAll('.m3-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.m3View = btn.dataset.m3view;
+        document.querySelectorAll('.m3-view-btn').forEach(b => {
+          b.className = 'm3-view-btn px-2.5 py-1 rounded text-[11px] font-mono font-semibold text-slate-300 hover:text-white transition';
+        });
+        btn.className = 'm3-view-btn px-2.5 py-1 rounded text-[11px] font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition';
+
+        const grid = document.getElementById('m3CanvasesGrid');
+        const flatCard = document.getElementById('m3FlatCard');
+        const torusCard = document.getElementById('m3TorusCard');
+
+        if (state.m3View === 'split') {
+          grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+          flatCard.classList.remove('hidden');
+          torusCard.classList.remove('hidden');
+        } else if (state.m3View === 'torus') {
+          grid.className = 'grid grid-cols-1 gap-3';
+          flatCard.classList.add('hidden');
+          torusCard.classList.remove('hidden');
+        } else {
+          grid.className = 'grid grid-cols-1 gap-3';
+          flatCard.classList.remove('hidden');
+          torusCard.classList.add('hidden');
+        }
+        updateModule3();
+      });
+    });
+
+    function renderCanvasMod3Chart() {
+      const canvas = document.getElementById('canvasMod3Chart');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      ctx.clearRect(0, 0, width, height);
+
+      if (state.points.length === 0) return;
+      const groupOrder = state.points.length + 1;
+      const genCount = state.pointOrders.filter(o => o === groupOrder).length;
+      document.getElementById('m3GenCountBadge').textContent = `${genCount} full generators (order ${groupOrder})`;
+
+      const padL = 28, padR = 12, padT = 18, padB = 26;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+      const barW = Math.max(2, (plotW / state.points.length) * 0.72);
+      const slotW = plotW / state.points.length;
+
+      state.points.forEach((pt, idx) => {
+        const ord = state.pointOrders[idx];
+        const ratio = ord / state.maxOrder;
+        const barH = Math.max(4, ratio * plotH);
+        const bx = padL + idx * slotW + (slotW - barW) * 0.5;
+        const by = padT + plotH - barH;
+        const isGen = ord === groupOrder;
+
+        ctx.fillStyle = isGen ? '#fbbf24' : '#38bdf8';
+        ctx.beginPath();
+        ctx.roundRect(bx, by, barW, barH, 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText(`Max order = ${state.maxOrder}`, padL, 12);
+      ctx.fillText(`Points 1 … ${state.points.length} (Gold = Primitive Generator)`, padL, height - 8);
+    }
+
+    // Module 3 Controls Listeners
+    document.getElementById('m3PrimeSelect').addEventListener('change', e => {
+      state.p = parseInt(e.target.value, 10);
+      recomputeFiniteFieldCurve();
+    });
+    document.getElementById('m3AInput').addEventListener('input', e => {
+      state.fa = parseInt(e.target.value, 10) || 0;
+      recomputeFiniteFieldCurve();
+    });
+    document.getElementById('m3BInput').addEventListener('input', e => {
+      state.fb = parseInt(e.target.value, 10) || 0;
+      recomputeFiniteFieldCurve();
+    });
+    document.getElementById('m3PSelect').addEventListener('change', e => {
+      state.m3PIdx = parseInt(e.target.value, 10);
+      updateModule3();
+    });
+    document.getElementById('m3QSelect').addEventListener('change', e => {
+      state.m3QIdx = parseInt(e.target.value, 10);
+      updateModule3();
+    });
+    document.getElementById('m3ShowWrap').addEventListener('change', () => updateModule3());
+    document.getElementById('eeaKInput').addEventListener('input', () => updateEEASolver());
+
+    document.getElementById('m3DoublePBtn').addEventListener('click', () => {
+      state.m3QIdx = state.m3PIdx;
+      updateModule3();
+    });
+
+    document.getElementById('m3AdvanceBtn').addEventListener('click', () => {
+      if (state.points.length === 0) return;
+      const P = state.points[state.m3PIdx];
+      const Q = state.points[state.m3QIdx];
+      const res = fpAdd(P, Q, state.fa, state.p);
+      if (res && res.R) {
+        const nextIdx = state.points.findIndex(pt => pt.x === res.R.x && pt.y === res.R.y);
+        if (nextIdx !== -1) {
+          state.m3PIdx = nextIdx;
+          updateModule3();
+        }
+      }
+    });
+
+    // =========================================================================
+    // MODULE 4: SCALAR MULTIPLICATION k·G & DOUBLE-AND-ADD (2D + 3D TORUS)
+    // =========================================================================
+    function updateModule4() {
+      if (state.points.length === 0) return;
+      const G = state.points[state.m4GenIdx] || state.points[0];
+      const k = state.m4K;
+      const bin = k.toString(2);
+
+      document.getElementById('m4KDisplay').textContent = `k = ${k} (${bin}₂)`;
+
+      // Build sequential hops 1*G, 2*G, ..., k*G for orbit trajectory
+      const hops = [{ mult: 1, pt: G }];
+      let curr = G;
+      for (let m = 2; m <= k; m++) {
+        curr = fpAdd(curr, G, state.fa, state.p).R;
+        hops.push({ mult: m, pt: curr });
+      }
+
+      const finalPt = hops[hops.length - 1].pt;
+      document.getElementById('m4ResultOverlay').textContent = finalPt
+        ? `${k} · G = (${finalPt.x}, ${finalPt.y})`
+        : `${k} · G = 𝒪`;
+
+      // Build Double-and-Add Binary Execution Trace
+      const traceBody = document.getElementById('m4TraceBody');
+      traceBody.innerHTML = '';
+
+      let acc = G;
+      let mult = 1;
+      let doublings = 0;
+      let additions = 0;
+
+      const initRow = document.createElement('tr');
+      initRow.innerHTML = `
+        <td class="px-3 py-2 text-gold font-bold">1 (MSB)</td>
+        <td class="px-3 py-2 text-sky-300">Initialize Q ← G</td>
+        <td class="px-3 py-2">1·G</td>
+        <td class="px-3 py-2">(${G.x}, ${G.y})</td>
+      `;
+      traceBody.appendChild(initRow);
+
+      for (let i = 1; i < bin.length; i++) {
+        const bit = bin[i];
+        acc = fpAdd(acc, acc, state.fa, state.p).R;
+        mult *= 2;
+        doublings++;
+
+        const dRow = document.createElement('tr');
+        dRow.innerHTML = `
+          <td class="px-3 py-1.5 text-slate-400">${bit}</td>
+          <td class="px-3 py-1.5 text-purple-300">Double: Q ← 2Q</td>
+          <td class="px-3 py-1.5">${mult}·G</td>
+          <td class="px-3 py-1.5">${acc ? `(${acc.x}, ${acc.y})` : '𝒪'}</td>
+        `;
+        traceBody.appendChild(dRow);
+
+        if (bit === '1') {
+          acc = fpAdd(acc, G, state.fa, state.p).R;
+          mult += 1;
+          additions++;
+          const aRow = document.createElement('tr');
+          aRow.className = 'bg-emerald-500/10';
+          aRow.innerHTML = `
+            <td class="px-3 py-1.5 text-emerald-400 font-bold">1</td>
+            <td class="px-3 py-1.5 text-emerald-300">Add Base: Q ← Q + G</td>
+            <td class="px-3 py-1.5 font-bold text-emerald-300">${mult}·G</td>
+            <td class="px-3 py-1.5 font-bold">${acc ? `(${acc.x}, ${acc.y})` : '𝒪'}</td>
+          `;
+          traceBody.appendChild(aRow);
+        }
+      }
+
+      document.getElementById('m4OpsBadge').textContent = `${doublings} Doublings, ${additions} Additions`;
+      renderCanvasMod4(G, hops);
+    }
+
+    function renderCanvasMod4(G, hops) {
+      const canvas = document.getElementById('canvasMod4');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      ctx.clearRect(0, 0, width, height);
+
+      const p = state.p;
+      const visibleLimit = state.m4AnimStep !== null ? Math.min(hops.length, state.m4AnimStep) : hops.length;
+
+      if (state.m4View === '3d') {
+        const camObj = state.m4TorusCam;
+        const R = 2.15;
+        const r = 0.88;
+        renderTorusBackdropMesh(ctx, width, height, p, camObj);
+
+        // Background curve points on 3D torus
+        state.points.forEach(pt => {
+          const scr = projectTorus3D(torusPoint3D(pt.x, pt.y, p, R, r), width, height, camObj);
+          ctx.fillStyle = scr.depth < 0.2 ? 'rgba(148, 163, 184, 0.42)' : 'rgba(148, 163, 184, 0.14)';
+          ctx.beginPath();
+          ctx.arc(scr.px, scr.py, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Curved geodesic arcs 1*G -> 2*G -> ... -> k*G wrapping around T^2
+        for (let i = 1; i < visibleLimit; i++) {
+          const hPrev = hops[i - 1].pt;
+          const hCurr = hops[i].pt;
+          if (!hPrev || !hCurr) continue;
+
+          let dx = hCurr.x - hPrev.x;
+          if (dx > p / 2) dx -= p;
+          if (dx < -p / 2) dx += p;
+          let dy = hCurr.y - hPrev.y;
+          if (dy > p / 2) dy -= p;
+          if (dy < -p / 2) dy += p;
+
+          const ratio = i / Math.max(1, hops.length - 1);
+          const hue = 195 + ratio * 155;
+          ctx.strokeStyle = `hsla(${hue}, 92%, 62%, ${i === visibleLimit - 1 ? 0.95 : 0.72})`;
+          ctx.lineWidth = i === visibleLimit - 1 ? 2.8 : 1.7;
+
+          const arcSegs = 16;
+          ctx.beginPath();
+          for (let s = 0; s <= arcSegs; s++) {
+            const t = s / arcSegs;
+            const scr = projectTorus3D(torusPoint3D(hPrev.x + dx * t, hPrev.y + dy * t, p, R, r), width, height, camObj);
+            if (s === 0) ctx.moveTo(scr.px, scr.py);
+            else ctx.lineTo(scr.px, scr.py);
+          }
+          ctx.stroke();
+
+          const endNodeScr = projectTorus3D(torusPoint3D(hCurr.x, hCurr.y, p, R, r), width, height, camObj);
+          ctx.fillStyle = `hsl(${hue}, 92%, 65%)`;
+          ctx.beginPath();
+          ctx.arc(endNodeScr.px, endNodeScr.py, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const startScr = projectTorus3D(torusPoint3D(G.x, G.y, p, R, r), width, height, camObj);
+        drawMarker(ctx, startScr.px, startScr.py, '#38bdf8', '1·G', true);
+
+        const endHop = hops[visibleLimit - 1];
+        if (endHop && endHop.pt && visibleLimit > 1) {
+          const endScr = projectTorus3D(torusPoint3D(endHop.pt.x, endHop.pt.y, p, R, r), width, height, camObj);
+          drawMarker(ctx, endScr.px, endScr.py, '#fbbf24', `${endHop.mult}·G`, true);
+        }
+        return;
+      }
+
+      // 2D Grid Orbit Mode
+      const { padL, padT, plotW, plotH, stepX, stepY, toPx } = getLatticeMapper(width, height, p);
+
+      ctx.strokeStyle = 'rgba(36, 50, 82, 0.35)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < p; i += (p > 30 ? 4 : 2)) {
+        const cx = padL + (i + 0.5) * stepX;
+        const cy = height - 34 - (i + 0.5) * stepY;
+        ctx.beginPath();
+        ctx.moveTo(cx, padT);
+        ctx.lineTo(cx, padT + plotH);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(padL, cy);
+        ctx.lineTo(padL + plotW, cy);
+        ctx.stroke();
+      }
+
+      state.points.forEach(pt => {
+        const { px, py } = toPx(pt.x, pt.y);
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.beginPath();
+        ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      for (let i = 1; i < visibleLimit; i++) {
+        const hPrev = hops[i - 1].pt;
+        const hCurr = hops[i].pt;
+        if (!hPrev || !hCurr) continue;
+        const s0 = toPx(hPrev.x, hPrev.y);
+        const s1 = toPx(hCurr.x, hCurr.y);
+        const ratio = i / Math.max(1, hops.length - 1);
+        const hue = 195 + ratio * 155;
+        ctx.strokeStyle = `hsla(${hue}, 92%, 62%, 0.78)`;
+        ctx.lineWidth = i === visibleLimit - 1 ? 2.6 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(s0.px, s0.py);
+        ctx.lineTo(s1.px, s1.py);
+        ctx.stroke();
+
+        ctx.fillStyle = `hsl(${hue}, 92%, 65%)`;
+        ctx.beginPath();
+        ctx.arc(s1.px, s1.py, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const startScr = toPx(G.x, G.y);
+      drawMarker(ctx, startScr.px, startScr.py, '#38bdf8', '1·G', true);
+
+      const endHop = hops[visibleLimit - 1];
+      if (endHop && endHop.pt && visibleLimit > 1) {
+        const endScr = toPx(endHop.pt.x, endHop.pt.y);
+        drawMarker(ctx, endScr.px, endScr.py, '#fbbf24', `${endHop.mult}·G`, true);
+      }
+    }
+
+    // Module 4 2D / 3D Torus Orbit Switcher & Orbit Controls
+    document.querySelectorAll('.m4-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.m4View = btn.dataset.m4view;
+        document.querySelectorAll('.m4-view-btn').forEach(b => {
+          b.className = 'm4-view-btn px-2.5 py-1 rounded text-[11px] font-mono font-semibold text-slate-300 hover:text-white transition';
+        });
+        btn.className = 'm4-view-btn px-2.5 py-1 rounded text-[11px] font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition';
+        document.getElementById('m4TrajectoryHint').textContent = state.m4View === '3d'
+          ? 'Drag 3D torus to orbit • Scroll to zoom'
+          : '⟶ Pseudo-random trajectory';
+        updateModule4();
+      });
+    });
+
+    const canvasMod4 = document.getElementById('canvasMod4');
+    canvasMod4.addEventListener('mousedown', e => {
+      if (state.m4View !== '3d') return;
+      state.m4TorusCam.dragging = true;
+      state.m4TorusCam.lastX = e.clientX;
+      state.m4TorusCam.lastY = e.clientY;
+    });
+    window.addEventListener('mousemove', e => {
+      if (!state.m4TorusCam.dragging || state.m4View !== '3d') return;
+      const dx = e.clientX - state.m4TorusCam.lastX;
+      const dy = e.clientY - state.m4TorusCam.lastY;
+      state.m4TorusCam.yaw += dx * 0.011;
+      state.m4TorusCam.pitch = Math.max(-1.42, Math.min(1.42, state.m4TorusCam.pitch + dy * 0.011));
+      state.m4TorusCam.lastX = e.clientX;
+      state.m4TorusCam.lastY = e.clientY;
+      updateModule4();
+    });
+    window.addEventListener('mouseup', () => {
+      state.m4TorusCam.dragging = false;
+    });
+    canvasMod4.addEventListener('wheel', e => {
+      if (state.m4View !== '3d') return;
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.08 : 0.92;
+      state.m4TorusCam.zoom = Math.max(0.55, Math.min(2.6, state.m4TorusCam.zoom * factor));
+      updateModule4();
+    }, { passive: false });
+
+    document.getElementById('m4GenSelect').addEventListener('change', e => {
+      state.m4GenIdx = parseInt(e.target.value, 10);
+      state.m4AnimStep = null;
+      updateModule4();
+    });
+    document.getElementById('m4KSlider').addEventListener('input', e => {
+      state.m4K = parseInt(e.target.value, 10);
+      state.m4AnimStep = null;
+      updateModule4();
+    });
+
+    let m4AnimTimer = null;
+    document.getElementById('m4AnimateBtn').addEventListener('click', () => {
+      if (m4AnimTimer) clearInterval(m4AnimTimer);
+      state.m4AnimStep = 1;
+      updateModule4();
+      m4AnimTimer = setInterval(() => {
+        if (state.m4AnimStep >= state.m4K) {
+          clearInterval(m4AnimTimer);
+          m4AnimTimer = null;
+          state.m4AnimStep = null;
+          updateModule4();
+          return;
+        }
+        state.m4AnimStep++;
+        updateModule4();
+      }, 240);
+    });
+
+    // =========================================================================
+    // MODULE 5: INTERACTIVE NUMBER ENCRYPTION & DECRYPTION PLAYGROUND
+    // =========================================================================
+    function updateModule5() {
+      if (state.points.length === 0) return;
+      const G = state.points[state.m4GenIdx] || state.points[0];
+      const p = state.p;
+      const a = state.fa;
+
+      // Tab A: EC ElGamal Point Cipher
+      const m = Math.max(1, parseInt(document.getElementById('m5PlainM').value, 10) || 1);
+      const mode = document.getElementById('m5EncodeMode').value;
+      const dA = Math.max(1, parseInt(document.getElementById('m5AlicePriv').value, 10) || 5);
+      const k = Math.max(1, parseInt(document.getElementById('m5BobNonce').value, 10) || 3);
+
+      let M = null;
+      let encDesc = '';
+      if (mode === 'scalar') {
+        M = fpScalarMul(m, G, a, p);
+        encDesc = `M = ${m} · (${G.x}, ${G.y}) = ${M ? `(${M.x}, ${M.y})` : '𝒪'}`;
+      } else {
+        // Koblitz x-coordinate embedding: find smallest j >= 0 with x = (m*3 + j) mod p on curve
+        let foundPt = null;
+        let usedJ = 0;
+        for (let j = 0; j < p; j++) {
+          const candX = mod(m * 2 + j, p);
+          const hit = state.points.find(pt => pt.x === candX);
+          if (hit) {
+            foundPt = hit;
+            usedJ = j;
+            break;
+          }
+        }
+        M = foundPt || G;
+        encDesc = `Koblitz x = (2·${m} + ${usedJ}) mod ${p} = ${M.x} ⇒ M = (${M.x}, ${M.y})`;
+      }
+      document.getElementById('m5EncodedBox').textContent = encDesc;
+
+      const QA = fpScalarMul(dA, G, a, p);
+      const C1 = fpScalarMul(k, G, a, p);
+      const kQA = fpScalarMul(k, QA, a, p);
+      const C2 = fpAdd(M, kQA, a, p).R;
+
+      document.getElementById('m5CipherBox').innerHTML = `
+        <div>Alice Public Key Q_A = ${dA}·G = <strong class="text-sky-300">${QA ? `(${QA.x}, ${QA.y})` : '𝒪'}</strong></div>
+        <div>C₁ = k·G = ${k}·G = <strong class="text-purple-300">${C1 ? `(${C1.x}, ${C1.y})` : '𝒪'}</strong></div>
+        <div>C₂ = M + ${k}·Q_A = <strong class="text-gold">${C2 ? `(${C2.x}, ${C2.y})` : '𝒪'}</strong></div>
+      `;
+
+      const sharedMask = fpScalarMul(dA, C1, a, p);
+      const negMask = sharedMask ? { x: sharedMask.x, y: mod(-sharedMask.y, p) } : null;
+      const recoveredM = fpAdd(C2, negMask, a, p).R;
+
+      document.getElementById('m5DecryptBox').innerHTML = `
+        <div>Shared Mask d_A·C₁ = <strong class="text-white">${sharedMask ? `(${sharedMask.x}, ${sharedMask.y})` : '𝒪'}</strong></div>
+        <div>Recovered Point M' = C₂ - d_A·C₁ = <strong class="text-emerald-300">${recoveredM ? `(${recoveredM.x}, ${recoveredM.y})` : '𝒪'}</strong></div>
+      `;
+
+      const ok = (M === null && recoveredM === null) ||
+        (M && recoveredM && M.x === recoveredM.x && M.y === recoveredM.y);
+      const badge = document.getElementById('m5VerifyBadge');
+      if (ok) {
+        badge.textContent = `✓ ROUND-TRIP VERIFIED: Recovered M' matches M (${M ? `${M.x}, ${M.y}` : '𝒪'})`;
+        badge.className = 'px-3 py-2 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-xs font-bold text-center';
+      } else {
+        badge.textContent = '⚠ Point mismatch — try another non-identity point';
+        badge.className = 'px-3 py-2 rounded-lg bg-rose-500/20 border border-rose-400/50 text-rose-300 font-mono text-xs font-bold text-center';
+      }
+
+      // Tab B: ECDH Key Agreement
+      const privA = Math.max(1, parseInt(document.getElementById('ecdhPrivA').value, 10) || 6);
+      const privB = Math.max(1, parseInt(document.getElementById('ecdhPrivB').value, 10) || 9);
+      const pubA = fpScalarMul(privA, G, a, p);
+      const pubB = fpScalarMul(privB, G, a, p);
+      const sharedA = fpScalarMul(privA, pubB, a, p);
+      const sharedB = fpScalarMul(privB, pubA, a, p);
+
+      document.getElementById('ecdhPubA').textContent = `Q_A = ${privA}·G = ${pubA ? `(${pubA.x}, ${pubA.y})` : '𝒪'}`;
+      document.getElementById('ecdhPubB').textContent = `Q_B = ${privB}·G = ${pubB ? `(${pubB.x}, ${pubB.y})` : '𝒪'}`;
+      document.getElementById('ecdhSharedBox').innerHTML = `
+        <div>Alice computes ${privA}·Q_B = <strong>${sharedA ? `(${sharedA.x}, ${sharedA.y})` : '𝒪'}</strong></div>
+        <div>Bob computes ${privB}·Q_A = <strong>${sharedB ? `(${sharedB.x}, ${sharedB.y})` : '𝒪'}</strong></div>
+        <div class="text-gold pt-1">Symmetric Key K = x_S = ${sharedA ? sharedA.x : 0}</div>
+      `;
+
+      renderCanvasMod5Security();
+    }
+
+    function renderCanvasMod5Security() {
+      const canvas = document.getElementById('canvasMod5Security');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      ctx.clearRect(0, 0, width, height);
+
+      const items = [
+        { label: 'Toy Field 𝔽₁₇', bits: 4, color: '#fb7185' },
+        { label: 'secp256k1 (ECC 256)', bits: 128, color: '#38bdf8' },
+        { label: 'RSA-3072 (Equivalent)', bits: 128, color: '#a855f7' },
+        { label: 'P-384 (ECC 384)', bits: 192, color: '#34d399' },
+        { label: 'P-521 (ECC 521)', bits: 256, color: '#fbbf24' }
+      ];
+
+      const padL = 165, padR = 55, padT = 16, padB = 16;
+      const plotW = Math.max(40, width - padL - padR);
+      const rowH = (height - padT - padB) / items.length;
+
+      ctx.font = '11px "JetBrains Mono", monospace';
+      items.forEach((it, idx) => {
+        const y = padT + idx * rowH;
+        const barH = Math.min(18, rowH * 0.62);
+        const barW = Math.max(6, (it.bits / 256) * plotW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText(it.label, 10, y + barH * 0.78);
+
+        ctx.fillStyle = 'rgba(36, 50, 82, 0.45)';
+        ctx.beginPath();
+        ctx.roundRect(padL, y, plotW, barH, 4);
+        ctx.fill();
+
+        ctx.fillStyle = it.color;
+        ctx.beginPath();
+        ctx.roundRect(padL, y, barW, barH, 4);
+        ctx.fill();
+
+        ctx.fillStyle = it.color;
+        ctx.fillText(`2^${it.bits}`, padL + barW + 8, y + barH * 0.78);
+      });
+    }
+
+    document.querySelectorAll('.m5-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.m5Tab = btn.dataset.m5tab;
+        document.querySelectorAll('.m5-tab-btn').forEach(b => {
+          b.className = 'm5-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white transition';
+        });
+        btn.className = 'm5-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition';
+
+        document.getElementById('m5TabElGamal').classList.toggle('hidden', state.m5Tab !== 'elgamal');
+        document.getElementById('m5TabECDH').classList.toggle('hidden', state.m5Tab !== 'ecdh');
+        updateModule5();
+      });
+    });
+
+    ['m5PlainM', 'm5EncodeMode', 'm5AlicePriv', 'm5BobNonce', 'ecdhPrivA', 'ecdhPrivB'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateModule5);
+    });
+
+    document.getElementById('m5RandomNonceBtn').addEventListener('click', () => {
+      const randK = 2 + Math.floor(Math.random() * Math.max(5, state.points.length - 1));
+      document.getElementById('m5BobNonce').value = randK;
+      updateModule5();
+    });
+
+    document.getElementById('m5EveCrackBtn').addEventListener('click', () => {
+      if (state.points.length === 0) return;
+      const G = state.points[state.m4GenIdx] || state.points[0];
+      const dA = Math.max(1, parseInt(document.getElementById('m5AlicePriv').value, 10) || 5);
+      const targetQ = fpScalarMul(dA, G, state.fa, state.p);
+      const logEl = document.getElementById('m5EveLog');
+
+      const lines = [];
+      let curr = G;
+      let foundK = null;
+      const maxSteps = state.points.length + 2;
+
+      for (let step = 1; step <= maxSteps; step++) {
+        lines.push(`Test k=${step}: ${step}·G = ${curr ? `(${curr.x}, ${curr.y})` : '𝒪'}`);
+        if ((curr === null && targetQ === null) ||
+            (curr && targetQ && curr.x === targetQ.x && curr.y === targetQ.y)) {
+          foundK = step;
+          break;
+        }
+        curr = fpAdd(curr, G, state.fa, state.p).R;
+      }
+
+      logEl.innerHTML = lines.map(l => `<div>${l}</div>`).join('') +
+        `<div class="text-rose-400 font-bold mt-1">CRACKED in ${foundK} steps! Secret d_A ≡ ${foundK} (mod ord(G))</div>`;
+    });
+
+    // =========================================================================
+    // INITIALIZATION & RESPONSIVE RESIZE
+    // =========================================================================
+    function renderAll() {
+      updateModule1();
+      updateModule2();
+      updateModule3();
+      updateModule4();
+      updateModule5();
+    }
+
+    window.addEventListener('resize', () => {
+      renderAll();
+    });
+
+    // Boot Application
+    updateModule1();
+    updateModule2();
+    recomputeFiniteFieldCurve();
+  })();
+  </script>
+</body>
+</html>

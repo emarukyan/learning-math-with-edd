@@ -1,0 +1,3200 @@
+<!DOCTYPE html>
+<html lang="hy" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Էլիպտիկ կորեր և կրիպտոգրաֆիա. երկրաչափությունից մինչև գաղտնագրում</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'Noto Sans Armenian', 'sans-serif'],
+          mono: ['JetBrains Mono', 'Noto Sans Armenian', 'monospace'],
+        },
+        colors: {
+          studio: {
+            bg: '#080d1a',
+            panel: '#10182b',
+            elevated: '#16213a',
+            border: '#243252',
+            cyan: '#38bdf8',
+            gold: '#fbbf24',
+            emerald: '#34d399',
+            purple: '#a855f7',
+            rose: '#fb7185',
+          }
+        }
+      }
+    }
+  };
+</script>
+<style>
+  html {
+    scroll-behavior: smooth;
+    background-color: #080d1a;
+    color: #e7ecf5;
+  }
+  body {
+    background-color: #080d1a;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.06) 0%, transparent 38%),
+      radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.06) 0%, transparent 42%),
+      radial-gradient(circle at 50% 85%, rgba(52, 211, 153, 0.05) 0%, transparent 45%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 16px;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #080d1a; }
+  ::-webkit-scrollbar-thumb { background: #243252; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: #1e293b;
+    height: 6px;
+    border-radius: 999px;
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #38bdf8;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+    border: 2px solid #080d1a;
+    transition: transform 0.12s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.18);
+  }
+  .canvas-card {
+    position: relative;
+    background: radial-gradient(circle at 50% 50%, #0d1629 0%, #060a14 100%);
+    border: 1px solid #243252;
+    border-radius: 0.875rem;
+    overflow: hidden;
+  }
+  .glow-cyan { box-shadow: 0 0 22px rgba(56, 189, 248, 0.14); }
+  .glow-emerald { box-shadow: 0 0 22px rgba(52, 211, 153, 0.16); }
+  .nav-pill.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #38bdf8;
+  }
+  .nav-pill.completed .dot {
+    background-color: #34d399;
+    box-shadow: 0 0 8px #34d399;
+  }
+</style>
+</head>
+<body class="font-sans text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- ՎԵՐԻՆ ԱՄՐԱՑՎԱԾ ՆԱՎԻԳԱՑԻԱ ԵՎ ԱՌԱՋԸՆԹԱՑԻ ՑՈՒՑԻՉ -->
+  <header class="sticky top-0 z-50 bg-[#080d1a]/90 backdrop-blur-md border-b border-studio-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-purple-500 to-emerald-400 p-[1.5px]">
+            <div class="w-full h-full bg-studio-bg rounded-[10px] flex items-center justify-center font-mono font-bold text-sky-400 text-xs">
+              E(𝔽ₚ)
+            </div>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">
+              Էլիպտիկ կորեր և կրիպտոգրաֆիա
+            </h1>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Անընդհատ երկրաչափությունից ℝ-ի վրա մինչև վերջավոր դաշտերում գաղտնագրում</p>
+          </div>
+        </div>
+
+        <!-- Մոդուլների նավիգացիա -->
+        <nav id="moduleNav" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1">
+          <a href="#mod1" data-mod="1" class="nav-pill active flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-studio-border text-xs font-medium text-slate-300 hover:border-sky-400/50 transition whitespace-nowrap">
+            <span class="dot w-2 h-2 rounded-full bg-sky-400"></span>
+            <span>1. Իրական կորեր</span>
+          </a>
+          <a href="#mod2" data-mod="2" class="nav-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-studio-border text-xs font-medium text-slate-300 hover:border-sky-400/50 transition whitespace-nowrap">
+            <span class="dot w-2 h-2 rounded-full bg-slate-600"></span>
+            <span>2. Խմբային օրենք</span>
+          </a>
+          <a href="#mod3" data-mod="3" class="nav-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-studio-border text-xs font-medium text-slate-300 hover:border-sky-400/50 transition whitespace-nowrap">
+            <span class="dot w-2 h-2 rounded-full bg-slate-600"></span>
+            <span>3. 𝔽ₚ և 3D Տոր</span>
+          </a>
+          <a href="#mod4" data-mod="4" class="nav-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-studio-border text-xs font-medium text-slate-300 hover:border-sky-400/50 transition whitespace-nowrap">
+            <span class="dot w-2 h-2 rounded-full bg-slate-600"></span>
+            <span>4. Սկալյար k·G</span>
+          </a>
+          <a href="#mod5" data-mod="5" class="nav-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-studio-border text-xs font-medium text-slate-300 hover:border-sky-400/50 transition whitespace-nowrap">
+            <span class="dot w-2 h-2 rounded-full bg-slate-600"></span>
+            <span>5. Գաղտնագրում</span>
+          </a>
+        </nav>
+
+        <!-- Առաջընթացի սանդղակ -->
+        <div class="hidden xl:flex items-center gap-2.5">
+          <span class="text-xs font-mono text-slate-400" id="progressLabel">Մոդուլ 1 / 5</span>
+          <div class="w-28 h-2 bg-slate-800 rounded-full overflow-hidden border border-studio-border">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-purple-400 to-emerald-400 transition-all duration-300" style="width: 20%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ՆԵՐԱԾԱԿԱՆ ՊԱՍՏԱՌ -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+    <div class="bg-studio-panel border border-studio-border rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-mono mb-4">
+          <span>ԻՆՏԵՐԱԿՏԻՎ ՄԱԹԵՄԱՏԻԿԱԿԱՆ ՍՏՈՒԴԻԱ</span>
+          <span>•</span>
+          <span>ԱՌԱՆՑ ԲԱՑ ԹՈՂՆՎԱԾ ՔԱՅԼԵՐԻ</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+          Հարթ խորանարդային կորերից մինչև անխորտակելի հանրային բանալիով գաղտնագրում
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Ժամանակակից TLS կապերը, կրիպտոարժույթների դրամապանակները և թվային ստորագրությունները հենվում են <span class="text-sky-400 font-medium">հանրահաշվական երկրաչափության</span> և <span class="text-emerald-400 font-medium">մոդուլային թվերի տեսության</span> զարմանահրաշ կամրջի վրա։ Անցեք բոլոր 5 ինտերակտիվ մոդուլներով. տեղաշարժեք կետերն իրական կորերի վրա, տող առ տող արտածեք լարի և շոշափողի բանաձևերը, ուսումնասիրեք վերջավոր դաշտերի կետերը եռաչափ <strong>3D տորի (T²)</strong> մակերևույթին, հետևեք «Կրկնապատկել-և-գումարել» ուղեծրերին և գաղտնագրեք ու վերծանեք ձեր սեփական գաղտնի թվերը։
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-9xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pb-20">
+
+    <!-- ===================================================================== -->
+    <!-- ՄՈԴՈՒԼ 1. ԻՐԱԿԱՆ ԷԼԻՊՏԻԿ ԿՈՐԵՐ ԵՎ ԴԻՍԿՐԻՄԻՆԱՆՏ                        -->
+    <!-- ===================================================================== -->
+    <section id="mod1" data-module="1" class="scroll-mt-20 bg-studio-panel border border-studio-border rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-studio-border pb-4 mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Մոդուլ 01 • Երկրաչափություն ℝ-ի վրա</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Իրական էլիպտիկ կորեր և դիսկրիմինանտ</h3>
+        </div>
+        <span class="px-3 py-1 rounded-lg bg-studio-elevated border border-studio-border font-mono text-xs text-gold">
+          y² = x³ + ax + b
+        </span>
+      </div>
+
+      <div class="bg-studio-bg/60 border-l-2 border-sky-400/60 rounded-r-lg px-4 py-3 mb-6">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Նախքան գաղտնիքներին անցնելը՝ ծանոթանանք կորի ձևին։ Էլիպտիկ կորը բոլոր այն <span class="font-mono text-sky-300">(x, y)</span> կետերի բազմությունն է, որոնք բավարարում են մեկ խորանարդային հավասարման։ Սովորական իրական թվերի վրա այն գծում է հարթ կոր՝ և հենց <em>հարթությունն</em> է ամենակարևորը. եթե կորն ունենա սուր անկյուն կամ ինքնահատում, Մոդուլ 2-ի գումարման կանոնը միարժեք ուղղություն չի ունենա։ Դիսկրիմինանտը՝ <span class="font-mono text-emerald-300">Δ</span>-ն, այն միակ թիվն է, որը հաստատում է կորի հարթությունը։ Տեղաշարժեք <span class="font-mono">a</span> և <span class="font-mono">b</span> սահիկները և դիտեք, թե ինչպես են փոխվում Δ-ն, իրական արմատները և կորի տոպոլոգիան։
+        </p>
+      </div>
+
+      <!-- Քայլ առ քայլ մաթեմատիկական հիմք -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4">
+          <div class="text-xs font-mono text-sky-400 mb-1">ՔԱՅԼ 1.1 • ԿԱՐՃ ՎԵՅԵՐՇՏՐԱՍԻ ՏԵՍՔ</div>
+          <h4 class="font-semibold text-white text-sm mb-2">Հորիզոնական հայելային սիմետրիա</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Ցանկացած դաշտում, որի բնութագրիչը 2 կամ 3 չէ, ցանկացած էլիպտիկ կոր կարելի է բերել <strong class="text-white">Կարճ Վեյերշտրասի հավասարման</strong>.
+          </p>
+          <div class="my-2 px-3 py-2 rounded-lg bg-studio-bg font-mono text-xs text-sky-300 border border-studio-border/80">
+            y² = x³ + ax + b &nbsp;⟹&nbsp; y = ±√(x³ + ax + b)
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Քանի որ <span class="font-mono text-sky-300">(-y)² = y²</span>, կորի յուրաքանչյուր <span class="font-mono">(x, y)</span> կետ ունի իր ճշգրիտ հայելային արտացոլումը՝ <span class="font-mono">(x, -y)</span>, x-առանցքի նկատմամբ, երբ <span class="font-mono">x³ + ax + b ≥ 0</span>։
+          </p>
+        </div>
+
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4">
+          <div class="text-xs font-mono text-purple-400 mb-1">ՔԱՅԼ 1.2 • ԱՐՄԱՏՆԵՐ ԵՎ ՈՉ ՍԻՆԳՈՒԼՅԱՐՈՒԹՅՈՒՆ</div>
+          <h4 class="font-semibold text-white text-sm mb-2">Ինչու են կրկնակի արմատները խախտում երկրաչափությունը</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Դիցուք <span class="font-mono text-purple-300">f(x) = x³ + ax + b</span>։ Որպեսզի կորը լինի <strong class="text-white">հարթ (ոչ սինգուլյար)</strong>՝ այսինքն յուրաքանչյուր կետում ունենա միակ շոշափող ուղիղ, <span class="font-mono">f(x)</span>-ը և դրա ածանցյալը՝ <span class="font-mono">f'(x) = 3x² + a</span>-ն, չպետք է միաժամանակ զրոյանան։
+          </p>
+          <p class="text-xs text-slate-300 leading-relaxed mt-2">
+            Արտաքսելով <span class="font-mono">x</span>-ը <span class="font-mono">x³ + ax + b = 0</span> և <span class="font-mono">3x² + a = 0</span> հավասարումներից՝ ստանում ենք <span class="font-mono">x = -3b/(2a)</span>, ինչը կրկնակի արմատի դեպքում տալիս է <span class="font-mono text-rose-300">4a³ + 27b² = 0</span>։
+          </p>
+        </div>
+
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4">
+          <div class="text-xs font-mono text-emerald-400 mb-1">ՔԱՅԼ 1.3 • ԴԻՍԿՐԻՄԻՆԱՆՏ Δ</div>
+          <h4 class="font-semibold text-white text-sm mb-2">Կորի տոպոլոգիայի դասակարգում</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Կորի դիսկրիմինանտը՝ <strong class="text-emerald-300">Δ</strong>-ն, սահմանվում է հետևյալ կերպ.
+          </p>
+          <div class="my-2 px-3 py-2 rounded-lg bg-studio-bg font-mono text-xs text-emerald-300 border border-studio-border/80">
+            Δ = -16(4a³ + 27b²) ≠ 0
+          </div>
+          <ul class="text-xs text-slate-300 space-y-1">
+            <li>• <span class="text-emerald-400 font-mono">Δ &gt; 0</span>. Երեք տարբեր իրական արմատ (2 անջատ բաղադրիչ՝ փակ օվալ և անվերջ ճյուղ)։</li>
+            <li>• <span class="text-sky-400 font-mono">Δ &lt; 0</span>. Մեկ իրական արմատ և երկու կոմպլեքս համալուծ արմատ (1 հարթ կապակցված բաղադրիչ)։</li>
+            <li>• <span class="text-rose-400 font-mono">Δ = 0</span>. <strong class="text-rose-300">Սինգուլյար.</strong> Սրացման կետ (<span class="font-mono">a=b=0</span>) կամ ինքնահատվող հանգույց (<span class="font-mono">4a³+27b²=0, a≠0</span>)։</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ինտերակտիվ գրաֆիկ և կառավարում -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7">
+          <div class="canvas-card glow-cyan">
+            <canvas id="canvasMod1" class="w-full h-[380px] sm:h-[430px] block"></canvas>
+            <div class="absolute top-3 left-3 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-xs font-mono">
+              <span class="text-slate-400">Կոր.</span> <span id="m1EqOverlay" class="text-sky-300 font-semibold">y² = x³ - 2x + 2</span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-[11px] font-mono">
+              <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Կոր E(ℝ)</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Իրական արմատներ (y=0)</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold inline-block"></span> Շրջադարձի կետեր (y''=0)</span>
+              </div>
+              <span id="m1TopoTag" class="text-sky-300 font-semibold">1 բաղադրիչ (Δ &lt; 0)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-studio-elevated border border-studio-border rounded-xl p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Կորի պարամետրեր</span>
+              <span class="text-xs font-mono text-slate-400">Միջակայք. [-5, 5]</span>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1.5">
+                <label for="m1SliderA" class="text-slate-200">Պարամետր <span class="text-sky-400 font-bold">a</span> (գծային անդամ)</label>
+                <span id="m1ValA" class="text-sky-400 font-bold">-2.0</span>
+              </div>
+              <input id="m1SliderA" type="range" min="-5" max="5" step="0.1" value="-2" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1.5">
+                <label for="m1SliderB" class="text-slate-200">Պարամետր <span class="text-purple-400 font-bold">b</span> (ազատ անդամ)</label>
+                <span id="m1ValB" class="text-purple-400 font-bold">2.0</span>
+              </div>
+              <input id="m1SliderB" type="range" min="-5" max="5" step="0.1" value="2" class="w-full" />
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-slate-400 mb-2">Մեկ սեղմումով նախընտրած կորեր.</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" data-a="-2" data-b="2" class="m1-preset px-3 py-2 rounded-lg bg-studio-bg hover:bg-sky-500/15 border border-studio-border hover:border-sky-400/50 text-left text-xs transition">
+                  <div class="font-semibold text-white">Ստանդարտ հարթ</div>
+                  <div class="font-mono text-[11px] text-sky-400">a = -2, b = 2</div>
+                </button>
+                <button type="button" data-a="0" data-b="7" class="m1-preset px-3 py-2 rounded-lg bg-studio-bg hover:bg-sky-500/15 border border-studio-border hover:border-sky-400/50 text-left text-xs transition">
+                  <div class="font-semibold text-white">secp256k1 տեսք</div>
+                  <div class="font-mono text-[11px] text-emerald-400">a = 0, b = 7 (Bitcoin/TLS)</div>
+                </button>
+                <button type="button" data-a="-4" data-b="1" class="m1-preset px-3 py-2 rounded-lg bg-studio-bg hover:bg-sky-500/15 border border-studio-border hover:border-sky-400/50 text-left text-xs transition">
+                  <div class="font-semibold text-white">Երկբաղադրիչ կոր</div>
+                  <div class="font-mono text-[11px] text-purple-400">a = -4, b = 1 (Δ &gt; 0)</div>
+                </button>
+                <button type="button" data-a="0" data-b="0" class="m1-preset px-3 py-2 rounded-lg bg-studio-bg hover:bg-rose-500/15 border border-studio-border hover:border-rose-400/50 text-left text-xs transition">
+                  <div class="font-semibold text-rose-300">Սինգուլյար սրացում</div>
+                  <div class="font-mono text-[11px] text-rose-400">a = 0, b = 0 (Δ = 0)</div>
+                </button>
+                <button type="button" data-a="-3" data-b="2" class="m1-preset sm:col-span-2 px-3 py-2 rounded-lg bg-studio-bg hover:bg-rose-500/15 border border-studio-border hover:border-rose-400/50 text-left text-xs transition">
+                  <div class="font-semibold text-rose-300">Ինքնահատվող հանգույց (Node)</div>
+                  <div class="font-mono text-[11px] text-rose-400">a = -3, b = 2 → 4(-3)³ + 27(2)² = -108 + 108 = 0 (Δ = 0)</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Դիսկրիմինանտի ստուգման վահանակ -->
+          <div id="m1FormulaBox" class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-gold">Դիսկրիմինանտի և գրադիենտի ստուգում</span>
+              <span id="m1ValidBadge" class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">
+                ՀԱՐԹ (Δ ≠ 0)
+              </span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+              <div class="bg-studio-panel p-2.5 rounded-lg border border-studio-border">
+                <div class="text-[10px] text-slate-400">4a³</div>
+                <div id="m1Val4a3" class="text-sky-300 font-semibold mt-0.5">-32.00</div>
+              </div>
+              <div class="bg-studio-panel p-2.5 rounded-lg border border-studio-border">
+                <div class="text-[10px] text-slate-400">27b²</div>
+                <div id="m1Val27b2" class="text-purple-300 font-semibold mt-0.5">108.00</div>
+              </div>
+              <div class="bg-studio-panel p-2.5 rounded-lg border border-studio-border">
+                <div class="text-[10px] text-slate-400">Δ = -16(4a³+27b²)</div>
+                <div id="m1ValDelta" class="text-emerald-300 font-semibold mt-0.5">-1216.00</div>
+              </div>
+            </div>
+            <p id="m1SingularityExplain" class="text-xs text-slate-300 leading-relaxed pt-1">
+              Քանի որ <span class="font-mono text-emerald-300">Δ ≠ 0</span>, մասնակի ածանցյալները՝ <span class="font-mono">∂F/∂x = 3x² + a</span> և <span class="font-mono">∂F/∂y = -2y</span>, կորի ոչ մի կետում միաժամանակ չեն զրոյանում։ Յուրաքանչյուր կետ ունի միակ շոշափող ուղիղ, ինչն անհրաժեշտ է Մոդուլ 2-ի խմբային օրենքի համար։
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ՄՈԴՈՒԼ 2. ԼԱՐԻ ԵՎ ՇՈՇԱՓՈՂԻ ԽՄԲԱՅԻՆ ՕՐԵՆՔԸ R-Ի ՎՐԱ                   -->
+    <!-- ===================================================================== -->
+    <section id="mod2" data-module="2" class="scroll-mt-20 bg-studio-panel border border-studio-border rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-studio-border pb-4 mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-purple-400">Մոդուլ 02 • Երկրաչափական հանրահաշիվ</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Լարի և շոշափողի խմբային օրենքը ℝ-ի վրա</h3>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-mono text-slate-300 bg-studio-elevated px-3 py-1.5 rounded-lg border border-studio-border">
+          <span>Կոր.</span>
+          <span id="m2CurveLabel" class="text-sky-400 font-semibold">y² = x³ - 2x + 2</span>
+        </div>
+      </div>
+
+      <div class="bg-studio-bg/60 border-l-2 border-purple-400/60 rounded-r-lg px-4 py-3 mb-6">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Ահա այն միակ գործողությունը, որի վրա հիմնված է ամեն ինչ։ Երկու կետ «գումարելու» համար տարեք դրանցով անցնող ուղիղը, գտեք կորի հետ երրորդ հատման կետը և արտացոլեք այն x-առանցքի նկատմամբ (այս արտացոլումն է ապահովում զուգորդականությունը)։ Երկու տարբեր կետերի դեպքում տանում ենք հատող (լար), իսկ կետն ինքն իրեն գումարելիս՝ շոշափող։ Ստորև բերված քայլերն առանց որևէ բացթողման արտածում են թեքությունը և գումարի կոորդինատները։ Քաշեք <span class="text-sky-400 font-bold">P</span> և <span class="text-purple-400 font-bold">Q</span> կետերը կորի վրայով և հետևեք հաշվարկներին։
+        </p>
+      </div>
+
+      <!-- Ամբողջական հանրահաշվական արտածում -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-emerald-400 font-semibold">ԱՔՍԻՈՄՆԵՐ 1 ԵՎ 2 • ՄԻԱՎՈՐ ԵՎ ՀԱԿԱԴԱՐՁ ՏԱՐՐԵՐ</span>
+            <span class="text-[11px] font-mono text-slate-400">Աբելյան խումբ (E, +)</span>
+          </div>
+          <div class="text-xs text-slate-300 space-y-2 leading-relaxed">
+            <p>
+              <strong class="text-white">1) Միավոր տարր <span class="font-mono text-emerald-300">𝒪</span> (Անվերջ հեռու կետ).</strong> Մենք կցում ենք պրոյեկտիվ <span class="font-mono text-emerald-300">𝒪</span> կետը, որը գտնվում է բոլոր ուղղահայաց ուղիղների անվերջությունում։ Սահմանմամբ՝ <span class="font-mono text-emerald-300">P + 𝒪 = 𝒪 + P = P</span>։
+            </p>
+            <p>
+              <strong class="text-white">2) Հակադարձ տարր <span class="font-mono text-rose-300">-P</span>.</strong> <span class="font-mono">P = (xₚ, yₚ)</span> կետով անցնող ուղղահայաց ուղիղը հատում է կորը իր հայելային <span class="font-mono text-rose-300">-P = (xₚ, -yₚ)</span> կետում և <span class="font-mono">𝒪</span>-ում։ Քանի որ 3 համագիծ կետերի գումարը <span class="font-mono">𝒪</span> է.
+            </p>
+            <div class="px-3 py-2 rounded-lg bg-studio-bg font-mono text-xs text-rose-300 border border-studio-border">
+              P + (-P) + 𝒪 = 𝒪 &nbsp;⟹&nbsp; P + (-P) = 𝒪, &nbsp;որտեղ -P = (xₚ, -yₚ)
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-sky-400 font-semibold">ԱՐՏԱԾՈՒՄ 3 • ԿԵՏԵՐԻ ԳՈՒՄԱՐՈՒՄ (P ≠ ±Q)</span>
+            <span class="text-[11px] font-mono text-slate-400">Վիետի արմատների գումար</span>
+          </div>
+          <div class="text-xs text-slate-300 space-y-1.5 leading-relaxed font-mono bg-studio-bg p-3 rounded-lg border border-studio-border overflow-x-auto">
+            <div class="text-slate-400">// Քայլ Ա. P(xₚ,yₚ) և Q(x_Q,y_Q) կետերով անցնող հատող ուղիղ</div>
+            <div>λ = (y_Q - yₚ) / (x_Q - xₚ), &nbsp; y = λ(x - xₚ) + yₚ = λx + ν &nbsp;(ν = yₚ - λxₚ)</div>
+            <div class="text-slate-400 pt-1">// Քայլ Բ. Տեղադրենք y = λx + ν-ն y² = x³ + ax + b հավասարման մեջ</div>
+            <div>(λx + ν)² = x³ + ax + b &nbsp;⟹&nbsp; λ²x² + 2λνx + ν² = x³ + ax + b</div>
+            <div class="text-sky-300">x³ - λ²x² + (a - 2λν)x + (b - ν²) = 0</div>
+            <div class="text-slate-400 pt-1">// Քայլ Գ. Ըստ Վիետի թեորեմի՝ արմատների գումարը xₚ + x_Q + x_R = λ²</div>
+            <div class="text-emerald-300 font-semibold">x_R = λ² - xₚ - x_Q &nbsp;&nbsp;և&nbsp;&nbsp; y_R = -(λ(x_R - xₚ) + yₚ) = λ(xₚ - x_R) - yₚ</div>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 bg-studio-elevated/80 border border-studio-border rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-gold font-semibold">ԱՐՏԱԾՈՒՄ 4 • ԿԵՏԻ ԿՐԿՆԱՊԱՏԿՈՒՄ (2P = P + P, yₚ ≠ 0)</span>
+            <span class="text-[11px] font-mono text-slate-400">Անբացահայտ դիֆերենցում</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs font-mono bg-studio-bg p-3 rounded-lg border border-studio-border">
+            <div class="space-y-1 text-slate-300">
+              <div class="text-slate-400">// Քայլ Ա. Դիֆերենցենք y² = x³ + ax + b հավասարումն ըստ x-ի</div>
+              <div>d/dx (y²) = d/dx (x³ + ax + b) &nbsp;⟹&nbsp; 2y · (dy/dx) = 3x² + a</div>
+              <div class="text-gold">λ = dy/dx |_(xₚ,yₚ) = (3xₚ² + a) / (2yₚ)</div>
+            </div>
+            <div class="space-y-1 text-slate-300">
+              <div class="text-slate-400">// Քայլ Բ. Շոշափողը հպվում է P-ին 2 պատիկությամբ (x_Q = xₚ)</div>
+              <div>Վիետի արմատների գումարը. xₚ + xₚ + x_R = λ² &nbsp;⟹&nbsp; 2xₚ + x_R = λ²</div>
+              <div class="text-emerald-300 font-semibold">x_R = λ² - 2xₚ &nbsp;&nbsp;և&nbsp;&nbsp; y_R = λ(xₚ - x_R) - yₚ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Կտավ 2 և կենդանի հաշվարկ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-studio-elevated p-2.5 rounded-xl border border-studio-border">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-mode="add" class="m2-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition">
+                Գումարում (P + Q)
+              </button>
+              <button type="button" data-mode="double" class="m2-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-bg text-slate-300 border border-studio-border hover:border-gold/50 transition">
+                Կրկնապատկում (2P)
+              </button>
+              <button type="button" data-mode="inverse" class="m2-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-bg text-slate-300 border border-studio-border hover:border-rose-400/50 transition">
+                Հակադարձ (P + (-P) = 𝒪)
+              </button>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400 px-2">
+              <span>Մասշտաբ</span>
+              <input id="m2Zoom" type="range" min="1" max="6" step="0.5" value="1" class="w-20" />
+              <span id="m2ZoomVal" class="text-sky-400 font-bold">1.0×</span>
+              <span class="ml-1">Քաշեք <span class="text-sky-400 font-bold">P</span> / <span class="text-purple-400 font-bold">Q</span></span>
+            </div>
+          </div>
+
+          <div class="canvas-card glow-cyan">
+            <canvas id="canvasMod2" class="w-full h-[400px] sm:h-[440px] block cursor-grab active:cursor-grabbing touch-none"></canvas>
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-[11px] font-mono">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> P</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span> Q</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span> -R (3-րդ հատում)</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> R = P + Q</span>
+              </div>
+              <span class="text-slate-400">Օգտագործում է Մոդուլ 1-ի a, b-ն</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-studio-bg border border-studio-border rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-studio-border pb-2.5">
+            <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Քայլ առ քայլ կենդանի արտածում</span>
+            <button type="button" id="m2RandomPts" class="px-2.5 py-1 rounded bg-studio-elevated hover:bg-sky-500/20 border border-studio-border text-[11px] font-mono text-sky-300 transition">
+              Նոր կետեր
+            </button>
+          </div>
+
+          <div id="m2LiveCalc" class="space-y-2.5 font-mono text-xs leading-relaxed">
+            <!-- Լրացվում է JS-ով -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ՄՈԴՈՒԼ 3. ՎԵՐՋԱՎՈՐ ԴԱՇՏԵՐ F_p ԵՎ 3D ՏՈՐԻ ՎԻԶՈՒԱԼԻԶԱՑԻԱ              -->
+    <!-- ===================================================================== -->
+    <section id="mod3" data-module="3" class="scroll-mt-20 bg-studio-panel border border-studio-border rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-studio-border pb-4 mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Մոդուլ 03 • Դիսկրետ կրիպտոգրաֆիա և 3D Տոր</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Վերջավոր դաշտեր 𝔽ₚ, մոդուլային թվաբանություն և 3D Տոր (T²)</h3>
+        </div>
+        <span class="px-3 py-1 rounded-lg bg-studio-elevated border border-studio-border font-mono text-xs text-emerald-300">
+          y² ≡ x³ + ax + b (mod p)
+        </span>
+      </div>
+
+      <div class="bg-studio-bg/60 border-l-2 border-emerald-400/60 rounded-r-lg px-4 py-3 mb-6">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Այժմ տեղափոխենք նույն կանոնը ժամացույցի թվատախտակի վրա։ Պահպանենք միայն <span class="font-mono">0 … p−1</span> ամբողջ թվերը և վերցնենք մնացորդը ըստ պարզ <span class="font-mono text-emerald-300">p</span> մոդուլի. հարթ կորը վերածվում է առանձին կետերի ցանցի, բայց գումարման բանաձևերը մնում են բառացիորեն նույնը։ Քանի որ <span class="font-mono">[0, p)²</span> քառակուսու հակադիր եզրերը սոսնձվում են իրար (0 ≡ p), տոպոլոգիապես այս ցանցը կազմում է եռաչափ <strong class="text-sky-300">3D Տոր (T² = S¹ × S¹)</strong>, որտեղ «կտրատված» մոդուլային ուղիղները վերածվում են անխզելի պարուրաձև գեոդեզիկ գծերի։
+        </p>
+      </div>
+
+      <!-- Տեսական քարտեր 3.1, 3.2 և 3.3 (3D Տոր) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4 space-y-2">
+          <div class="text-xs font-mono text-sky-400 font-semibold">ՔԱՅԼ 3.1 • ԻՆՉՈ՞Ւ ℝ-Ը ՓՈԽԱՐԻՆԵԼ ՊԱՐԶ ԴԱՇՏՈՎ 𝔽ₚ</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Իրական թվերն ունեն կլորացման սխալներ և անսահման ճշգրտության աճ։ Կրիպտոգրաֆիայում կոորդինատները սահմանափակվում են պարզ <span class="font-mono text-sky-300">p</span> թվի մոդուլով. <span class="font-mono">𝔽ₚ = {0, 1, 2, …, p - 1}</span>։
+          </p>
+          <ul class="text-xs text-slate-300 space-y-1 pt-1">
+            <li>• <strong class="text-white">Բացարձակ ճշգրտություն.</strong> Ոչ մի կլորացման սխալ. յուրաքանչյուր կոորդինատ տեղավորվում է ֆիքսված բիթերով։</li>
+            <li>• <strong class="text-white">Հայելային սիմետրիա.</strong> Քանի որ <span class="font-mono text-purple-300">(p - y)² ≡ (-y)² ≡ y² (mod p)</span>, կետերն արտացոլվում են <span class="font-mono text-purple-300">y = p / 2</span> հորիզոնական առանցքի նկատմամբ։</li>
+          </ul>
+        </div>
+
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4 space-y-2">
+          <div class="text-xs font-mono text-gold font-semibold">ՔԱՅԼ 3.2 • ԱՌԱՆՑ ԲԱԺԱՆՄԱՆ → ՄՈԴՈՒԼԱՅԻՆ ՀԱԿԱԴԱՐՁ</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Թեքության բանաձևերը պահանջում են բաժանել <span class="font-mono">Δx = x_Q - xₚ</span>-ի (կամ <span class="font-mono">2yₚ</span>-ի) վրա։ <span class="font-mono">𝔽ₚ</span>-ում <span class="font-mono">k</span>-ի վրա բաժանել նշանակում է բազմապատկել դրա <strong class="text-gold">մոդուլային հակադարձով՝ <span class="font-mono">k⁻¹ mod p</span></strong>, որը բավարարում է.
+          </p>
+          <div class="px-3 py-1.5 rounded-lg bg-studio-bg font-mono text-xs text-gold border border-studio-border">
+            k · k⁻¹ ≡ 1 (mod p) &nbsp; (Էվկլիդեսի ընդլայնված ալգորիթմով)
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Հանրահաշվական բանաձևերը՝ <span class="font-mono text-emerald-300">x_R ≡ λ² - xₚ - x_Q (mod p)</span> և <span class="font-mono text-emerald-300">y_R ≡ λ(xₚ - x_R) - yₚ (mod p)</span>, մնում են <strong>100% նույնը</strong>։
+          </p>
+        </div>
+
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4 space-y-2">
+          <div class="text-xs font-mono text-purple-400 font-semibold">ՔԱՅԼ 3.3 • ՏՈՊՈԼՈԳԻԱ. ԻՆՉՈ՞Ւ Է [0, p)² ՑԱՆՑԸ 3D ՏՈՐ (T²)</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Քանի որ <span class="font-mono">x ≡ 0 ≡ p</span> և <span class="font-mono">y ≡ 0 ≡ p</span>, 2D ցանցի ձախ ու աջ եզրերը սոսնձվում են իրար (շրջանագիծ <span class="font-mono">S¹</span>), իսկ վերևի ու ներքևի եզրերը՝ իրար (երկրորդ <span class="font-mono">S¹</span>), ինչը տալիս է <strong class="text-purple-300">3D Տոր T² = S¹ × S¹</strong>.
+          </p>
+          <div class="px-3 py-1.5 rounded-lg bg-studio-bg font-mono text-[11px] text-sky-300 border border-studio-border">
+            θ = 2πx/p, φ = 2πy/p ⟹ X=(R+r·cosφ)cosθ, Y=(R+r·cosφ)sinθ, Z=r·sinφ
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            2D հարթության վրա եզրերից «կտրվող» հատող ուղիղը 3D տորի վրա դառնում է <strong>անընդհատ պարուրաձև գեոդեզիկ գիծ</strong>։
+          </p>
+        </div>
+      </div>
+
+      <!-- Էվկլիդեսի ընդլայնված ալգորիթմի հաշվիչ -->
+      <div class="bg-studio-bg border border-studio-border rounded-xl p-4 sm:p-5 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-gold font-semibold">Ինտերակտիվ գործիք • Էվկլիդեսի ընդլայնված ալգորիթմ (k⁻¹ mod p)</span>
+            <p class="text-xs text-slate-400">Տեսեք, թե ինչպես է Բեզուի նույնությունը՝ <span class="font-mono text-slate-200">s·p + t·k = ԱԸԲ(p, k) = 1</span>, ստանում <span class="font-mono text-gold">k⁻¹ ≡ t (mod p)</span>։</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <label class="text-slate-400">k =</label>
+            <input id="euclidK" type="number" value="7" min="1" max="9999" class="w-20 px-2.5 py-1.5 rounded-lg bg-studio-panel border border-studio-border text-sky-300 font-bold" />
+            <label class="text-slate-400">mod p =</label>
+            <input id="euclidP" type="number" value="17" min="3" max="9999" class="w-20 px-2.5 py-1.5 rounded-lg bg-studio-panel border border-studio-border text-emerald-300 font-bold" />
+            <button type="button" id="euclidRunBtn" class="px-3 py-1.5 rounded-lg bg-gold/20 hover:bg-gold/30 border border-gold/50 text-gold font-semibold transition">
+              Հաշվել k⁻¹
+            </button>
+          </div>
+        </div>
+        <div id="euclidOutput" class="overflow-x-auto">
+          <!-- Լրացվում է JS-ով -->
+        </div>
+      </div>
+
+      <!-- Վերջավոր դաշտի պարամետրերի ընտրության վահանակ -->
+      <div class="bg-studio-elevated/60 border border-studio-border rounded-xl p-4 mb-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Պարզ դաշտ p</label>
+            <select id="m3PrimeSelect" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-border font-mono text-xs text-emerald-300 font-semibold">
+              <option value="11">p = 11</option>
+              <option value="17" selected>p = 17 (Առաջարկվող)</option>
+              <option value="23">p = 23</option>
+              <option value="29">p = 29</option>
+              <option value="37">p = 37</option>
+              <option value="47">p = 47</option>
+              <option value="61">p = 61</option>
+              <option value="97">p = 97</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Պարամետր a (mod p)</label>
+            <input id="m3InputA" type="number" value="2" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-border font-mono text-xs text-sky-300 font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Պարամետր b (mod p)</label>
+            <input id="m3InputB" type="number" value="2" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-border font-mono text-xs text-purple-300 font-semibold" />
+          </div>
+          <div class="lg:col-span-2 flex flex-wrap items-center justify-between gap-2 bg-studio-bg px-3 py-2 rounded-lg border border-studio-border font-mono text-xs">
+            <div>
+              <span class="text-slate-400">Կարգ #E(𝔽ₚ).</span>
+              <span id="m3GroupOrder" class="text-white font-bold ml-1">19 կետ</span>
+            </div>
+            <div id="m3DiscStatus" class="text-emerald-400 font-semibold">Δ mod 17 ≠ 0 ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2D Ցանց և 3D Տոր (T²) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-studio-elevated p-2.5 rounded-xl border border-studio-border">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="m3DoublePBtn" class="px-3 py-1.5 rounded-lg bg-gold/20 hover:bg-gold/30 border border-gold/50 text-gold text-xs font-semibold transition">
+                Կրկնապատկել P (2P)
+              </button>
+              <button type="button" id="m3AdvanceBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-xs font-semibold transition">
+                Դնել P ← R (Շարունակել)
+              </button>
+              <label class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 ml-2 cursor-pointer">
+                <input id="m3ShowWrap" type="checkbox" checked class="accent-sky-400 rounded" />
+                <span>Ցուցադրել տորային գիծը</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-view="split" class="m3-view-btn px-2.5 py-1 rounded text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition">
+                2D + 3D Տոր
+              </button>
+              <button type="button" data-view="torus" class="m3-view-btn px-2.5 py-1 rounded text-xs font-semibold bg-studio-bg text-slate-300 border border-studio-border hover:border-purple-400/50 transition">
+                3D Տոր (T²)
+              </button>
+              <button type="button" data-view="lattice" class="m3-view-btn px-2.5 py-1 rounded text-xs font-semibold bg-studio-bg text-slate-300 border border-studio-border hover:border-emerald-400/50 transition">
+                2D Ցանց
+              </button>
+            </div>
+          </div>
+
+          <!-- 2D և 3D կտավների բեռնարկղ -->
+          <div id="m3VisualGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- 2D Մոդուլային ցանց -->
+            <div id="m3LatticeCard" class="canvas-card glow-emerald">
+              <canvas id="canvasMod3" class="w-full h-[390px] block cursor-pointer"></canvas>
+              <div class="absolute top-2.5 left-2.5 bg-studio-bg/85 backdrop-blur border border-studio-border rounded px-2.5 py-1 text-[11px] font-mono text-emerald-300">
+                2D Հարթ ցանց [0, p)² (Սեղմեք կետերին)
+              </div>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 bg-studio-bg/85 backdrop-blur border border-studio-border rounded px-2.5 py-1 text-[10px] font-mono">
+                <div class="flex items-center gap-2.5">
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400 inline-block"></span> P</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-400 inline-block"></span> Q</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400 inline-block"></span> -R</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> R</span>
+                </div>
+                <span class="text-purple-300">y = p/2 սիմետրիա</span>
+              </div>
+            </div>
+
+            <!-- 3D Տորի կտավ -->
+            <div id="m3TorusCard" class="canvas-card glow-cyan">
+              <canvas id="canvasMod3Torus" class="w-full h-[390px] block cursor-grab active:cursor-grabbing touch-none"></canvas>
+              <div class="absolute top-2.5 left-2.5 bg-studio-bg/85 backdrop-blur border border-studio-border rounded px-2.5 py-1 text-[11px] font-mono text-sky-300">
+                3D Տոր T² = S¹ × S¹ (Քաշեք՝ պտտելու)
+              </div>
+              <div class="absolute top-2.5 right-2.5 flex items-center gap-1">
+                <button type="button" id="m3TorusSpinBtn" class="px-2 py-1 rounded bg-studio-bg/90 border border-studio-border text-[11px] font-mono text-sky-300 hover:border-sky-400 transition">
+                  ↻ Պտտել
+                </button>
+                <button type="button" id="m3TorusResetBtn" class="px-2 py-1 rounded bg-studio-bg/90 border border-studio-border text-[11px] font-mono text-slate-300 hover:border-sky-400 transition">
+                  🧭
+                </button>
+              </div>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 bg-studio-bg/85 backdrop-blur border border-studio-border rounded px-2.5 py-1 text-[10px] font-mono">
+                <span class="text-gold">Անընդհատ պարուրաձև հատող</span>
+                <span class="text-emerald-300">Մերիդիանային արտացոլում (-R → R)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Մոդուլային հաշվարկ և ենթախմբերի կարգերի գրաֆիկ -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-studio-border pb-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold">Մոդուլային գումարման վերլուծություն</span>
+              <span id="m3OpBadge" class="text-[11px] font-mono text-slate-400">P + Q mod p</span>
+            </div>
+            <div id="m3LiveCalc" class="font-mono text-xs space-y-1.5 leading-relaxed">
+              <!-- Լրացվում է JS-ով -->
+            </div>
+          </div>
+
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-purple-400 font-semibold">Ենթախմբերի կարգեր և ծնիչներ</span>
+              <span id="m3MaxOrderBadge" class="text-[11px] font-mono text-emerald-300">Առավելագույն կարգ. 19</span>
+            </div>
+            <p class="text-[11px] text-slate-400">
+              Ըստ Լագրանժի թեորեմի՝ յուրաքանչյուր կետի ցիկլային կարգը բաժանում է <span class="font-mono text-slate-200">#E(𝔽ₚ)</span>-ն։ Ոսկեգույն սյուները նշում են <strong class="text-gold">պարզունակ ծնիչները</strong>։
+            </p>
+            <div class="canvas-card">
+              <canvas id="canvasMod3Chart" class="w-full h-[175px] block"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ՄՈԴՈՒԼ 4. ՍԿԱԼՅԱՐ ԲԱԶՄԱՊԱՏԿՈՒՄ (k · G) ԵՎ ԿՐԿՆԱՊԱՏԿԵԼ-ԵՎ-ԳՈՒՄԱՐԵԼ     -->
+    <!-- ===================================================================== -->
+    <section id="mod4" data-module="4" class="scroll-mt-20 bg-studio-panel border border-studio-border rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-studio-border pb-4 mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-gold">Մոդուլ 04 • Միակողմանի ծուղակ-ֆունկցիա</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Սկալյար բազմապատկում (k · G) և «Կրկնապատկել-և-գումարել» ալգորիթմ</h3>
+        </div>
+        <span class="px-3 py-1 rounded-lg bg-studio-elevated border border-studio-border font-mono text-xs text-gold">
+          Q = k · G = G + G + … + G (k անգամ)
+        </span>
+      </div>
+
+      <div class="bg-studio-bg/60 border-l-2 border-gold/60 rounded-r-lg px-4 py-3 mb-6">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Երբ կետն ինքն իրեն ենք գումարում բազմաթիվ անգամներ, առաջանում է կրիպտոգրաֆիկ միակողմանի ծուղակը։ Ուղիղ ուղղությամբ՝ <span class="font-mono">k</span>-ից ստանալ <span class="font-mono text-gold">k·G</span>, շատ արագ է, քանի որ հաջորդական գումարման փոխարեն մենք <em>կրկնապատկում</em> ենք՝ կարդալով <span class="font-mono">k</span>-ի երկուական բիթերը։ Հակառակ ուղղությամբ՝ տեսնելով <span class="font-mono">k·G</span>-ն և գտնելով գաղտնի <span class="font-mono text-rose-300">k</span>-ն, հայտնի արագ եղանակ չկա։ Այս անհամաչափությունն է ամբողջ անվտանգության հիմքը։
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4">
+          <div class="text-xs font-mono text-emerald-400 font-semibold mb-1">ՈՒՂԻՂ ՈՒՂՂՈՒԹՅՈՒՆ. ԱՐԱԳ — O(log₂ k) ՔԱՅԼ</div>
+          <h4 class="font-semibold text-white text-sm mb-1.5">Երկուական «Կրկնապատկել-և-գումարել» ալգորիթմ</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            256-բիթանոց <span class="font-mono">k ≈ 2²⁵⁶</span> թվի համար <span class="font-mono text-emerald-300">k · G</span> հաշվելիս մենք չենք գումարում <span class="font-mono">G</span>-ն հատիկ-հատիկ։ Կարդում ենք <span class="font-mono">k = (bₘ…b₁b₀)₂</span> բիթերը ձախից աջ. սկսում ենք <span class="font-mono">R = G</span>-ից, <strong class="text-white">կրկնապատկում</strong> ենք ամեն բիթի դեպքում և <strong class="text-white">գումարում G</strong>, երբ <span class="font-mono">bᵢ = 1</span>։ Սա պահանջում է առավելագույնը 256 կրկնապատկում։
+          </p>
+        </div>
+        <div class="bg-studio-elevated/80 border border-studio-border rounded-xl p-4">
+          <div class="text-xs font-mono text-rose-400 font-semibold mb-1">ՀԱԿԱԴԱՐՁ ՈՒՂՂՈՒԹՅՈՒՆ. ԱՆԻՐԱԳՈՐԾԵԼԻ — ECDLP</div>
+          <h4 class="font-semibold text-white text-sm mb-1.5">Էլիպտիկ կորերի դիսկրետ լոգարիթմի խնդիր</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Տրված <span class="font-mono text-sky-300">G</span> և <span class="font-mono text-gold">Q = k · G</span> կետերով գաղտնի <span class="font-mono text-rose-300">k</span>-ն գտնելը կոչվում է <strong class="text-white">ECDLP</strong>։ Մոդուլային պտույտները կետերը կեղծ-պատահականորեն ցրում են <span class="font-mono">𝔽ₚ × 𝔽ₚ</span>-ով մեկ, և Փոլարդի Ռո ալգորիթմը պահանջում է <span class="font-mono text-rose-300">≈ √n ≈ 2¹²⁸</span> գործողություն։
+          </p>
+        </div>
+      </div>
+
+      <!-- Կառավարման վահանակ -->
+      <div class="bg-studio-elevated/60 border border-studio-border rounded-xl p-4 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-4">
+            <label class="block text-xs font-mono text-slate-400 mb-1">Բազային ծնիչ կետ G ∈ E(𝔽ₚ)</label>
+            <select id="m4GenSelect" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-border font-mono text-xs text-sky-300 font-semibold">
+              <!-- Լրացվում է JS-ով -->
+            </select>
+          </div>
+          <div class="md:col-span-5">
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <label for="m4ScalarSlider" class="text-slate-300">Գաղտնի սկալյար <span class="text-gold font-bold">k</span>.</label>
+              <span id="m4ScalarReadout" class="text-gold font-bold">k = 11 (1011₂)</span>
+            </div>
+            <input id="m4ScalarSlider" type="range" min="1" max="18" step="1" value="11" class="w-full" />
+          </div>
+          <div class="md:col-span-3 flex items-center gap-2">
+            <input id="m4ScalarInput" type="number" min="1" max="18" value="11" class="w-20 px-3 py-2 rounded-lg bg-studio-bg border border-studio-border font-mono text-xs text-gold font-bold" />
+            <button type="button" id="m4AnimateBtn" class="flex-1 px-3 py-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-300 text-xs font-semibold transition">
+              ▶ Թռիչքներ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ուղեծրի կտավ (2D կամ 3D Տոր) + Երկուական հետագիծ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 space-y-2.5">
+          <div class="flex items-center justify-between bg-studio-elevated px-3 py-2 rounded-xl border border-studio-border">
+            <span class="text-xs font-mono text-slate-300">Ուղեծրի պատկերման ռեժիմ.</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-m4view="2d" class="m4-view-btn px-2.5 py-1 rounded text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition">
+                2D Ցանց
+              </button>
+              <button type="button" data-m4view="3d" class="m4-view-btn px-2.5 py-1 rounded text-xs font-semibold bg-studio-bg text-slate-300 border border-studio-border hover:border-purple-400/50 transition">
+                3D Տորային ուղեծիր
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-card glow-cyan">
+            <canvas id="canvasMod4" class="w-full h-[390px] sm:h-[430px] block cursor-grab active:cursor-grabbing touch-none"></canvas>
+            <div class="absolute top-3 left-3 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-xs font-mono">
+              <span class="text-slate-400">Արդյունք.</span> <span id="m4ResultOverlay" class="text-gold font-bold">11 · G = (x, y)</span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-studio-bg/85 backdrop-blur border border-studio-border rounded-lg px-3 py-1.5 text-[11px] font-mono">
+              <span class="text-sky-300">● Սկիզբ. 1·G</span>
+              <span id="m4TrajectoryHint" class="text-purple-300">⟶ Կեղծ-պատահական հետագիծ</span>
+              <span class="text-gold font-bold">★ Վերջ. k·G</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-studio-bg border border-studio-border rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-studio-border pb-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-gold font-semibold">Երկուական «Կրկնապատկել-և-գումարել» հետագիծ</span>
+            <span id="m4EfficiencyBadge" class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-[11px]">
+              4 գործողություն 10 գումարման փոխարեն
+            </span>
+          </div>
+          <div id="m4BinaryHeader" class="text-xs font-mono text-slate-300 bg-studio-panel p-2.5 rounded-lg border border-studio-border">
+            <!-- Լրացվում է JS-ով -->
+          </div>
+          <div class="overflow-x-auto max-h-[325px]">
+            <table class="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr class="border-b border-studio-border text-slate-400 text-[11px]">
+                  <th class="py-2 px-2">Բիթ</th>
+                  <th class="py-2 px-2">Գործողություն</th>
+                  <th class="py-2 px-2">Բազմապատիկ</th>
+                  <th class="py-2 px-2">Կետի կոորդինատ</th>
+                </tr>
+              </thead>
+              <tbody id="m4TraceBody" class="divide-y divide-studio-border/50">
+                <!-- Լրացվում է JS-ով -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ՄՈԴՈՒԼ 5. ԹՎԵՐԻ ԻՆՏԵՐԱԿՏԻՎ ԳԱՂՏՆԱԳՐՄԱՆ ԵՎ ՎԵՐԾԱՆՄԱՆ ԽԱՂԱՀՐԱՊԱՐԱԿ     -->
+    <!-- ===================================================================== -->
+    <section id="mod5" data-module="5" class="scroll-mt-20 bg-studio-panel border border-studio-border rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-studio-border pb-4 mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Մոդուլ 05 • Կրիպտոգրաֆիկ լաբորատորիա</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Թվերի ինտերակտիվ գաղտնագրման և վերծանման խաղահրապարակ</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-tab="elgamal" class="m5-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 transition">
+            Ներդիր Ա. Էլիպտիկ Էլ-Գամալ
+          </button>
+          <button type="button" data-tab="ecdh" class="m5-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-bg text-slate-300 border border-studio-border hover:border-sky-400/50 transition">
+            Ներդիր Բ. ECDH + Թվային ծածկագիր
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-studio-bg/60 border-l-2 border-rose-400/60 rounded-r-lg px-4 py-3 mb-6">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Ամեն ինչ միավորվում է այստեղ։ Երկու կողմեր բաց կապուղով կառուցում են ընդհանուր գաղտնի կետ՝ առանց իրենց գաղտնի բանալիներն ուղարկելու, և դրանով կողպում են թիվը։ <strong class="text-emerald-300">Ներդիր Ա</strong>-ն էլիպտիկ Էլ-Գամալն է. բաց տեքստի թիվը կոդավորվում է որպես կորի կետ և քողարկվում։ <strong class="text-sky-300">Ներդիր Բ</strong>-ն ECDH բանալիների համաձայնեցումն է։ Մուտքագրեք ձեր փորձնական թվերը և հետևեք գաղտնագրմանն ու վերծանմանը, ապա գործարկեք Եվայի լրիվ ընտրության հարձակումը։
+        </p>
+      </div>
+
+      <!-- Հանրային դոմենային պարամետրեր -->
+      <div class="bg-studio-elevated border border-studio-border rounded-xl p-4 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+            <span class="text-slate-400 uppercase tracking-wider">Հանրային դոմենային պարամետրեր.</span>
+            <span class="px-2.5 py-1 rounded bg-studio-bg border border-studio-border text-sky-300" id="m5DomainCurve">E(𝔽₁₇): y² ≡ x³ + 2x + 2</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-slate-400">Ծնիչ G =</span>
+              <select id="m5GenSelect" class="px-2.5 py-1 rounded bg-studio-bg border border-studio-border text-emerald-300 font-semibold">
+                <!-- Լրացվում է JS-ով -->
+              </select>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-studio-bg border border-studio-border text-purple-300" id="m5OrderBadge">Ենթախմբի կարգ n = 19</span>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400">Համաժամեցված է Մոդուլ 3-ի կորի հետ</span>
+        </div>
+      </div>
+
+      <!-- ՆԵՐԴԻՐ Ա. ԷԼԻՊՏԻԿ ԷԼ-ԳԱՄԱԼ -->
+      <div id="m5TabElGamal" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Քայլ 1 -->
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-sky-400">ՔԱՅԼ 1 • ԲԱՆԱԼԻՆԵՐԻ ՍՏԵՂԾՈՒՄ (ԱԼԻՍ)</span>
+              <button type="button" id="egRandDa" class="px-2.5 py-1 rounded bg-studio-elevated hover:bg-sky-500/20 border border-studio-border text-[11px] font-mono text-sky-300 transition">
+                🎲 Պատահական d_A
+              </button>
+            </div>
+            <p class="text-xs text-slate-300">
+              Ալիսն ընտրում է գաղտնի ամբողջ թվային բանալի <span class="font-mono text-rose-300">d_A ∈ [2, n - 1]</span> և հրապարակում է իր հանրային բանալի կետը՝ <span class="font-mono text-sky-300">Q_A = d_A · G</span>։
+            </p>
+            <div class="flex flex-wrap items-center gap-3 bg-studio-panel p-3 rounded-lg border border-studio-border font-mono text-xs">
+              <label class="text-slate-400">Գաղտնի բանալի <span class="text-rose-400 font-bold">d_A</span> =</label>
+              <input id="egDaInput" type="number" min="2" max="18" value="6" class="w-20 px-2.5 py-1.5 rounded bg-studio-bg border border-rose-400/50 text-rose-300 font-bold" />
+              <div class="ml-auto text-right">
+                <div class="text-[10px] text-slate-400">Հանրային բանալի Q_A = d_A · G</div>
+                <div id="egQaOut" class="text-sky-300 font-bold">(x, y)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Քայլ 2 -->
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-gold">ՔԱՅԼ 2 • ԹՎԻ ԿՈԴԱՎՈՐՈՒՄ (ԲԱՑ ՏԵՔՍՏ m)</span>
+              <select id="egEncodingMode" class="px-2 py-1 rounded bg-studio-elevated border border-studio-border text-[11px] font-mono text-slate-300">
+                <option value="scalar">Արտապատկերում. M = m · G</option>
+                <option value="koblitz">Կոբլիցի x-ներդրում (x = m·κ + j)</option>
+              </select>
+            </div>
+            <p class="text-xs text-slate-300">
+              Մուտքագրեք գաղտնի թիվ <span class="font-mono text-gold">m</span>՝ այն կորի <span class="font-mono text-gold">M ∈ E(𝔽ₚ)</span> կետի վրա կոդավորելու համար։
+            </p>
+            <div class="flex flex-wrap items-center gap-3 bg-studio-panel p-3 rounded-lg border border-studio-border font-mono text-xs">
+              <label class="text-slate-400">Փորձնական թիվ <span class="text-gold font-bold">m</span> =</label>
+              <input id="egMsgInput" type="number" min="1" max="18" value="7" class="w-20 px-2.5 py-1.5 rounded bg-studio-bg border border-gold/50 text-gold font-bold" />
+              <div class="ml-auto text-right">
+                <div class="text-[10px] text-slate-400" id="egMapFormulaLabel">Կոդավորված կետ M = m · G</div>
+                <div id="egMOut" class="text-gold font-bold">(x, y)</div>
+              </div>
+            </div>
+            <div id="egKoblitzDetail" class="hidden text-[11px] font-mono text-slate-400 bg-studio-panel/70 px-3 py-1.5 rounded border border-studio-border"></div>
+          </div>
+
+          <!-- Քայլ 3 -->
+          <div class="bg-studio-bg border border-studio-border rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-purple-400">ՔԱՅԼ 3 • ԳԱՂՏՆԱԳՐՈՒՄ (ԲՈԲԸ ՈՒՂԱՐԿՈՒՄ Է ԱԼԻՍԻՆ)</span>
+              <button type="button" id="egRandK" class="px-2.5 py-1 rounded bg-studio-elevated hover:bg-purple-500/20 border border-studio-border text-[11px] font-mono text-purple-300 transition">
+                🎲 Նոր պատահական k
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 bg-studio-panel p-2.5 rounded-lg border border-studio-border font-mono text-xs">
+              <label class="text-slate-400">Բոբի միանգամյա թիվ <span class="text-purple-400 font-bold">k</span> =</label>
+              <input id="egKInput" type="number" min="2" max="18" value="5" class="w-20 px-2.5 py-1 rounded bg-studio-bg border border-purple-400/50 text-purple-300 font-bold" />
+              <span class="text-[11px] text-slate-400 ml-auto">Նոր թիվ ամեն հաղորդագրության համար</span>
+            </div>
+            <div id="egEncryptSteps" class="font-mono text-xs space-y-1.5 bg-studio-panel p-3 rounded-lg border border-studio-border leading-relaxed"></div>
+          </div>
+
+          <!-- Քայլ 4 -->
+          <div class="bg-studio-bg border border-emerald-500/35 rounded-xl p-4 sm:p-5 space-y-3 glow-emerald">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold text-emerald-400">ՔԱՅԼ 4 • ՎԵՐԾԱՆՈՒՄ (ԱԼԻՍԸ ՎԵՐԱԿԱՆԳՆՈՒՄ Է m-Ը)</span>
+              <span id="egVerifyBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[11px] font-bold">
+                ՀԱՍՏԱՏՎԱԾ Է
+              </span>
+            </div>
+            <div id="egDecryptSteps" class="font-mono text-xs space-y-1.5 bg-studio-panel p-3 rounded-lg border border-studio-border leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ՆԵՐԴԻՐ Բ. ECDH ԲԱՆԱԼԻՆԵՐԻ ՀԱՄԱՁԱՅՆԵՑՈՒՄ + ԹՎԱՅԻՆ ԾԱԾԿԱԳԻՐ -->
+      <div id="m5TabECDH" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="bg-studio-bg border border-sky-500/30 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-studio-border pb-2">
+              <span class="text-xs font-mono font-bold text-sky-400">ԱԼԻՍ (ՈՒՂԱՐԿՈՂ)</span>
+              <button type="button" id="ecdhRandA" class="px-2 py-0.5 rounded bg-studio-elevated border border-studio-border text-[11px] font-mono text-sky-300">🎲 d_A</button>
+            </div>
+            <div class="font-mono text-xs space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">Գաղտնի բանալի d_A.</span>
+                <input id="ecdhDaInput" type="number" min="2" max="18" value="4" class="w-20 px-2 py-1 rounded bg-studio-panel border border-sky-400/50 text-sky-300 font-bold" />
+              </div>
+              <div id="ecdhAlicePub" class="bg-studio-panel p-2.5 rounded border border-studio-border text-slate-200"></div>
+              <div id="ecdhAliceShared" class="bg-studio-panel p-2.5 rounded border border-emerald-500/40 text-emerald-300"></div>
+              <div class="pt-1 border-t border-studio-border space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-gold">Գաղտնի թիվ m.</span>
+                  <input id="ecdhMsgInput" type="number" min="0" max="96" value="13" class="w-20 px-2 py-1 rounded bg-studio-panel border border-gold/50 text-gold font-bold" />
+                </div>
+                <div id="ecdhAliceCipher" class="bg-studio-panel p-2.5 rounded border border-purple-400/40 text-purple-300"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-studio-elevated/60 border border-studio-border rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div class="text-center border-b border-studio-border pb-2">
+              <span class="text-xs font-mono font-bold text-rose-400">ԲԱՑ ԱՆԱՊԱՀՈՎ ԿԱՊՈՒՂԻ</span>
+              <p class="text-[11px] text-slate-400 mt-0.5">Եվան տեսնում է G, Q_A, Q_B և c ծածկագիրը, բայց երբեք չի տեսնում d_A, d_B կամ S կետը։</p>
+            </div>
+            <div id="ecdhChannelLog" class="font-mono text-xs space-y-2 my-auto"></div>
+            <div class="bg-studio-bg p-2.5 rounded-lg border border-studio-border text-[11px] font-mono text-center text-slate-300">
+              S = d_A · Q_B = d_A(d_B · G) = d_B(d_A · G) = d_B · Q_A
+            </div>
+          </div>
+
+          <div class="bg-studio-bg border border-purple-500/30 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-studio-border pb-2">
+              <span class="text-xs font-mono font-bold text-purple-400">ԲՈԲ (ՍՏԱՑՈՂ)</span>
+              <button type="button" id="ecdhRandB" class="px-2 py-0.5 rounded bg-studio-elevated border border-studio-border text-[11px] font-mono text-purple-300">🎲 d_B</button>
+            </div>
+            <div class="font-mono text-xs space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">Գաղտնի բանալի d_B.</span>
+                <input id="ecdhDbInput" type="number" min="2" max="18" value="9" class="w-20 px-2 py-1 rounded bg-studio-panel border border-purple-400/50 text-purple-300 font-bold" />
+              </div>
+              <div id="ecdhBobPub" class="bg-studio-panel p-2.5 rounded border border-studio-border text-slate-200"></div>
+              <div id="ecdhBobShared" class="bg-studio-panel p-2.5 rounded border border-emerald-500/40 text-emerald-300"></div>
+              <div id="ecdhBobDecrypt" class="bg-studio-panel p-3 rounded border border-emerald-400/60 text-emerald-300"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ԵՎԱՅԻ ԼՐԻՎ ԸՆՏՐՈՒԹՅԱՆ ՍԻՄՈՒԼՅԱՏՈՐ ԵՎ ԱՆՎՏԱՆԳՈՒԹՅԱՆ ՄԱՍՇՏԱԲԻ ԳՐԱՖԻԿ -->
+      <div class="mt-6 bg-studio-bg border border-rose-500/30 rounded-xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-rose-400 font-semibold">Հակառակորդի լաբորատորիա • Եվայի լրիվ ընտրության (Brute-Force) ECDLP սիմուլյատոր</span>
+            <p class="text-xs text-slate-400">
+              Հետևեք, թե ինչպես է Եվան փորձում կոտրել Ալիսի գաղտնի <span class="font-mono text-rose-300">d_A</span> բանալին հանրային <span class="font-mono text-sky-300">Q_A</span> կետից՝ հաջորդաբար ստուգելով <span class="font-mono">1·G, 2·G, 3·G…</span>։
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="eveRunBtn" class="px-4 py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-300 text-xs font-semibold transition">
+              🕵️ Գործարկել Եվայի հարձակումը Q_A-ի վրա
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-2.5 font-mono text-xs">
+            <div class="bg-studio-panel p-3 rounded-lg border border-studio-border space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Թիրախային հանրային բանալի Q_A.</span>
+                <span id="eveTargetQa" class="text-sky-300 font-bold">(x, y)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Ընթացիկ փորձ k · G.</span>
+                <span id="eveCurrentGuess" class="text-slate-200">Սպասում է մեկնարկին…</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Ստուգված քայլեր.</span>
+                <span id="eveStepCounter" class="text-rose-400 font-bold">0 / 19</span>
+              </div>
+            </div>
+            <div id="eveVerdict" class="text-xs text-slate-300 leading-relaxed bg-studio-panel/60 p-3 rounded-lg border border-studio-border">
+              Փոքր ուսումնական պարզ թվերի դեպքում (<span class="text-rose-300">p = 17</span>) Եվան գտնում է <span class="text-rose-300">d_A</span>-ն միլիվայրկյանների ընթացքում։ Իսկ <span class="text-emerald-300">secp256k1 (256-բիթ)</span> կորի վրա Փոլարդի Ռո ալգորիթմը պահանջում է <span class="text-gold">~2¹²⁸ ≈ 3.4 × 10³⁸</span> գործողություն՝ ավելի շատ էներգիա, քան Երկրի օվկիանոսները եռացնելու համար է պահանջվում։
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="canvas-card">
+              <canvas id="canvasMod5Security" class="w-full h-[210px] block"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-studio-border py-6 text-center text-xs text-slate-500 font-mono">
+    Էլիպտիկ կորերի և կրիպտոգրաֆիայի ստուդիա • Հանրահաշվական երկրաչափության, 3D Տորի և վերջավոր դաշտերի ինտերակտիվ լաբորատորիա
+  </footer>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // ՕԺԱՆԴԱԿ ՖՈՒՆԿՑԻԱՆԵՐ. ՄՈԴՈՒԼԱՅԻՆ ԹՎԱԲԱՆՈՒԹՅՈՒՆ, ԷՎԿԼԻԴԵՍ ԵՎ HiDPI ԿՏԱՎ
+  // =========================================================================
+  const mod = (n, p) => ((n % p) + p) % p;
+
+  function extendedGCD(a, b) {
+    let old_r = a, r = b;
+    let old_s = 1, s = 0;
+    let old_t = 0, t = 1;
+    const steps = [];
+    while (r !== 0) {
+      const q = Math.floor(old_r / r);
+      const rem = old_r - q * r;
+      steps.push({
+        q,
+        dividend: old_r,
+        divisor: r,
+        remainder: rem,
+        s: old_s,
+        t: old_t
+      });
+      [old_r, r] = [r, rem];
+      [old_s, s] = [s, old_s - q * s];
+      [old_t, t] = [t, old_t - q * t];
+    }
+    steps.push({
+      q: null,
+      dividend: old_r,
+      divisor: 0,
+      remainder: 0,
+      s: old_s,
+      t: old_t
+    });
+    return { gcd: old_r, x: old_s, y: old_t, steps };
+  }
+
+  function modInverse(k, p) {
+    const kMod = mod(k, p);
+    if (kMod === 0) return null;
+    const { gcd, y } = extendedGCD(p, kMod);
+    if (gcd !== 1) return null;
+    return mod(y, p);
+  }
+
+  function setupHiDPICanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(10, Math.floor(rect.width));
+    const height = Math.max(10, Math.floor(rect.height));
+    if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, width, height };
+  }
+
+  function fmt(num, digits = 3) {
+    if (num === null || num === undefined || Number.isNaN(num)) return '—';
+    const clean = Math.abs(num) < 1e-9 ? 0 : num;
+    return Number(clean.toFixed(digits)).toString();
+  }
+
+  function formatCurveEq(a, b) {
+    const aTerm = a === 0 ? '' : (a === 1 ? ' + x' : (a === -1 ? ' - x' : (a > 0 ? ` + ${fmt(a, 1)}x` : ` - ${fmt(Math.abs(a), 1)}x`)));
+    const bTerm = b === 0 ? '' : (b > 0 ? ` + ${fmt(b, 1)}` : ` - ${fmt(Math.abs(b), 1)}`);
+    return `y² = x³${aTerm}${bTerm}`;
+  }
+
+  // =========================================================================
+  // ԻՐԱԿԱՆ ԷԼԻՊՏԻԿ ԿՈՐԵՐԻ ՕԺԱՆԴԱԿ ՖՈՒՆԿՑԻԱՆԵՐ (ՄՈԴՈՒԼ 1 ԵՎ 2)
+  // =========================================================================
+  function evalCubic(x, a, b) {
+    return x * x * x + a * x + b;
+  }
+
+  function findRealRoots(a, b) {
+    const roots = [];
+    const step = 0.02;
+    let prevX = -10;
+    let prevY = evalCubic(prevX, a, b);
+    for (let x = -10 + step; x <= 10; x += step) {
+      const y = evalCubic(x, a, b);
+      if (Math.abs(y) < 1e-7) {
+        roots.push(x);
+      } else if (prevY * y < 0) {
+        let lo = prevX, hi = x;
+        for (let iter = 0; iter < 40; iter++) {
+          const mid = 0.5 * (lo + hi);
+          const ym = evalCubic(mid, a, b);
+          if (prevY * ym <= 0) hi = mid;
+          else lo = mid;
+        }
+        roots.push(0.5 * (lo + hi));
+      }
+      prevX = x;
+      prevY = y;
+    }
+    if (a <= 0) {
+      const xc = Math.sqrt(-a / 3);
+      [-xc, xc].forEach(cand => {
+        if (Math.abs(evalCubic(cand, a, b)) < 1e-3) {
+          if (!roots.some(r => Math.abs(r - cand) < 0.08)) roots.push(cand);
+        }
+      });
+    }
+    return roots.sort((u, v) => u - v);
+  }
+
+  function findInflectionPoints(a, b) {
+    const g = (x) => 3 * Math.pow(x, 4) + 6 * a * x * x + 12 * b * x - a * a;
+    const pts = [];
+    const step = 0.02;
+    let prevX = -8;
+    let prevG = g(prevX);
+    for (let x = -8 + step; x <= 8; x += step) {
+      const curG = g(x);
+      if (prevG * curG <= 0) {
+        let lo = prevX, hi = x;
+        for (let iter = 0; iter < 35; iter++) {
+          const mid = 0.5 * (lo + hi);
+          if (prevG * g(mid) <= 0) hi = mid;
+          else lo = mid;
+        }
+        const rx = 0.5 * (lo + hi);
+        const y2 = evalCubic(rx, a, b);
+        if (y2 > 1e-4) {
+          const ry = Math.sqrt(y2);
+          pts.push({ x: rx, y: ry }, { x: rx, y: -ry });
+        }
+      }
+      prevX = x;
+      prevG = curG;
+    }
+    return pts;
+  }
+
+  function drawRealCurveSegments(ctx, toPx, a, b, xMin, xMax) {
+    const samples = 1400;
+    const dx = (xMax - xMin) / samples;
+    const upperPts = [];
+    const lowerPts = [];
+
+    const flushBranch = () => {
+      if (upperPts.length > 1) {
+        ctx.beginPath();
+        upperPts.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.px, pt.py) : ctx.lineTo(pt.px, pt.py));
+        ctx.stroke();
+
+        ctx.beginPath();
+        lowerPts.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.px, pt.py) : ctx.lineTo(pt.px, pt.py));
+        ctx.stroke();
+
+        const firstU = upperPts[0], firstL = lowerPts[0];
+        if (Math.abs(firstU.vy) < 0.35) {
+          ctx.beginPath();
+          ctx.moveTo(firstU.px, firstU.py);
+          ctx.lineTo(firstL.px, firstL.py);
+          ctx.stroke();
+        }
+        const lastU = upperPts[upperPts.length - 1], lastL = lowerPts[lowerPts.length - 1];
+        if (Math.abs(lastU.vy) < 0.35) {
+          ctx.beginPath();
+          ctx.moveTo(lastU.px, lastU.py);
+          ctx.lineTo(lastL.px, lastL.py);
+          ctx.stroke();
+        }
+      }
+      upperPts.length = 0;
+      lowerPts.length = 0;
+    };
+
+    for (let i = 0; i <= samples; i++) {
+      const x = xMin + i * dx;
+      const rhs = evalCubic(x, a, b);
+      if (rhs >= 0) {
+        if (upperPts.length === 0 && i > 0) {
+          let lo = x - dx, hi = x;
+          for (let k = 0; k < 18; k++) {
+            const m = 0.5 * (lo + hi);
+            if (evalCubic(m, a, b) >= 0) hi = m; else lo = m;
+          }
+          const p0 = toPx(hi, 0);
+          upperPts.push({ px: p0.x, py: p0.y, vy: 0 });
+          lowerPts.push({ px: p0.x, py: p0.y, vy: 0 });
+        }
+        const y = Math.sqrt(rhs);
+        const pu = toPx(x, y);
+        const pl = toPx(x, -y);
+        upperPts.push({ px: pu.x, py: pu.y, vy: y });
+        lowerPts.push({ px: pl.x, py: pl.y, vy: -y });
+      } else {
+        if (upperPts.length > 0) {
+          let lo = x - dx, hi = x;
+          for (let k = 0; k < 18; k++) {
+            const m = 0.5 * (lo + hi);
+            if (evalCubic(m, a, b) >= 0) lo = m; else hi = m;
+          }
+          const pEnd = toPx(lo, 0);
+          upperPts.push({ px: pEnd.x, py: pEnd.y, vy: 0 });
+          lowerPts.push({ px: pEnd.x, py: pEnd.y, vy: 0 });
+          flushBranch();
+        }
+      }
+    }
+    flushBranch();
+  }
+
+  // =========================================================================
+  // ՀԱՄԸՆԴՀԱՆՈՒՐ ՎԻՃԱԿ (STATE)
+  // =========================================================================
+  const state = {
+    a: -2.0,
+    b: 2.0,
+    m2Mode: 'add',
+    P: { x: -1.35, sign: 1 },
+    Q: { x: 0.45, sign: 1 },
+    m2Zoom: 1,
+    dragging: null,
+
+    p: 17,
+    fa: 2,
+    fb: 2,
+    points: [],
+    pointOrders: [],
+    maxOrder: 1,
+    m3PIdx: 1,
+    m3QIdx: 4,
+    m3View: 'split',
+    torusCam: {
+      yaw: 0.62,
+      pitch: 0.52,
+      zoom: 1.0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      spinning: false
+    },
+    torusProjectedPts: [],
+
+    m4GenIdx: 1,
+    m4K: 11,
+    m4AnimStep: null,
+    m4View: '2d',
+    m4TorusCam: {
+      yaw: 0.62,
+      pitch: 0.52,
+      zoom: 1.0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0
+    },
+
+    m5Tab: 'elgamal',
+    m5GenIdx: 1,
+    egDa: 6,
+    egMsg: 7,
+    egEncMode: 'scalar',
+    egK: 5,
+    ecdhDa: 4,
+    ecdhDb: 9,
+    ecdhMsg: 13,
+    eveTimer: null
+  };
+
+  // =========================================================================
+  // ՄՈԴՈՒԼ 1. ՀԱՇՎԱՐԿ ԵՎ ԳԾԱՊԱՏԿԵՐ
+  // =========================================================================
+  const m1SliderA = document.getElementById('m1SliderA');
+  const m1SliderB = document.getElementById('m1SliderB');
+
+  function updateModule1() {
+    const a = state.a;
+    const b = state.b;
+    document.getElementById('m1ValA').textContent = a.toFixed(1);
+    document.getElementById('m1ValB').textContent = b.toFixed(1);
+    const eqStr = formatCurveEq(a, b);
+    document.getElementById('m1EqOverlay').textContent = eqStr;
+    document.getElementById('m2CurveLabel').textContent = eqStr;
+
+    const term4a3 = 4 * a * a * a;
+    const term27b2 = 27 * b * b;
+    const delta = -16 * (term4a3 + term27b2);
+
+    document.getElementById('m1Val4a3').textContent = term4a3.toFixed(2);
+    document.getElementById('m1Val27b2').textContent = term27b2.toFixed(2);
+    const deltaEl = document.getElementById('m1ValDelta');
+    deltaEl.textContent = Math.abs(delta) < 1e-6 ? '0.00' : delta.toFixed(2);
+
+    const badge = document.getElementById('m1ValidBadge');
+    const topoTag = document.getElementById('m1TopoTag');
+    const explain = document.getElementById('m1SingularityExplain');
+
+    if (Math.abs(delta) < 1e-4) {
+      deltaEl.className = 'text-rose-400 font-bold mt-0.5';
+      badge.className = 'px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/50';
+      badge.textContent = 'ՍԻՆԳՈՒԼՅԱՐ (Δ = 0)';
+      topoTag.className = 'text-rose-400 font-semibold';
+      if (Math.abs(a) < 1e-5 && Math.abs(b) < 1e-5) {
+        topoTag.textContent = 'Սրացման կետ (0, 0)-ում';
+        explain.innerHTML = `<strong class="text-rose-300">Սրացման կետ (Cusp) (0, 0)-ում.</strong> Երկու ճյուղերը հանդիպում են սուր անկյան տակ, որտեղ <span class="font-mono">∂F/∂x = 0</span> և <span class="font-mono">∂F/∂y = 0</span>։ Այդ կետում միակ շոշափող գոյություն չունի, ուստի <span class="font-mono">2·(0,0)</span> կրկնապատկումը խափանվում է։`;
+      } else {
+        const xNode = (-3 * b) / (2 * a);
+        topoTag.textContent = `Ինքնահատվող հանգույց (${fmt(xNode, 2)}, 0)-ում`;
+        explain.innerHTML = `<strong class="text-rose-300">Ինքնահատվող հանգույց (${fmt(xNode, 2)}, 0)-ում.</strong> Կորն ինքն իրեն հատում է երկու տարբեր շոշափող թեքություններով (<span class="font-mono">±√(3x₀)</span>)։ Քանի որ շոշափողը միարժեք չէ, խմբային օրենքը չի գործում։`;
+      }
+    } else if (delta > 0) {
+      deltaEl.className = 'text-purple-300 font-bold mt-0.5';
+      badge.className = 'px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-purple-500/20 text-purple-300 border border-purple-400/40';
+      badge.textContent = 'ՀԱՐԹ (Δ > 0)';
+      topoTag.className = 'text-purple-300 font-semibold';
+      topoTag.textContent = '2 բաղադրիչ (Օվալ + Ճյուղ, Δ > 0)';
+      explain.innerHTML = `Երբ <span class="font-mono text-purple-300">Δ = ${delta.toFixed(1)} &gt; 0</span>, <span class="font-mono">x³ + ax + b = 0</span> հավասարումն ունի <strong>3 տարբեր իրական արմատ</strong>՝ կորը բաժանելով փակ օվալի և աջ անվերջ ճյուղի։ Ամենուր գոյություն ունի միակ շոշափող։`;
+    } else {
+      deltaEl.className = 'text-emerald-300 font-bold mt-0.5';
+      badge.className = 'px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/40';
+      badge.textContent = 'ՀԱՐԹ (Δ < 0)';
+      topoTag.className = 'text-sky-300 font-semibold';
+      topoTag.textContent = '1 կապակցված բաղադրիչ (Δ < 0)';
+      explain.innerHTML = `Երբ <span class="font-mono text-emerald-300">Δ = ${delta.toFixed(1)} &lt; 0</span>, <span class="font-mono">x³ + ax + b = 0</span> հավասարումն ունի <strong>1 իրական արմատ</strong> և 2 կոմպլեքս արմատ՝ կազմելով մեկ հարթ կապակցված կոր։`;
+    }
+
+    renderCanvasMod1();
+    syncModule2PointsToCurve();
+    updateModule2();
+  }
+
+  function renderCanvasMod1() {
+    const canvas = document.getElementById('canvasMod1');
+    const { ctx, width, height } = setupHiDPICanvas(canvas);
+    ctx.clearRect(0, 0, width, height);
+
+    const xMin = -4.5, xMax = 4.5;
+    const ySpan = (xMax - xMin) * (height / width) * 0.5;
+    const yMin = -ySpan, yMax = ySpan;
+
+    const toPx = (x, y) => ({
+      x: ((x - xMin) / (xMax - xMin)) * width,
+      y: height - ((y - yMin) / (yMax - yMin)) * height
+    });
+
+    ctx.lineWidth = 1;
+    for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+      const p = toPx(gx, 0);
+      ctx.strokeStyle = gx === 0 ? 'rgba(148, 163, 184, 0.45)' : 'rgba(36, 50, 82, 0.55)';
+      ctx.beginPath(); ctx.moveTo(p.x, 0); ctx.lineTo(p.x, height); ctx.stroke();
+      if (gx !== 0) {
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.6)';
+        ctx.font = '11px JetBrains Mono';
+        ctx.fillText(gx.toString(), p.x + 3, toPx(0, 0).y + 12);
+      }
+    }
+    for (let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++) {
+      const p = toPx(0, gy);
+      ctx.strokeStyle = gy === 0 ? 'rgba(148, 163, 184, 0.45)' : 'rgba(36, 50, 82, 0.55)';
+      ctx.beginPath(); ctx.moveTo(0, p.y); ctx.lineTo(width, p.y); ctx.stroke();
+      if (gy !== 0) {
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.6)';
+        ctx.font = '11px JetBrains Mono';
+        ctx.fillText(gy.toString(), toPx(0, 0).x + 5, p.y - 3);
+      }
+    }
+
+    ctx.save();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.8;
+    ctx.shadowColor = 'rgba(56, 189, 248, 0.55)';
+    ctx.shadowBlur = 10;
+    drawRealCurveSegments(ctx, toPx, state.a, state.b, xMin, xMax);
+    ctx.restore();
+
+    const inflections = findInflectionPoints(state.a, state.b);
+    inflections.forEach(pt => {
+      const p = toPx(pt.x, pt.y);
+      if (p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height) {
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+
+    const delta = -16 * (4 * Math.pow(state.a, 3) + 27 * Math.pow(state.b, 2));
+    const isSingular = Math.abs(delta) < 1e-4;
+    const roots = findRealRoots(state.a, state.b);
+    roots.forEach(rx => {
+      const p = toPx(rx, 0);
+      if (p.x >= 0 && p.x <= width) {
+        ctx.fillStyle = isSingular ? '#fb7185' : '#34d399';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#080d1a';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = isSingular ? '#fda4af' : '#6ee7b7';
+        ctx.font = '600 11px JetBrains Mono';
+        ctx.fillText(`(${fmt(rx, 2)}, 0)`, p.x - 22, p.y - 10);
+      }
+    });
+  }
+
+  m1SliderA.addEventListener('input', (e) => {
+    state.a = parseFloat(e.target.value);
+    updateModule1();
+  });
+  m1SliderB.addEventListener('input', (e) => {
+    state.b = parseFloat(e.target.value);
+    updateModule1();
+  });
+  document.querySelectorAll('.m1-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.a = parseFloat(btn.dataset.a);
+      state.b = parseFloat(btn.dataset.b);
+      m1SliderA.value = state.a;
+      m1SliderB.value = state.b;
+      updateModule1();
+    });
+  });
+
+  // =========================================================================
+  // ՄՈԴՈՒԼ 2. ԼԱՐԻ ԵՎ ՇՈՇԱՓՈՂԻ ԽՄԲԱՅԻՆ ՕՐԵՆՔԻ ԽԱՂԱՀՐԱՊԱՐԱԿ
+  // =========================================================================
+  function snapXToValidDomain(desiredX, a, b) {
+    let x = Math.max(-3.2, Math.min(3.2, desiredX));
+    if (evalCubic(x, a, b) >= 0.01) return x;
+    for (let offset = 0.01; offset <= 6.5; offset += 0.01) {
+      if (x + offset <= 3.4 && evalCubic(x + offset, a, b) >= 0.01) return x + offset;
+      if (x - offset >= -3.4 && evalCubic(x - offset, a, b) >= 0.01) return x - offset;
+    }
+    return 1.5;
+  }
+
+  function getPointCoords(ptObj) {
+    const x = snapXToValidDomain(ptObj.x, state.a, state.b);
+    ptObj.x = x;
+    const rhs = Math.max(0, evalCubic(x, state.a, state.b));
+    const y = ptObj.sign * Math.sqrt(rhs);
+    return { x, y };
+  }
+
+  function syncModule2PointsToCurve() {
+    state.P.x = snapXToValidDomain(state.P.x, state.a, state.b);
+    state.Q.x = snapXToValidDomain(state.Q.x, state.a, state.b);
+    if (Math.abs(state.P.x - state.Q.x) < 0.15) {
+      state.Q.x = snapXToValidDomain(state.P.x + 0.85, state.a, state.b);
+    }
+  }
+
+  function computeRealGroupLaw() {
+    const P = getPointCoords(state.P);
+    const mode = state.m2Mode;
+
+    if (mode === 'inverse') {
+      const negP = { x: P.x, y: -P.y };
+      return { type: 'infinity', P, Q: negP, negR: null, R: null, lambda: Infinity };
+    }
+
+    if (mode === 'double') {
+      if (Math.abs(P.y) < 1e-4) {
+        return { type: 'infinity', P, Q: P, negR: null, R: null, lambda: Infinity };
+      }
+      const num = 3 * P.x * P.x + state.a;
+      const den = 2 * P.y;
+      const lambda = num / den;
+      const xR = lambda * lambda - 2 * P.x;
+      const yNegR = lambda * (xR - P.x) + P.y;
+      const yR = -yNegR;
+      return {
+        type: 'double',
+        P,
+        Q: P,
+        num,
+        den,
+        lambda,
+        negR: { x: xR, y: yNegR },
+        R: { x: xR, y: yR }
+      };
+    }
+
+    const Q = getPointCoords(state.Q);
+    if (Math.abs(P.x - Q.x) < 1e-4) {
+      if (Math.abs(P.y + Q.y) < 1e-3) {
+        return { type: 'infinity', P, Q, negR: null, R: null, lambda: Infinity };
+      }
+      const num = 3 * P.x * P.x + state.a;
+      const den = 2 * P.y;
+      const lambda = num / den;
+      const xR = lambda * lambda - 2 * P.x;
+      const yNegR = lambda * (xR - P.x) + P.y;
+      return {
+        type: 'double',
+        P, Q, num, den, lambda,
+        negR: { x: xR, y: yNegR },
+        R: { x: xR, y: -yNegR }
+      };
+    }
+
+    const num = Q.y - P.y;
+    const den = Q.x - P.x;
+    const lambda = num / den;
+    const xR = lambda * lambda - P.x - Q.x;
+    const yNegR = lambda * (xR - P.x) + P.y;
+    const yR = -yNegR;
+    return {
+      type: 'add',
+      P,
+      Q,
+      num,
+      den,
+      lambda,
+      negR: { x: xR, y: yNegR },
+      R: { x: xR, y: yR }
+    };
+  }
+
+  function updateModule2() {
+    const res = computeRealGroupLaw();
+    const panel = document.getElementById('m2LiveCalc');
+
+    if (res.type === 'infinity') {
+      panel.innerHTML = `
+        <div class="p-2.5 rounded-lg bg-studio-panel border border-studio-border">
+          <div class="text-sky-400">Կետ P = (${fmt(res.P.x, 3)}, ${fmt(res.P.y, 3)})</div>
+          <div class="text-rose-400">Կետ Q = -P = (${fmt(res.Q.x, 3)}, ${fmt(res.Q.y, 3)})</div>
+        </div>
+        <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-400/40 text-rose-200 space-y-1">
+          <div class="font-bold text-rose-300">Ուղղահայաց ուղիղ → Անվերջ հեռու կետ 𝒪</div>
+          <div>Քանի որ x_Q = xₚ = ${fmt(res.P.x, 3)} և y_Q = -yₚ, P-ն և -P-ն միացնող ուղիղը խիստ ուղղահայաց է (թեքությունը՝ λ = ∞)։</div>
+          <div class="text-emerald-300 font-bold pt-1">∴ P + (-P) = 𝒪 (Միավոր տարր)</div>
+        </div>
+      `;
+    } else if (res.type === 'double') {
+      const lamSq = res.lambda * res.lambda;
+      panel.innerHTML = `
+        <div class="p-2.5 rounded-lg bg-studio-panel border border-studio-border flex justify-between">
+          <span class="text-sky-400">P = (${fmt(res.P.x, 3)}, ${fmt(res.P.y, 3)})</span>
+          <span class="text-gold">Ռեժիմ. Շոշափող 2P</span>
+        </div>
+        <div class="p-2.5 rounded-lg bg-studio-panel border border-studio-border space-y-1">
+          <div class="text-slate-400">// 1. Շոշափողի թեքություն λ = (3xₚ² + a) / (2yₚ)</div>
+          <div>Համարիչ. 3(${fmt(res.P.x, 2)})² + (${fmt(state.a, 1)}) = <span class="text-white">${fmt(res.num, 3)}</span></div>
+          <div>Հայտարար. 2(${fmt(res.P.y, 2)}) = <span class="text-white">${fmt(res.den, 3)}</span></div>
+          <div class="text-gold font-bold">λ = ${fmt(res.num, 3)} / ${fmt(res.den, 3)} = ${fmt(res.lambda, 4)} &nbsp;(λ² = ${fmt(lamSq, 4)})</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-studio-panel border border-studio-border space-y-1">
+          <div class="text-slate-400">// 2. Երրորդ հատում -R և արտացոլում R = 2P</div>
+          <div>x_R = λ² - 2xₚ = ${fmt(lamSq, 3)} - 2(${fmt(res.P.x, 3)}) = <span class="text-emerald-300 font-bold">${fmt(res.R.x, 3)}</span></div>
+          <div>y_(-R) = λ(x_R - xₚ) + yₚ = <span class="text-rose-300">${fmt(res.negR.y, 3)}</span></div>
+          <div>y_R = -y_(-R) = λ(xₚ - x_R) - yₚ = <span class="text-emerald-300 font-bold">${fmt(res.R.y, 3)}</span></div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-bold text-center">
+          2P = (${fmt(res.R.x, 3)}, ${fmt(res.R.y, 3)})
+        </div>
+      `;
+    } else {
+      const lamSq = res.lambda * res.lambda;
+      panel.innerHTML = `
+        <div class="p-2.5 rounded-lg bg-studio-panel border border-studio-border flex flex-wrap justify-between gap-2">
+          <span class="text-sky-400">P = (${fmt(res.P.x, 2)}, ${fmt(res.P.y, 2)})</span>
+          <span class="text-purple-400">Q = (${fmt(res.Q.x, 2)}, ${fmt(res.Q.y, 2)})</span>
+        </div>
+        <div class="p-2.5 rounded-lg bg-studio-panel border border-studio-border space-y-1">
+          <div class="text-slate-400">// 1. Հատողի թեքություն λ = (y_Q - yₚ) / (x_Q - xₚ)</div>
+          <div>Δy = ${fmt(res.Q.y, 2)} - (${fmt(res.P.y, 2)}) = <span class="text-white">${fmt(res.num, 3)}</span></div>
+          <div>Δx = ${fmt(res.Q.x, 2)} - (${fmt(res.P.x, 2)}) = <span class="text-white">${fmt(res.den, 3)}</span></div>
+          <div class="text-gold font-bold">λ = ${fmt(res.num, 3)} / ${fmt(res.den, 3)} = ${fmt(res.lambda, 4)} &nbsp;(λ² = ${fmt(lamSq, 4)})</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-studio-panel border border-studio-border space-y-1">
+          <div class="text-slate-400">// 2. Վիետի արմատների գումար x_R = λ² - xₚ - x_Q</div>
+          <div>x_R = ${fmt(lamSq, 3)} - (${fmt(res.P.x, 2)}) - (${fmt(res.Q.x, 2)}) = <span class="text-emerald-300 font-bold">${fmt(res.R.x, 3)}</span></div>
+          <div>y_(-R) = λ(x_R - xₚ) + yₚ = <span class="text-rose-300">${fmt(res.negR.y, 3)}</span></div>
+          <div>y_R = -y_(-R) = <span class="text-emerald-300 font-bold">${fmt(res.R.y, 3)}</span></div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-bold text-center">
+          R = P + Q = (${fmt(res.R.x, 3)}, ${fmt(res.R.y, 3)})
+        </div>
+      `;
+    }
+
+    renderCanvasMod2(res);
+  }
+
+  function getMod2Viewport(width, height) {
+    const z = state.m2Zoom || 1;
+    const cx = 0.3, halfX = 4.1 * z;
+    const xMin = cx - halfX, xMax = cx + halfX;
+    const ySpan = (xMax - xMin) * (height / width) * 0.5;
+    const yMin = -ySpan, yMax = ySpan;
+    const toPx = (x, y) => ({
+      x: ((x - xMin) / (xMax - xMin)) * width,
+      y: height - ((y - yMin) / (yMax - yMin)) * height
+    });
+    const toWorld = (px, py) => ({
+      x: xMin + (px / width) * (xMax - xMin),
+      y: yMin + ((height - py) / height) * (yMax - yMin)
+    });
+    return { xMin, xMax, yMin, yMax, toPx, toWorld };
+  }
+
+  function renderCanvasMod2(res) {
+    const canvas = document.getElementById('canvasMod2');
+    const { ctx, width, height } = setupHiDPICanvas(canvas);
+    ctx.clearRect(0, 0, width, height);
+
+    const { xMin, xMax, yMin, yMax, toPx } = getMod2Viewport(width, height);
+
+    ctx.lineWidth = 1;
+    for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+      const p = toPx(gx, 0);
+      ctx.strokeStyle = gx === 0 ? 'rgba(148, 163, 184, 0.4)' : 'rgba(36, 50, 82, 0.45)';
+      ctx.beginPath(); ctx.moveTo(p.x, 0); ctx.lineTo(p.x, height); ctx.stroke();
+    }
+    for (let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++) {
+      const p = toPx(0, gy);
+      ctx.strokeStyle = gy === 0 ? 'rgba(148, 163, 184, 0.4)' : 'rgba(36, 50, 82, 0.45)';
+      ctx.beginPath(); ctx.moveTo(0, p.y); ctx.lineTo(width, p.y); ctx.stroke();
+    }
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+    ctx.lineWidth = 2.4;
+    drawRealCurveSegments(ctx, toPx, state.a, state.b, xMin, xMax);
+    ctx.restore();
+
+    const pPx = toPx(res.P.x, res.P.y);
+
+    if (res.type === 'infinity') {
+      const qPx = toPx(res.Q.x, res.Q.y);
+      ctx.save();
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(pPx.x, 12);
+      ctx.lineTo(pPx.x, height - 12);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#fb7185';
+      ctx.font = 'bold 12px JetBrains Mono';
+      ctx.fillText('↑ Դեպի 𝒪 (Անվերջություն)', pPx.x + 8, 24);
+
+      drawMarker(ctx, pPx.x, pPx.y, '#38bdf8', 'P');
+      drawMarker(ctx, qPx.x, qPx.y, '#fb7185', '-P');
+      return;
+    }
+
+    const lineY = (x) => res.lambda * (x - res.P.x) + res.P.y;
+    const lStart = toPx(xMin, lineY(xMin));
+    const lEnd = toPx(xMax, lineY(xMax));
+
+    ctx.save();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(lStart.x, lStart.y);
+    ctx.lineTo(lEnd.x, lEnd.y);
+    ctx.stroke();
+    ctx.restore();
+
+    const negRPx = toPx(res.negR.x, res.negR.y);
+    const rPx = toPx(res.R.x, res.R.y);
+
+    ctx.save();
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(negRPx.x, negRPx.y);
+    ctx.lineTo(rPx.x, rPx.y);
+    ctx.stroke();
+    ctx.restore();
+
+    drawMarker(ctx, negRPx.x, negRPx.y, '#fb7185', '-R');
+    drawMarker(ctx, rPx.x, rPx.y, '#34d399', res.type === 'double' ? '2P' : 'R = P+Q', true);
+    drawMarker(ctx, pPx.x, pPx.y, '#38bdf8', 'P', true);
+    if (res.type === 'add') {
+      const qPx = toPx(res.Q.x, res.Q.y);
+      drawMarker(ctx, qPx.x, qPx.y, '#a855f7', 'Q', true);
+    }
+  }
+
+  function drawMarker(ctx, x, y, color, label, halo = false) {
+    if (halo) {
+      ctx.fillStyle = color + '33';
+      ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#080d1a';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    if (label) {
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 12px JetBrains Mono';
+      ctx.fillText(label, x + 8, y - 6);
+    }
+  }
+
+  const canvasMod2 = document.getElementById('canvasMod2');
+  function getPointerPos(canvas, evt) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+    const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+    return { px: clientX - rect.left, py: clientY - rect.top, width: rect.width, height: rect.height };
+  }
+
+  function handleM2Down(evt) {
+    const { px, py, width, height } = getPointerPos(canvasMod2, evt);
+    const { toPx } = getMod2Viewport(width, height);
+    const P = getPointCoords(state.P);
+    const pPx = toPx(P.x, P.y);
+    const distP = Math.hypot(px - pPx.x, py - pPx.y);
+
+    let distQ = Infinity;
+    if (state.m2Mode === 'add') {
+      const Q = getPointCoords(state.Q);
+      const qPx = toPx(Q.x, Q.y);
+      distQ = Math.hypot(px - qPx.x, py - qPx.y);
+    }
+
+    if (distP < 28 && distP <= distQ) {
+      state.dragging = 'P';
+      evt.preventDefault();
+    } else if (distQ < 28) {
+      state.dragging = 'Q';
+      evt.preventDefault();
+    }
+  }
+
+  function handleM2Move(evt) {
+    if (!state.dragging) return;
+    evt.preventDefault();
+    const { px, py, width, height } = getPointerPos(canvasMod2, evt);
+    const { toWorld } = getMod2Viewport(width, height);
+    const w = toWorld(px, py);
+    const targetObj = state.dragging === 'P' ? state.P : state.Q;
+    targetObj.x = snapXToValidDomain(w.x, state.a, state.b);
+    targetObj.sign = w.y >= 0 ? 1 : -1;
+    updateModule2();
+  }
+
+  function handleM2Up() {
+    state.dragging = null;
+  }
+
+  canvasMod2.addEventListener('mousedown', handleM2Down);
+  window.addEventListener('mousemove', handleM2Move);
+  window.addEventListener('mouseup', handleM2Up);
+  canvasMod2.addEventListener('touchstart', handleM2Down, { passive: false });
+  window.addEventListener('touchmove', handleM2Move, { passive: false });
+  window.addEventListener('touchend', handleM2Up);
+
+  document.querySelectorAll('.m2-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.m2Mode = btn.dataset.mode;
+      document.querySelectorAll('.m2-mode-btn').forEach(b => {
+        b.className = 'm2-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-bg text-slate-300 border border-studio-border hover:border-sky-400/50 transition';
+      });
+      btn.className = 'm2-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition';
+      updateModule2();
+    });
+  });
+
+  document.getElementById('m2Zoom').addEventListener('input', (e) => {
+    state.m2Zoom = parseFloat(e.target.value);
+    document.getElementById('m2ZoomVal').textContent = state.m2Zoom.toFixed(1) + '×';
+    updateModule2();
+  });
+
+  document.getElementById('m2RandomPts').addEventListener('click', () => {
+    state.P.x = snapXToValidDomain(-1.8 + Math.random() * 1.4, state.a, state.b);
+    state.P.sign = Math.random() > 0.35 ? 1 : -1;
+    state.Q.x = snapXToValidDomain(0.2 + Math.random() * 1.8, state.a, state.b);
+    state.Q.sign = Math.random() > 0.35 ? 1 : -1;
+    updateModule2();
+  });
+
+  // =========================================================================
+  // ՄՈԴՈՒԼ 3. ԷՎԿԼԻԴԵՍԻ ԱԼԳՈՐԻԹՄ, ՎԵՐՋԱՎՈՐ ԴԱՇՏ ԵՎ 3D ՏՈՐ (T²)
+  // =========================================================================
+  function renderEuclidCalculator() {
+    const kRaw = parseInt(document.getElementById('euclidK').value, 10) || 7;
+    const pRaw = parseInt(document.getElementById('euclidP').value, 10) || 17;
+    const p = Math.max(3, pRaw);
+    const k = mod(kRaw, p);
+    const out = document.getElementById('euclidOutput');
+
+    if (k === 0) {
+      out.innerHTML = `<div class="text-xs font-mono text-rose-400 p-2">0-ն չունի մուլտիպլիկատիվ հակադարձ ըստ ${p} մոդուլի։</div>`;
+      return;
+    }
+
+    const { gcd, y, steps } = extendedGCD(p, k);
+    const inv = gcd === 1 ? mod(y, p) : null;
+
+    let rowsHtml = steps.map((st, idx) => {
+      const eqStr = st.q !== null
+        ? `${st.dividend} = ${st.q} × ${st.divisor} + <span class="text-sky-300 font-bold">${st.remainder}</span>`
+        : `<span class="text-emerald-300 font-bold">ԱԸԲ = ${st.dividend} (Ավարտ)</span>`;
+      return `
+        <tr class="border-b border-studio-border/50">
+          <td class="py-1.5 px-2 text-slate-400">${idx}</td>
+          <td class="py-1.5 px-2 text-slate-200">${eqStr}</td>
+          <td class="py-1.5 px-2 text-slate-300">${st.dividend}</td>
+          <td class="py-1.5 px-2 text-slate-400">${st.s}</td>
+          <td class="py-1.5 px-2 text-gold font-semibold">${st.t}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const verifyBanner = inv !== null
+      ? `<div class="mt-2.5 p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 font-mono text-xs text-emerald-300 flex flex-wrap justify-between gap-2">
+          <span>Բեզու. (${steps[steps.length - 1].s})(${p}) + (${steps[steps.length - 1].t})(${k}) = 1</span>
+          <span class="font-bold">⟹ ${k}⁻¹ ≡ ${inv} (mod ${p}) &nbsp;[Ստուգում. ${k} × ${inv} = ${k * inv} ≡ ${(k * inv) % p} (mod ${p})]</span>
+        </div>`
+      : `<div class="mt-2.5 p-2.5 rounded-lg bg-rose-500/15 border border-rose-400/40 font-mono text-xs text-rose-300">
+          ԱԸԲ(${p}, ${k}) = ${gcd} ≠ 1 → Հակադարձը գոյություն չունի, քանի որ ${p}-ն պարզ չէ կամ բաժանում է ${k}-ն։
+        </div>`;
+
+    out.innerHTML = `
+      <table class="w-full text-left border-collapse font-mono text-xs">
+        <thead>
+          <tr class="border-b border-studio-border text-slate-400 text-[11px]">
+            <th class="py-1.5 px-2">Քայլ</th>
+            <th class="py-1.5 px-2">Էվկլիդեսյան բաժանում (rᵢ₋₂ = qᵢ·rᵢ₋₁ + rᵢ)</th>
+            <th class="py-1.5 px-2">rᵢ</th>
+            <th class="py-1.5 px-2">sᵢ (p-ի համար)</th>
+            <th class="py-1.5 px-2">tᵢ (k-ի համար)</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      ${verifyBanner}
+    `;
+  }
+
+  document.getElementById('euclidRunBtn').addEventListener('click', renderEuclidCalculator);
+  document.getElementById('euclidK').addEventListener('input', renderEuclidCalculator);
+  document.getElementById('euclidP').addEventListener('input', renderEuclidCalculator);
+
+  // Վերջավոր դաշտում կետերի գործողություններ
+  function fpAdd(P, Q, a, p) {
+    if (!P) return { R: Q, steps: { special: 'O + Q = Q' } };
+    if (!Q) return { R: P, steps: { special: 'P + O = P' } };
+
+    if (P.x === Q.x && mod(P.y + Q.y, p) === 0) {
+      return {
+        R: null,
+        steps: {
+          isInfinity: true,
+          isDouble: P.y === Q.y,
+          P, Q
+        }
+      };
+    }
+
+    const isDouble = (P.x === Q.x && P.y === Q.y);
+    let num, den, denInv, lambda;
+
+    if (isDouble) {
+      num = mod(3 * P.x * P.x + a, p);
+      den = mod(2 * P.y, p);
+      denInv = modInverse(den, p);
+      lambda = mod(num * denInv, p);
+    } else {
+      num = mod(Q.y - P.y, p);
+      den = mod(Q.x - P.x, p);
+      denInv = modInverse(den, p);
+      lambda = mod(num * denInv, p);
+    }
+
+    const lamSq = mod(lambda * lambda, p);
+    const xR = mod(lamSq - P.x - Q.x, p);
+    const yNegR = mod(lambda * (xR - P.x) + P.y, p);
+    const yR = mod(lambda * (P.x - xR) - P.y, p);
+
+    return {
+      R: { x: xR, y: yR },
+      negR: { x: xR, y: yNegR },
+      steps: {
+        isInfinity: false,
+        isDouble,
+        P, Q, num, den, denInv, lambda, lamSq, xR, yNegR, yR
+      }
+    };
+  }
+
+  function fpScalarMul(k, G, a, p) {
+    if (!G || k <= 0) return { R: null, trace: [], hops: [] };
+    const bits = k.toString(2).split('').map(Number);
+    let acc = { x: G.x, y: G.y };
+    const trace = [{
+      bitIdx: bits.length - 1,
+      bit: 1,
+      op: 'Սկիզբ (MSB = 1)',
+      mult: 1,
+      pt: { ...acc }
+    }];
+
+    for (let i = 1; i < bits.length; i++) {
+      const bit = bits[i];
+      const prevMult = trace[trace.length - 1].mult;
+      acc = fpAdd(acc, acc, a, p).R;
+      trace.push({
+        bitIdx: bits.length - 1 - i,
+        bit,
+        op: 'Կրկնապատկել (2·Acc)',
+        mult: prevMult * 2,
+        pt: acc ? { ...acc } : null
+      });
+      if (bit === 1) {
+        acc = fpAdd(acc, G, a, p).R;
+        trace.push({
+          bitIdx: bits.length - 1 - i,
+          bit,
+          op: 'Գումարել (+ G)',
+          mult: prevMult * 2 + 1,
+          pt: acc ? { ...acc } : null
+        });
+      }
+    }
+
+    const hops = [{ mult: 1, pt: { ...G } }];
+    let cur = { ...G };
+    for (let m = 2; m <= k; m++) {
+      cur = fpAdd(cur, G, a, p).R;
+      hops.push({ mult: m, pt: cur ? { ...cur } : null });
+    }
+
+    return { R: acc, trace, hops, bits };
+  }
+
+  function computeCurvePointsFp(p, a, b) {
+    const pts = [];
+    for (let x = 0; x < p; x++) {
+      const rhs = mod(x * x * x + a * x + b, p);
+      for (let y = 0; y < p; y++) {
+        if (mod(y * y, p) === rhs) {
+          pts.push({ x, y });
+        }
+      }
+    }
+    return pts;
+  }
+
+  function computePointOrder(pt, a, p, maxCap) {
+    let cur = { ...pt };
+    for (let k = 2; k <= maxCap + 2; k++) {
+      cur = fpAdd(cur, pt, a, p).R;
+      if (!cur) return k;
+    }
+    return maxCap;
+  }
+
+  function rebuildFiniteFieldCurve() {
+    const p = parseInt(document.getElementById('m3PrimeSelect').value, 10);
+    let a = mod(parseInt(document.getElementById('m3InputA').value, 10) || 0, p);
+    let b = mod(parseInt(document.getElementById('m3InputB').value, 10) || 0, p);
+
+    let deltaMod = mod(-16 * (4 * a * a * a + 27 * b * b), p);
+    const discEl = document.getElementById('m3DiscStatus');
+    if (deltaMod === 0) {
+      discEl.className = 'text-rose-400 font-semibold';
+      discEl.textContent = `Δ ≡ 0 (mod ${p}) ⚠ Սինգուլյար`;
+    } else {
+      discEl.className = 'text-emerald-400 font-semibold';
+      discEl.textContent = `Δ ≡ ${deltaMod} ≢ 0 (mod ${p}) ✓`;
+    }
+
+    state.p = p;
+    state.fa = a;
+    state.fb = b;
+    state.points = computeCurvePointsFp(p, a, b);
+
+    const groupOrder = state.points.length + 1;
+    document.getElementById('m3GroupOrder').textContent = `${groupOrder} կետ (${state.points.length} աֆինային + 𝒪)`;
+
+    state.pointOrders = state.points.map(pt => computePointOrder(pt, a, p, groupOrder));
+    state.maxOrder = Math.max(1, ...state.pointOrders);
+    document.getElementById('m3MaxOrderBadge').textContent = `Առավելագույն կարգ. ${state.maxOrder}`;
+
+    if (state.points.length > 0) {
+      state.m3PIdx = Math.min(state.m3PIdx, state.points.length - 1);
+      state.m3QIdx = Math.min(state.m3QIdx, state.points.length - 1);
+      if (state.m3PIdx === state.m3QIdx && state.points.length > 1) {
+        state.m3QIdx = (state.m3PIdx + 1) % state.points.length;
+      }
+    }
+
+    updateModule3();
+    syncGeneratorsToModules4And5();
+  }
+
+  function updateModule3() {
+    const p = state.p;
+    const calcBox = document.getElementById('m3LiveCalc');
+    if (state.points.length === 0) {
+      calcBox.innerHTML = `<div class="text-rose-400">Այս կորի վրա աֆինային կետեր չեն գտնվել։</div>`;
+      renderCanvasMod3(null);
+      renderCanvasMod3Torus(null);
+      renderCanvasMod3Chart();
+      return;
+    }
+
+    const P = state.points[state.m3PIdx];
+    const Q = state.points[state.m3QIdx];
+    const res = fpAdd(P, Q, state.fa, p);
+    const st = res.steps;
+
+    document.getElementById('m3OpBadge').textContent = st.isDouble ? `2P mod ${p}` : `P + Q mod ${p}`;
+
+    if (st.isInfinity) {
+      calcBox.innerHTML = `
+        <div class="flex justify-between text-slate-200">
+          <span class="text-sky-400">P = (${P.x}, ${P.y})</span>
+          <span class="text-purple-400">Q = (${Q.x}, ${Q.y})</span>
+        </div>
+        <div class="p-2.5 rounded-lg bg-rose-500/15 border border-rose-400/40 text-rose-200 mt-2">
+          <div>x_Q ≡ xₚ ≡ ${P.x} (mod ${p}) և y_Q ≡ -yₚ ≡ ${mod(-P.y, p)} (mod ${p})</div>
+          <div class="text-emerald-300 font-bold mt-1">∴ P + Q = 𝒪 (Անվերջ հեռու կետ)</div>
+        </div>
+      `;
+    } else if (st.isDouble) {
+      calcBox.innerHTML = `
+        <div class="text-sky-400">P = (${P.x}, ${P.y}) &nbsp;<span class="text-gold">(Կրկնապատկում 2P)</span></div>
+        <div class="text-slate-300">1) Համարիչ. 3(${P.x})² + ${state.fa} ≡ <span class="text-white">${st.num}</span> (mod ${p})</div>
+        <div class="text-slate-300">2) Հայտարար. 2(${P.y}) ≡ <span class="text-white">${st.den}</span> (mod ${p}) → <span class="text-gold">${st.den}⁻¹ ≡ ${st.denInv}</span></div>
+        <div class="text-gold font-bold">3) λ ≡ ${st.num} × ${st.denInv} ≡ ${st.lambda} (mod ${p})</div>
+        <div class="text-slate-300">4) x_R ≡ ${st.lambda}² - 2(${P.x}) ≡ <span class="text-emerald-300 font-bold">${st.xR}</span> (mod ${p})</div>
+        <div class="text-slate-300">5) -R = (${st.xR}, <span class="text-rose-300">${st.yNegR}</span>) → y_R ≡ ${p} - ${st.yNegR} ≡ <span class="text-emerald-300 font-bold">${st.yR}</span></div>
+        <div class="p-2 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold text-center mt-1">
+          2P ≡ (${st.xR}, ${st.yR}) (mod ${p})
+        </div>
+      `;
+    } else {
+      calcBox.innerHTML = `
+        <div class="flex justify-between">
+          <span class="text-sky-400">P = (${P.x}, ${P.y})</span>
+          <span class="text-purple-400">Q = (${Q.x}, ${Q.y})</span>
+        </div>
+        <div class="text-slate-300">1) Δy = ${Q.y} - ${P.y} ≡ <span class="text-white">${st.num}</span> (mod ${p})</div>
+        <div class="text-slate-300">2) Δx = ${Q.x} - ${P.x} ≡ <span class="text-white">${st.den}</span> (mod ${p}) → <span class="text-gold">${st.den}⁻¹ ≡ ${st.denInv}</span></div>
+        <div class="text-gold font-bold">3) λ ≡ ${st.num} × ${st.denInv} ≡ ${st.lambda} (mod ${p})</div>
+        <div class="text-slate-300">4) x_R ≡ ${st.lambda}² - ${P.x} - ${Q.x} ≡ <span class="text-emerald-300 font-bold">${st.xR}</span> (mod ${p})</div>
+        <div class="text-slate-300">5) -R = (${st.xR}, <span class="text-rose-300">${st.yNegR}</span>) → y_R ≡ ${p} - ${st.yNegR} ≡ <span class="text-emerald-300 font-bold">${st.yR}</span></div>
+        <div class="p-2 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold text-center mt-1">
+          R = P + Q ≡ (${st.xR}, ${st.yR}) (mod ${p})
+        </div>
+      `;
+    }
+
+    renderCanvasMod3(res);
+    renderCanvasMod3Torus(res);
+    renderCanvasMod3Chart();
+  }
+
+  function getLatticeMapper(width, height, p) {
+    const padL = 32, padR = 16, padT = 32, padB = 34;
+    const plotW = width - padL - padR;
+    const plotH = height - padT - padB;
+    const stepX = plotW / p;
+    const stepY = plotH / p;
+    const toPx = (x, y) => ({
+      px: padL + (x + 0.5) * stepX,
+      py: height - padB - (y + 0.5) * stepY
+    });
+    return { padL, padR, padT, padB, plotW, plotH, stepX, stepY, toPx };
+  }
+
+  function renderCanvasMod3(res) {
+    const canvas = document.getElementById('canvasMod3');
+    if (canvas.offsetParent === null) return;
+    const { ctx, width, height } = setupHiDPICanvas(canvas);
+    ctx.clearRect(0, 0, width, height);
+
+    const p = state.p;
+    const { padL, padT, plotW, plotH, stepX, stepY, toPx } = getLatticeMapper(width, height, p);
+
+    ctx.strokeStyle = 'rgba(36, 50, 82, 0.45)';
+    ctx.lineWidth = 1;
+    const labelStep = p > 40 ? 10 : (p > 23 ? 5 : 2);
+    for (let i = 0; i < p; i++) {
+      const cx = padL + (i + 0.5) * stepX;
+      const cy = height - 34 - (i + 0.5) * stepY;
+      ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, padT + plotH); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(padL + plotW, cy); ctx.stroke();
+
+      if (i % labelStep === 0) {
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
+        ctx.font = '10px JetBrains Mono';
+        ctx.fillText(i.toString(), cx - 4, height - 18);
+        ctx.fillText(i.toString(), 8, cy + 3);
+      }
+    }
+
+    const symY = height - 34 - (p / 2) * stepY;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(168, 85, 247, 0.55)';
+    ctx.setLineDash([5, 5]);
+    ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(padL, symY); ctx.lineTo(padL + plotW, symY); ctx.stroke();
+    ctx.restore();
+
+    const showWrap = document.getElementById('m3ShowWrap').checked;
+    if (showWrap && res && !res.steps.isInfinity && res.steps.lambda !== undefined) {
+      const { P, lambda } = res.steps;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+      ctx.lineWidth = 1.6;
+      let prevPt = null;
+      const fineSteps = p * 24;
+      for (let i = 0; i <= fineSteps; i++) {
+        const xVal = (i / fineSteps) * p;
+        const yRaw = lambda * (xVal - P.x) + P.y;
+        const yWrapped = ((yRaw % p) + p) % p;
+        const scr = toPx(xVal - 0.5, yWrapped - 0.5);
+        if (prevPt && Math.abs(yWrapped - prevPt.yVal) < p * 0.45) {
+          ctx.beginPath();
+          ctx.moveTo(prevPt.px, prevPt.py);
+          ctx.lineTo(scr.px, scr.py);
+          ctx.stroke();
+        }
+        prevPt = { px: scr.px, py: scr.py, yVal: yWrapped };
+      }
+      ctx.restore();
+    }
+
+    const dotRadius = p > 50 ? 2.4 : (p > 25 ? 3.5 : 4.5);
+    state.points.forEach(pt => {
+      const { px, py } = toPx(pt.x, pt.y);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.beginPath(); ctx.arc(px, py, dotRadius, 0, Math.PI * 2); ctx.fill();
+    });
+
+    if (state.points.length === 0) return;
+    const P = state.points[state.m3PIdx];
+    const Q = state.points[state.m3QIdx];
+
+    if (res && !res.steps.isInfinity && res.R) {
+      const negRPx = toPx(res.negR.x, res.negR.y);
+      const rPx = toPx(res.R.x, res.R.y);
+
+      ctx.save();
+      ctx.strokeStyle = '#34d399';
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(negRPx.px, negRPx.py); ctx.lineTo(rPx.px, rPx.py); ctx.stroke();
+      ctx.restore();
+
+      drawMarker(ctx, negRPx.px, negRPx.py, '#fb7185', '-R');
+      drawMarker(ctx, rPx.px, rPx.py, '#34d399', 'R', true);
+    }
+
+    const pPx = toPx(P.x, P.y);
+    const qPx = toPx(Q.x, Q.y);
+    drawMarker(ctx, pPx.px, pPx.py, '#38bdf8', 'P', true);
+    if (P.x !== Q.x || P.y !== Q.y) {
+      drawMarker(ctx, qPx.px, qPx.py, '#a855f7', 'Q', true);
+    }
+  }
+
+  // =========================================================================
+  // 3D ՏՈՐԻ ՊՐՈՅԵԿՑԻԱ ԵՎ ՆԿԱՐՉՈՒԹՅՈՒՆ (T² = S¹ × S¹)
+  // =========================================================================
+  function projectTorusPoint(theta, phi, cam, width, height, R = 2.35, r = 0.96) {
+    const x3 = (R + r * Math.cos(phi)) * Math.cos(theta);
+    const y3 = (R + r * Math.cos(phi)) * Math.sin(theta);
+    const z3 = r * Math.sin(phi);
+
+    const cy = Math.cos(cam.yaw);
+    const sy = Math.sin(cam.yaw);
+    const rx = x3 * cy - y3 * sy;
+    const ry = x3 * sy + y3 * cy;
+
+    const cp = Math.cos(cam.pitch);
+    const sp = Math.sin(cam.pitch);
+    const fy = ry * cp - z3 * sp;
+    const fz = ry * sp + z3 * cp;
+
+    const fov = 7.6;
+    const dist = fov + fy;
+    const persp = dist > 1.2 ? fov / dist : fov / 1.2;
+    const scale = Math.min(width, height) * 0.145 * cam.zoom;
+
+    return {
+      px: width * 0.5 + rx * persp * scale,
+      py: height * 0.51 - fz * persp * scale,
+      depth: fy,
+      persp
+    };
+  }
+
+  function renderTorusOnCanvas(canvas, cam, options) {
+    if (canvas.offsetParent === null) return;
+    const { ctx, width, height } = setupHiDPICanvas(canvas);
+    ctx.clearRect(0, 0, width, height);
+
+    const p = state.p;
+    const R = 2.35, r = 0.96;
+
+    // 1. Տորի ցանցային կմախք (Տորոիդալ և պոլոիդալ օղակներ)
+    const uSteps = 32;
+    const vSteps = 20;
+    ctx.lineWidth = 1;
+
+    // Պոլոիդալ կտրվածքներ (հաստատուն x -> theta)
+    for (let iu = 0; iu < uSteps; iu++) {
+      const theta = (iu / uSteps) * Math.PI * 2;
+      const isSeamX = iu === 0;
+      ctx.beginPath();
+      for (let iv = 0; iv <= vSteps; iv++) {
+        const phi = (iv / vSteps) * Math.PI * 2;
+        const proj = projectTorusPoint(theta, phi, cam, width, height, R, r);
+        if (iv === 0) ctx.moveTo(proj.px, proj.py);
+        else ctx.lineTo(proj.px, proj.py);
+      }
+      ctx.strokeStyle = isSeamX ? 'rgba(56, 189, 248, 0.55)' : 'rgba(51, 65, 85, 0.34)';
+      ctx.lineWidth = isSeamX ? 1.8 : 0.9;
+      ctx.stroke();
+    }
+
+    // Տորոիդալ օղակներ (հաստատուն y -> phi)
+    for (let iv = 0; iv < vSteps; iv++) {
+      const phi = (iv / vSteps) * Math.PI * 2;
+      const isSeamY = iv === 0;
+      const isSymRing = iv === vSteps / 2; // y = p/2 (phi = pi)
+      ctx.save();
+      if (isSymRing) ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      for (let iu = 0; iu <= uSteps; iu++) {
+        const theta = (iu / uSteps) * Math.PI * 2;
+        const proj = projectTorusPoint(theta, phi, cam, width, height, R, r);
+        if (iu === 0) ctx.moveTo(proj.px, proj.py);
+        else ctx.lineTo(proj.px, proj.py);
+      }
+      ctx.strokeStyle = isSeamY
+        ? 'rgba(52, 211, 153, 0.55)'
+        : (isSymRing ? 'rgba(168, 85, 247, 0.58)' : 'rgba(51, 65, 85, 0.34)');
+      ctx.lineWidth = (isSeamY || isSymRing) ? 1.7 : 0.9;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 2. Անընդհատ պարուրաձև գեոդեզիկ գիծ (Մոդուլ 3)
+    if (options.showGeodesic && options.res && !options.res.steps.isInfinity && options.res.steps.lambda !== undefined) {
+      const { P, lambda } = options.res.steps;
+      const totalSamples = p * 36;
+      for (let i = 1; i <= totalSamples; i++) {
+        const x0 = ((i - 1) / totalSamples) * p;
+        const x1 = (i / totalSamples) * p;
+        const y0 = lambda * (x0 - P.x) + P.y;
+        const y1 = lambda * (x1 - P.x) + P.y;
+
+        const p0 = projectTorusPoint((x0 / p) * Math.PI * 2, (y0 / p) * Math.PI * 2, cam, width, height, R, r);
+        const p1 = projectTorusPoint((x1 / p) * Math.PI * 2, (y1 / p) * Math.PI * 2, cam, width, height, R, r);
+        const isFront = (p0.depth + p1.depth) * 0.5 < 0.25;
+
+        ctx.strokeStyle = isFront ? 'rgba(251, 191, 36, 0.85)' : 'rgba(251, 191, 36, 0.22)';
+        ctx.lineWidth = isFront ? 2.1 : 1.0;
+        ctx.beginPath();
+        ctx.moveTo(p0.px, p0.py);
+        ctx.lineTo(p1.px, p1.py);
+        ctx.stroke();
+      }
+    }
+
+    // 3. Պոլոիդալ արտացոլման աղեղ -R -> R (Մոդուլ 3)
+    if (options.res && !options.res.steps.isInfinity && options.res.R) {
+      const { negR, R: resPt } = options.res;
+      const thetaR = (resPt.x / p) * Math.PI * 2;
+      const phiStart = (negR.y / p) * Math.PI * 2;
+      const phiEnd = (resPt.y / p) * Math.PI * 2;
+      let dPhi = phiEnd - phiStart;
+      if (dPhi > Math.PI) dPhi -= Math.PI * 2;
+      if (dPhi < -Math.PI) dPhi += Math.PI * 2;
+
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let s = 0; s <= 24; s++) {
+        const phi = phiStart + (s / 24) * dPhi;
+        const pr = projectTorusPoint(thetaR, phi, cam, width, height, R, r);
+        if (s === 0) ctx.moveTo(pr.px, pr.py);
+        else ctx.lineTo(pr.px, pr.py);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 4. Սկալյար բազմապատկման հետագիծ (Մոդուլ 4)
+    if (options.hops && options.hops.length > 1) {
+      const limit = options.visibleLimit || options.hops.length;
+      for (let i = 1; i < limit; i++) {
+        const h0 = options.hops[i - 1].pt;
+        const h1 = options.hops[i].pt;
+        if (!h0 || !h1) continue;
+        const t0 = (h0.x / p) * Math.PI * 2;
+        const f0 = (h0.y / p) * Math.PI * 2;
+        const t1 = (h1.x / p) * Math.PI * 2;
+        const f1 = (h1.y / p) * Math.PI * 2;
+
+        let dt = t1 - t0;
+        if (dt > Math.PI) dt -= Math.PI * 2;
+        if (dt < -Math.PI) dt += Math.PI * 2;
+        let df = f1 - f0;
+        if (df > Math.PI) df -= Math.PI * 2;
+        if (df < -Math.PI) df += Math.PI * 2;
+
+        const ratio = i / Math.max(1, options.hops.length - 1);
+        const hue = 195 + ratio * 155;
+        ctx.strokeStyle = `hsla(${hue}, 92%, 62%, ${i === limit - 1 ? 0.92 : 0.65})`;
+        ctx.lineWidth = i === limit - 1 ? 2.6 : 1.6;
+        ctx.beginPath();
+        for (let s = 0; s <= 18; s++) {
+          const u = s / 18;
+          const pr = projectTorusPoint(t0 + dt * u, f0 + df * u, cam, width, height, R, r);
+          if (s === 0) ctx.moveTo(pr.px, pr.py);
+          else ctx.lineTo(pr.px, pr.py);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // 5. Բոլոր կորի կետերի խորքային տեսակավորում (Z-sort) և նկարում
+    const projectedList = state.points.map((pt, idx) => {
+      const theta = (pt.x / p) * Math.PI * 2;
+      const phi = (pt.y / p) * Math.PI * 2;
+      const proj = projectTorusPoint(theta, phi, cam, width, height, R, r);
+      return { pt, idx, ...proj };
+    });
+
+    if (options.saveProjected) {
+      state.torusProjectedPts = projectedList;
+    }
+
+    projectedList.sort((a, b) => b.depth - a.depth);
+
+    projectedList.forEach(item => {
+      const isFront = item.depth < 0.25;
+      const baseR = p > 45 ? 2.5 : 3.8;
+      ctx.fillStyle = isFront ? 'rgba(56, 189, 248, 0.85)' : 'rgba(56, 189, 248, 0.22)';
+      ctx.beginPath();
+      ctx.arc(item.px, item.py, baseR * item.persp, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // 6. Հատուկ նշված կետեր (P, Q, -R, R կամ 1·G, k·G)
+    const drawTorusSpecial = (pt, color, label, halo = false) => {
+      if (!pt) return;
+      const pr = projectTorusPoint((pt.x / p) * Math.PI * 2, (pt.y / p) * Math.PI * 2, cam, width, height, R, r);
+      drawMarker(ctx, pr.px, pr.py, color, `${label}(${pt.x},${pt.y})`, halo);
+    };
+
+    if (options.highlightM3 && state.points.length > 0) {
+      const P = state.points[state.m3PIdx];
+      const Q = state.points[state.m3QIdx];
+      if (options.res && !options.res.steps.isInfinity && options.res.R) {
+        drawTorusSpecial(options.res.negR, '#fb7185', '-R', false);
+        drawTorusSpecial(options.res.R, '#34d399', 'R', true);
+      }
+      drawTorusSpecial(P, '#38bdf8', 'P', true);
+      if (P.x !== Q.x || P.y !== Q.y) {
+        drawTorusSpecial(Q, '#a855f7', 'Q', true);
+      }
+    }
+
+    if (options.highlightM4 && options.G) {
+      drawTorusSpecial(options.G, '#38bdf8', '1·G', true);
+      if (options.endPt) {
+        drawTorusSpecial(options.endPt, '#fbbf24', `${options.endMult}·G`, true);
+      }
+    }
+  }
+
+  function renderCanvasMod3Torus(res) {
+    const canvas = document.getElementById('canvasMod3Torus');
+    const showWrap = document.getElementById('m3ShowWrap').checked;
+    renderTorusOnCanvas(canvas, state.torusCam, {
+      showGeodesic: showWrap,
+      res,
+      highlightM3: true,
+      saveProjected: true
+    });
+  }
+
+  function renderCanvasMod3Chart() {
+    const canvas = document.getElementById('canvasMod3Chart');
+    const { ctx, width, height } = setupHiDPICanvas(canvas);
+    ctx.clearRect(0, 0, width, height);
+
+    const pts = state.points;
+    const orders = state.pointOrders;
+    if (pts.length === 0) return;
+
+    const padL = 30, padR = 12, padT = 18, padB = 26;
+    const plotW = width - padL - padR;
+    const plotH = height - padT - padB;
+    const maxOrd = Math.max(1, state.maxOrder);
+
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(width - padR, padT); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '11px JetBrains Mono';
+    ctx.fillText(maxOrd.toString(), 6, padT + 4);
+    ctx.fillText('0', 12, height - padB + 3);
+
+    const barGap = pts.length > 40 ? 1 : 2;
+    const barW = Math.max(2, (plotW / pts.length) - barGap);
+
+    pts.forEach((pt, idx) => {
+      const ord = orders[idx];
+      const barH = (ord / maxOrd) * plotH;
+      const x = padL + idx * (plotW / pts.length);
+      const y = height - padB - barH;
+      const isGen = ord === maxOrd;
+      ctx.fillStyle = isGen ? '#fbbf24' : '#38bdf8';
+      ctx.fillRect(x, y, barW, barH);
+    });
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10px JetBrains Mono';
+    ctx.fillText(`Կետեր E(𝔽_${state.p}) — Ոսկեգույն = Ծնիչ (Կարգ ${maxOrd})`, padL, height - 8);
+  }
+
+  // Սեղմում 2D ցանցի կետերին
+  let m3NextSelectP = true;
+  document.getElementById('canvasMod3').addEventListener('click', (evt) => {
+    if (state.points.length === 0) return;
+    const canvas = evt.currentTarget;
+    const rect = canvas.getBoundingClientRect();
+    const px = evt.clientX - rect.left;
+    const py = evt.clientY - rect.top;
+    const { toPx } = getLatticeMapper(rect.width, rect.height, state.p);
+
+    let bestIdx = -1, bestDist = 20;
+    state.points.forEach((pt, idx) => {
+      const s = toPx(pt.x, pt.y);
+      const d = Math.hypot(px - s.px, py - s.py);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = idx;
+      }
+    });
+
+    if (bestIdx !== -1) {
+      if (m3NextSelectP) state.m3PIdx = bestIdx;
+      else state.m3QIdx = bestIdx;
+      m3NextSelectP = !m3NextSelectP;
+      updateModule3();
+    }
+  });
+
+  // 3D Տորի մկնիկի և սենսորային կառավարում
+  const canvasMod3Torus = document.getElementById('canvasMod3Torus');
+  let torusClickStart = { x: 0, y: 0 };
+
+  canvasMod3Torus.addEventListener('mousedown', (e) => {
+    state.torusCam.dragging = true;
+    state.torusCam.lastX = e.clientX;
+    state.torusCam.lastY = e.clientY;
+    torusClickStart = { x: e.clientX, y: e.clientY };
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!state.torusCam.dragging) return;
+    const dx = e.clientX - state.torusCam.lastX;
+    const dy = e.clientY - state.torusCam.lastY;
+    state.torusCam.yaw += dx * 0.011;
+    state.torusCam.pitch = Math.max(-1.42, Math.min(1.42, state.torusCam.pitch + dy * 0.011));
+    state.torusCam.lastX = e.clientX;
+    state.torusCam.lastY = e.clientY;
+    updateModule3();
+  });
+  window.addEventListener('mouseup', (e) => {
+    if (state.torusCam.dragging) {
+      state.torusCam.dragging = false;
+      const moveDist = Math.hypot(e.clientX - torusClickStart.x, e.clientY - torusClickStart.y);
+      if (moveDist < 5 && state.torusProjectedPts.length > 0) {
+        const rect = canvasMod3Torus.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        let bestIdx = -1, bestDist = 18;
+        state.torusProjectedPts.forEach(item => {
+          if (item.depth < 0.4) {
+            const d = Math.hypot(cx - item.px, cy - item.py);
+            if (d < bestDist) {
+              bestDist = d;
+              bestIdx = item.idx;
+            }
+          }
+        });
+        if (bestIdx !== -1) {
+          if (m3NextSelectP) state.m3PIdx = bestIdx;
+          else state.m3QIdx = bestIdx;
+          m3NextSelectP = !m3NextSelectP;
+          updateModule3();
+        }
+      }
+    }
+  });
+  canvasMod3Torus.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.08 : 0.92;
+    state.torusCam.zoom = Math.max(0.55, Math.min(2.6, state.torusCam.zoom * factor));
+    updateModule3();
+  }, { passive: false });
+
+  // Ավտո-պտույտ 3D տորի համար
+  let torusSpinRaf = null;
+  function stepTorusSpin() {
+    if (!state.torusCam.spinning) return;
+    state.torusCam.yaw += 0.012;
+    updateModule3();
+    torusSpinRaf = requestAnimationFrame(stepTorusSpin);
+  }
+  document.getElementById('m3TorusSpinBtn').addEventListener('click', (e) => {
+    state.torusCam.spinning = !state.torusCam.spinning;
+    e.currentTarget.classList.toggle('bg-sky-500/25', state.torusCam.spinning);
+    if (state.torusCam.spinning) stepTorusSpin();
+    else if (torusSpinRaf) cancelAnimationFrame(torusSpinRaf);
+  });
+  document.getElementById('m3TorusResetBtn').addEventListener('click', () => {
+    state.torusCam.yaw = 0.62;
+    state.torusCam.pitch = 0.52;
+    state.torusCam.zoom = 1.0;
+    updateModule3();
+  });
+
+  // Տեսարանի փոխարկիչ (2D + 3D Տոր / Միայն 3D Տոր / Միայն 2D Ցանց)
+  document.querySelectorAll('.m3-view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.m3View = btn.dataset.view;
+      document.querySelectorAll('.m3-view-btn').forEach(b => {
+        b.className = 'm3-view-btn px-2.5 py-1 rounded text-xs font-semibold bg-studio-bg text-slate-300 border border-studio-border hover:border-sky-400/50 transition';
+      });
+      btn.className = 'm3-view-btn px-2.5 py-1 rounded text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition';
+
+      const grid = document.getElementById('m3VisualGrid');
+      const latCard = document.getElementById('m3LatticeCard');
+      const torCard = document.getElementById('m3TorusCard');
+
+      if (state.m3View === 'split') {
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+        latCard.classList.remove('hidden');
+        torCard.classList.remove('hidden');
+      } else if (state.m3View === 'torus') {
+        grid.className = 'grid grid-cols-1 gap-3';
+        latCard.classList.add('hidden');
+        torCard.classList.remove('hidden');
+      } else {
+        grid.className = 'grid grid-cols-1 gap-3';
+        latCard.classList.remove('hidden');
+        torCard.classList.add('hidden');
+      }
+      updateModule3();
+    });
+  });
+
+  document.getElementById('m3DoublePBtn').addEventListener('click', () => {
+    state.m3QIdx = state.m3PIdx;
+    updateModule3();
+  });
+
+  document.getElementById('m3AdvanceBtn').addEventListener('click', () => {
+    if (state.points.length === 0) return;
+    const P = state.points[state.m3PIdx];
+    const Q = state.points[state.m3QIdx];
+    const res = fpAdd(P, Q, state.fa, state.p);
+    if (res.R) {
+      const foundIdx = state.points.findIndex(pt => pt.x === res.R.x && pt.y === res.R.y);
+      if (foundIdx !== -1) {
+        state.m3PIdx = foundIdx;
+        updateModule3();
+      }
+    }
+  });
+
+  document.getElementById('m3ShowWrap').addEventListener('change', updateModule3);
+  document.getElementById('m3PrimeSelect').addEventListener('change', rebuildFiniteFieldCurve);
+  document.getElementById('m3InputA').addEventListener('change', rebuildFiniteFieldCurve);
+  document.getElementById('m3InputB').addEventListener('change', rebuildFiniteFieldCurve);
+
+  // =========================================================================
+  // ՄՈԴՈՒԼ 4. ՍԿԱԼՅԱՐ ԲԱԶՄԱՊԱՏԿՈՒՄ ԵՎ ԿՐԿՆԱՊԱՏԿԵԼ-ԵՎ-ԳՈՒՄԱՐԵԼ ՀԵՏԱԳԻԾ
+  // =========================================================================
+  function syncGeneratorsToModules4And5() {
+    const m4Sel = document.getElementById('m4GenSelect');
+    const m5Sel = document.getElementById('m5GenSelect');
+    m4Sel.innerHTML = '';
+    m5Sel.innerHTML = '';
+
+    if (state.points.length === 0) return;
+
+    let defaultGenIdx = 0;
+    state.points.forEach((pt, idx) => {
+      const ord = state.pointOrders[idx];
+      const isGen = ord === state.maxOrder;
+      const label = `(${pt.x}, ${pt.y}) — կարգ ${ord}${isGen ? ' ★' : ''}`;
+      m4Sel.add(new Option(label, idx));
+      m5Sel.add(new Option(label, idx));
+      if (isGen && defaultGenIdx === 0) defaultGenIdx = idx;
+    });
+
+    state.m4GenIdx = defaultGenIdx;
+    state.m5GenIdx = defaultGenIdx;
+    m4Sel.value = defaultGenIdx;
+    m5Sel.value = defaultGenIdx;
+
+    updateModule4();
+    updateModule5All();
+  }
+
+  function updateModule4() {
+    if (state.points.length === 0) return;
+    const G = state.points[state.m4GenIdx] || state.points[0];
+    const ord = state.pointOrders[state.m4GenIdx] || state.maxOrder;
+
+    const slider = document.getElementById('m4ScalarSlider');
+    const numInput = document.getElementById('m4ScalarInput');
+    const maxScalar = Math.max(2, ord - 1);
+    slider.max = maxScalar;
+    numInput.max = maxScalar;
+
+    state.m4K = Math.max(1, Math.min(maxScalar, state.m4K));
+    slider.value = state.m4K;
+    numInput.value = state.m4K;
+
+    const k = state.m4K;
+    const binStr = k.toString(2);
+    document.getElementById('m4ScalarReadout').textContent = `k = ${k} (${binStr}₂)`;
+
+    const { R, trace, hops } = fpScalarMul(k, G, state.fa, state.p);
+    const resStr = R ? `(${R.x}, ${R.y})` : '𝒪';
+    document.getElementById('m4ResultOverlay').textContent = `${k} · (${G.x}, ${G.y}) = ${resStr}`;
+
+    const naiveAdds = Math.max(0, k - 1);
+    const daOps = Math.max(0, trace.length - 1);
+    document.getElementById('m4EfficiencyBadge').textContent = `${daOps} քայլ՝ ${naiveAdds} գումարման փոխարեն`;
+
+    const powers = binStr.split('').map((b, idx) => {
+      const pow = binStr.length - 1 - idx;
+      return b === '1' ? `2^${pow}` : null;
+    }).filter(Boolean).join(' + ');
+    document.getElementById('m4BinaryHeader').innerHTML = `
+      <span class="text-gold font-bold">${k}</span> = <span class="text-sky-300">${binStr}₂</span> = ${powers} &nbsp;⟹&nbsp; <span class="text-emerald-300">${k}·G = (${powers.replace(/2\^(\d+)/g, (_, e) => (1 << e) + 'G')})</span>
+    `;
+
+    const tbody = document.getElementById('m4TraceBody');
+    tbody.innerHTML = trace.map((step, i) => {
+      const isFinal = i === trace.length - 1;
+      const ptLabel = step.pt ? `(${step.pt.x}, ${step.pt.y})` : '𝒪';
+      const opColor = step.op.includes('Գումարել') ? 'text-purple-300' : (step.op.includes('Կրկնապատկել') ? 'text-sky-300' : 'text-slate-300');
+      return `
+        <tr class="${isFinal ? 'bg-gold/10 text-gold font-bold' : ''}">
+          <td class="py-1.5 px-2">${step.bit}</td>
+          <td class="py-1.5 px-2 ${isFinal ? 'text-gold' : opColor}">${step.op}</td>
+          <td class="py-1.5 px-2">${step.mult}·G</td>
+          <td class="py-1.5 px-2">${ptLabel}</td>
+        </tr>
+      `;
+    }).join('');
+
+    renderCanvasMod4(G, hops);
+  }
+
+  function renderCanvasMod4(G, hops) {
+    const canvas = document.getElementById('canvasMod4');
+    const visibleLimit = state.m4AnimStep !== null ? Math.min(hops.length, state.m4AnimStep) : hops.length;
+    const endHop = hops[visibleLimit - 1];
+
+    if (state.m4View === '3d') {
+      renderTorusOnCanvas(canvas, state.m4TorusCam, {
+        hops,
+        visibleLimit,
+        highlightM4: true,
+        G,
+        endPt: endHop && visibleLimit > 1 ? endHop.pt : null,
+        endMult: endHop ? endHop.mult : 1
+      });
+      return;
+    }
+
+    const { ctx, width, height } = setupHiDPICanvas(canvas);
+    ctx.clearRect(0, 0, width, height);
+
+    const p = state.p;
+    const { padL, padT, plotW, plotH, stepX, stepY, toPx } = getLatticeMapper(width, height, p);
+
+    ctx.strokeStyle = 'rgba(36, 50, 82, 0.35)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < p; i += (p > 30 ? 4 : 2)) {
+      const cx = padL + (i + 0.5) * stepX;
+      const cy = height - 34 - (i + 0.5) * stepY;
+      ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, padT + plotH); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(padL + plotW, cy); ctx.stroke();
+    }
+
+    state.points.forEach(pt => {
+      const { px, py } = toPx(pt.x, pt.y);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
+    });
+
+    for (let i = 1; i < visibleLimit; i++) {
+      const hPrev = hops[i - 1].pt;
+      const hCurr = hops[i].pt;
+      if (!hPrev || !hCurr) continue;
+      const s0 = toPx(hPrev.x, hPrev.y);
+      const s1 = toPx(hCurr.x, hCurr.y);
+      const ratio = i / Math.max(1, hops.length - 1);
+      const hue = 195 + ratio * 155;
+      ctx.strokeStyle = `hsla(${hue}, 92%, 62%, 0.78)`;
+      ctx.lineWidth = i === visibleLimit - 1 ? 2.6 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(s0.px, s0.py);
+      ctx.lineTo(s1.px, s1.py);
+      ctx.stroke();
+
+      ctx.fillStyle = `hsl(${hue}, 92%, 65%)`;
+      ctx.beginPath(); ctx.arc(s1.px, s1.py, 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    const startScr = toPx(G.x, G.y);
+    drawMarker(ctx, startScr.px, startScr.py, '#38bdf8', '1·G', true);
+
+    if (endHop && endHop.pt && visibleLimit > 1) {
+      const endScr = toPx(endHop.pt.x, endHop.pt.y);
+      drawMarker(ctx, endScr.px, endScr.py, '#fbbf24', `${endHop.mult}·G`, true);
+    }
+  }
+
+  document.querySelectorAll('.m4-view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.m4View = btn.dataset.m4view;
+      document.querySelectorAll('.m4-view-btn').forEach(b => {
+        b.className = 'm4-view-btn px-2.5 py-1 rounded text-xs font-semibold bg-studio-bg text-slate-300 border border-studio-border hover:border-sky-400/50 transition';
+      });
+      btn.className = 'm4-view-btn px-2.5 py-1 rounded text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition';
+      document.getElementById('m4TrajectoryHint').textContent = state.m4View === '3d'
+        ? 'Քաշեք 3D տորը՝ պտտելու համար'
+        : '⟶ Կեղծ-պատահական հետագիծ';
+      updateModule4();
+    });
+  });
+
+  const canvasMod4 = document.getElementById('canvasMod4');
+  canvasMod4.addEventListener('mousedown', (e) => {
+    if (state.m4View !== '3d') return;
+    state.m4TorusCam.dragging = true;
+    state.m4TorusCam.lastX = e.clientX;
+    state.m4TorusCam.lastY = e.clientY;
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!state.m4TorusCam.dragging || state.m4View !== '3d') return;
+    const dx = e.clientX - state.m4TorusCam.lastX;
+    const dy = e.clientY - state.m4TorusCam.lastY;
+    state.m4TorusCam.yaw += dx * 0.011;
+    state.m4TorusCam.pitch = Math.max(-1.42, Math.min(1.42, state.m4TorusCam.pitch + dy * 0.011));
+    state.m4TorusCam.lastX = e.clientX;
+    state.m4TorusCam.lastY = e.clientY;
+    updateModule4();
+  });
+  window.addEventListener('mouseup', () => {
+    state.m4TorusCam.dragging = false;
+  });
+  canvasMod4.addEventListener('wheel', (e) => {
+    if (state.m4View !== '3d') return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.08 : 0.92;
+    state.m4TorusCam.zoom = Math.max(0.55, Math.min(2.6, state.m4TorusCam.zoom * factor));
+    updateModule4();
+  }, { passive: false });
+
+  document.getElementById('m4GenSelect').addEventListener('change', (e) => {
+    state.m4GenIdx = parseInt(e.target.value, 10);
+    state.m4AnimStep = null;
+    updateModule4();
+  });
+  document.getElementById('m4ScalarSlider').addEventListener('input', (e) => {
+    state.m4K = parseInt(e.target.value, 10);
+    state.m4AnimStep = null;
+    updateModule4();
+  });
+  document.getElementById('m4ScalarInput').addEventListener('change', (e) => {
+    state.m4K = parseInt(e.target.value, 10) || 1;
+    state.m4AnimStep = null;
+    updateModule4();
+  });
+  document.getElementById('m4AnimateBtn').addEventListener('click', () => {
+    state.m4AnimStep = 1;
+    updateModule4();
+    const timer = setInterval(() => {
+      if (state.m4AnimStep === null || state.m4AnimStep >= state.m4K) {
+        state.m4AnimStep = null;
+        updateModule4();
+        clearInterval(timer);
+      } else {
+        state.m4AnimStep++;
+        updateModule4();
+      }
+    }, 220);
+  });
+
+  // =========================================================================
+  // ՄՈԴՈՒԼ 5. ԹՎԵՐԻ ԻՆՏԵՐԱԿՏԻՎ ԳԱՂՏՆԱԳՐՄԱՆ ԵՎ ՎԵՐԾԱՆՄԱՆ ԽԱՂԱՀՐԱՊԱՐԱԿ
+  // =========================================================================
+  function updateModule5All() {
+    if (state.points.length === 0) return;
+    const p = state.p;
+    const G = state.points[state.m5GenIdx] || state.points[0];
+    const n = state.pointOrders[state.m5GenIdx] || state.maxOrder;
+
+    document.getElementById('m5DomainCurve').textContent = `E(𝔽_${p}): y² ≡ x³ + ${state.fa}x + ${state.fb}`;
+    document.getElementById('m5OrderBadge').textContent = `Ենթախմբի կարգ n = ${n}`;
+
+    updateElGamalLab(G, n);
+    updateECDHLab(G, n);
+    renderSecurityChart();
+  }
+
+  function updateElGamalLab(G, n) {
+    const p = state.p;
+    const maxPriv = Math.max(2, n - 1);
+
+    const daInput = document.getElementById('egDaInput');
+    daInput.max = maxPriv;
+    state.egDa = Math.max(2, Math.min(maxPriv, parseInt(daInput.value, 10) || 2));
+    daInput.value = state.egDa;
+
+    const Qa = fpScalarMul(state.egDa, G, state.fa, p).R;
+    document.getElementById('egQaOut').textContent = Qa ? `(${Qa.x}, ${Qa.y})` : '𝒪';
+    document.getElementById('eveTargetQa').textContent = Qa ? `(${Qa.x}, ${Qa.y})` : '𝒪';
+
+    const encMode = document.getElementById('egEncodingMode').value;
+    state.egEncMode = encMode;
+    const msgInput = document.getElementById('egMsgInput');
+    const koblitzDetail = document.getElementById('egKoblitzDetail');
+
+    let M = null;
+    let encodedOk = true;
+
+    if (encMode === 'scalar') {
+      koblitzDetail.classList.add('hidden');
+      msgInput.max = maxPriv;
+      state.egMsg = Math.max(1, Math.min(maxPriv, parseInt(msgInput.value, 10) || 1));
+      msgInput.value = state.egMsg;
+      document.getElementById('egMapFormulaLabel').textContent = `Կոդավորված կետ M = ${state.egMsg} · G`;
+      M = fpScalarMul(state.egMsg, G, state.fa, p).R;
+    } else {
+      const kappa = p >= 37 ? 4 : 2;
+      const maxM = Math.max(1, Math.floor((p - 1) / kappa));
+      msgInput.max = maxM;
+      state.egMsg = Math.max(0, Math.min(maxM, parseInt(msgInput.value, 10) || 0));
+      msgInput.value = state.egMsg;
+      document.getElementById('egMapFormulaLabel').textContent = `Կոբլից (κ = ${kappa}). x = ${state.egMsg}·${kappa} + j`;
+
+      let foundJ = -1;
+      for (let j = 0; j < kappa; j++) {
+        const candX = mod(state.egMsg * kappa + j, p);
+        const match = state.points.find(pt => pt.x === candX);
+        if (match) {
+          M = match;
+          foundJ = j;
+          break;
+        }
+      }
+      koblitzDetail.classList.remove('hidden');
+      if (M) {
+        koblitzDetail.innerHTML = `Գտնվեց կորի կետ <span class="text-emerald-300">j = ${foundJ}</span> շեղմամբ. x = ${state.egMsg}×${kappa} + ${foundJ} = ${M.x} → M = (${M.x}, ${M.y})։ Վերծանումը հաշվում է ⌊x / ${kappa}⌋ = ${Math.floor(M.x / kappa)}։`;
+      } else {
+        encodedOk = false;
+        koblitzDetail.innerHTML = `<span class="text-rose-400">Այս փոքր p=${p} դաշտում [${state.egMsg * kappa}, ${state.egMsg * kappa + kappa - 1}] միջակայքում կետ չի գտնվել։ Փորձեք այլ m կամ ավելի մեծ պարզ թիվ։</span>`;
+      }
+    }
+
+    document.getElementById('egMOut').textContent = M ? `(${M.x}, ${M.y})` : 'Չկա';
+
+    const kInput = document.getElementById('egKInput');
+    kInput.max = maxPriv;
+    state.egK = Math.max(2, Math.min(maxPriv, parseInt(kInput.value, 10) || 2));
+    kInput.value = state.egK;
+
+    const C1 = fpScalarMul(state.egK, G, state.fa, p).R;
+    const S = fpScalarMul(state.egK, Qa, state.fa, p).R;
+    const addRes = (M && S) ? fpAdd(M, S, state.fa, p) : { R: null };
+    const C2 = addRes.R;
+
+    const encStepsEl = document.getElementById('egEncryptSteps');
+    if (!encodedOk || !M || !C1 || !S || !C2) {
+      encStepsEl.innerHTML = `<div class="text-rose-400">Փոխեք k-ն կամ m-ը, որպեսզի միջանկյալ կետերը չընկնեն 𝒪-ի վրա։</div>`;
+      document.getElementById('egDecryptSteps').innerHTML = '';
+      return;
+    }
+
+    encStepsEl.innerHTML = `
+      <div>1) Միանգամյա հուշում. <span class="text-sky-300">C₁ = ${state.egK} · G = (${C1.x}, ${C1.y})</span></div>
+      <div>2) Ընդհանուր դիմակ. <span class="text-purple-300">S = ${state.egK} · Q_A = ${state.egK} · (${Qa.x}, ${Qa.y}) = (${S.x}, ${S.y})</span></div>
+      <div>3) Բաց տեքստի քողարկում. <span class="text-gold">C₂ = M + S = (${M.x}, ${M.y}) + (${S.x}, ${S.y}) = (${C2.x}, ${C2.y})</span></div>
+      <div class="pt-1.5 mt-1.5 border-t border-studio-border text-white font-bold">
+        Ուղարկված ծածկագիր. <span class="text-purple-300">(C₁, C₂) = ((${C1.x}, ${C1.y}), (${C2.x}, ${C2.y}))</span>
+      </div>
+    `;
+
+    const S_prime = fpScalarMul(state.egDa, C1, state.fa, p).R;
+    const negS_prime = S_prime ? { x: S_prime.x, y: mod(p - S_prime.y, p) } : null;
+    const M_prime = (C2 && negS_prime) ? fpAdd(C2, negS_prime, state.fa, p).R : null;
+
+    let mRecovered = null;
+    if (M_prime) {
+      if (encMode === 'scalar') {
+        for (let cand = 1; cand <= n; cand++) {
+          const testPt = fpScalarMul(cand, G, state.fa, p).R;
+          if (testPt && testPt.x === M_prime.x && testPt.y === M_prime.y) {
+            mRecovered = cand;
+            break;
+          }
+        }
+      } else {
+        const kappa = p >= 37 ? 4 : 2;
+        mRecovered = Math.floor(M_prime.x / kappa);
+      }
+    }
+
+    const verified = mRecovered === state.egMsg;
+    const badge = document.getElementById('egVerifyBadge');
+    badge.textContent = verified
+      ? `ՀԱՍՏԱՏՎԱԾ Է. m_վերականգնված (${mRecovered}) === m_սկզբնական (${state.egMsg})`
+      : 'ԱՆՀԱՄԱՊԱՏԱՍԽԱՆՈՒԹՅՈՒՆ';
+
+    document.getElementById('egDecryptSteps').innerHTML = `
+      <div>1) Վերահաշվարկել դիմակը. <span class="text-purple-300">S' = d_A · C₁ = ${state.egDa} · (${C1.x}, ${C1.y}) = (${S_prime.x}, ${S_prime.y})</span></div>
+      <div>2) Շրջել դիմակի կետը. <span class="text-rose-300">-S' = (${negS_prime.x}, ${p} - ${S_prime.y}) = (${negS_prime.x}, ${negS_prime.y})</span></div>
+      <div>3) Բացել կետը. <span class="text-gold">M' = C₂ + (-S') = (${C2.x}, ${C2.y}) + (${negS_prime.x}, ${negS_prime.y}) = (${M_prime.x}, ${M_prime.y})</span></div>
+      <div class="pt-1.5 mt-1.5 border-t border-studio-border text-emerald-300 font-bold">
+        4) Վերականգնված բաց թիվը. m_վերականգնված = ${mRecovered} ✓
+      </div>
+    `;
+  }
+
+  function updateECDHLab(G, n) {
+    const p = state.p;
+    const maxPriv = Math.max(2, n - 1);
+
+    const daIn = document.getElementById('ecdhDaInput');
+    const dbIn = document.getElementById('ecdhDbInput');
+    const msgIn = document.getElementById('ecdhMsgInput');
+
+    daIn.max = maxPriv;
+    dbIn.max = maxPriv;
+    msgIn.max = p - 1;
+
+    state.ecdhDa = Math.max(2, Math.min(maxPriv, parseInt(daIn.value, 10) || 2));
+    state.ecdhDb = Math.max(2, Math.min(maxPriv, parseInt(dbIn.value, 10) || 3));
+    state.ecdhMsg = mod(parseInt(msgIn.value, 10) || 0, p);
+
+    daIn.value = state.ecdhDa;
+    dbIn.value = state.ecdhDb;
+    msgIn.value = state.ecdhMsg;
+
+    const Qa = fpScalarMul(state.ecdhDa, G, state.fa, p).R;
+    const Qb = fpScalarMul(state.ecdhDb, G, state.fa, p).R;
+    const Sa = Qa && Qb ? fpScalarMul(state.ecdhDa, Qb, state.fa, p).R : null;
+    const Sb = Qa && Qb ? fpScalarMul(state.ecdhDb, Qa, state.fa, p).R : null;
+
+    document.getElementById('ecdhAlicePub').innerHTML = `Հանրային բանալի. <span class="text-sky-300 font-bold">Q_A = ${state.ecdhDa}·G = (${Qa.x}, ${Qa.y})</span>`;
+    document.getElementById('ecdhBobPub').innerHTML = `Հանրային բանալի. <span class="text-purple-300 font-bold">Q_B = ${state.ecdhDb}·G = (${Qb.x}, ${Qb.y})</span>`;
+
+    if (!Sa || !Sb) {
+      document.getElementById('ecdhAliceShared').textContent = 'Ընդհանուր կետն ընկավ 𝒪-ի վրա. ընտրեք այլ d_A կամ d_B։';
+      document.getElementById('ecdhBobShared').textContent = 'Ընդհանուր կետն ընկավ 𝒪-ի վրա։';
+      return;
+    }
+
+    const symKey = mod(Sa.x, p);
+    const cipherNum = mod(state.ecdhMsg + symKey, p);
+    const decryptedNum = mod(cipherNum - symKey, p);
+
+    document.getElementById('ecdhAliceShared').innerHTML = `Ընդհանուր գաղտնիք. <span class="font-bold">S = d_A·Q_B = (${Sa.x}, ${Sa.y})</span><br>Ստացված բանալի. <span class="text-gold font-bold">K = x_S mod ${p} = ${symKey}</span>`;
+    document.getElementById('ecdhBobShared').innerHTML = `Ընդհանուր գաղտնիք. <span class="font-bold">S = d_B·Q_A = (${Sb.x}, ${Sb.y})</span><br>Ստացված բանալի. <span class="text-gold font-bold">K = x_S mod ${p} = ${symKey}</span>`;
+
+    document.getElementById('ecdhAliceCipher').innerHTML = `Գաղտնագրում. <span class="font-bold">c = (${state.ecdhMsg} + ${symKey}) mod ${p} = ${cipherNum}</span>`;
+    document.getElementById('ecdhBobDecrypt').innerHTML = `
+      <div>Վերծանում. m' = (${cipherNum} - ${symKey} + ${p}) mod ${p} = <span class="text-gold font-bold">${decryptedNum}</span></div>
+      <div class="text-[11px] font-bold mt-1">ՀԱՍՏԱՏՎԱԾ Է. m' (${decryptedNum}) === m (${state.ecdhMsg}) ✓</div>
+    `;
+
+    document.getElementById('ecdhChannelLog').innerHTML = `
+      <div class="bg-studio-bg p-2 rounded border border-sky-400/30 text-sky-300">Ալիս → Բոբ. Q_A = (${Qa.x}, ${Qa.y})</div>
+      <div class="bg-studio-bg p-2 rounded border border-purple-400/30 text-purple-300">Բոբ → Ալիս. Q_B = (${Qb.x}, ${Qb.y})</div>
+      <div class="bg-studio-bg p-2 rounded border border-gold/40 text-gold">Ալիս → Բոբ. Ծածկագիր c = ${cipherNum}</div>
+    `;
+  }
+
+  // Եվայի լրիվ ընտրության սիմուլյատոր
+  document.getElementById('eveRunBtn').addEventListener('click', () => {
+    if (state.eveTimer) clearInterval(state.eveTimer);
+    if (state.points.length === 0) return;
+
+    const p = state.p;
+    const G = state.points[state.m5GenIdx] || state.points[0];
+    const n = state.pointOrders[state.m5GenIdx] || state.maxOrder;
+    const Qa = fpScalarMul(state.egDa, G, state.fa, p).R;
+    if (!Qa) return;
+
+    let k = 1;
+    let cur = { ...G };
+    const counterEl = document.getElementById('eveStepCounter');
+    const guessEl = document.getElementById('eveCurrentGuess');
+
+    state.eveTimer = setInterval(() => {
+      if (!cur) {
+        clearInterval(state.eveTimer);
+        return;
+      }
+      counterEl.textContent = `${k} / ${n}`;
+      guessEl.textContent = `${k} · G = (${cur.x}, ${cur.y})`;
+
+      if (cur.x === Qa.x && cur.y === Qa.y) {
+        guessEl.innerHTML = `<span class="text-rose-400 font-bold">${k} · G = (${cur.x}, ${cur.y}) — ԿՈՏՐՎԱԾ Է. d_A = ${k}</span>`;
+        clearInterval(state.eveTimer);
+        state.eveTimer = null;
+        return;
+      }
+      k++;
+      if (k > n) {
+        clearInterval(state.eveTimer);
+        state.eveTimer = null;
+        return;
+      }
+      cur = fpAdd(cur, G, state.fa, p).R;
+    }, 90);
+  });
+
+  function renderSecurityChart() {
+    const canvas = document.getElementById('canvasMod5Security');
+    const { ctx, width, height } = setupHiDPICanvas(canvas);
+    ctx.clearRect(0, 0, width, height);
+
+    const bars = [
+      { label: `Ընթացիկ (p=${state.p})`, bits: Math.log2(Math.max(2, state.p)) / 2, ops: `~${Math.ceil(Math.sqrt(state.p))} քայլ`, color: '#fb7185' },
+      { label: '32-բիթ կոր', bits: 16, ops: '2¹⁶ (~65Հազ քայլ)', color: '#fbbf24' },
+      { label: '64-բիթ կոր', bits: 32, ops: '2³² (~4.3Մլրդ քայլ)', color: '#a855f7' },
+      { label: '128-բիթ կոր', bits: 64, ops: '2⁶⁴ (~1.8×10¹⁹)', color: '#38bdf8' },
+      { label: 'secp256k1 (256-բիթ)', bits: 128, ops: '2¹²⁸ (Անկոտրելի)', color: '#34d399' }
+    ];
+
+    const padL = 145, padR = 135, padT = 18, padB = 18;
+    const plotW = Math.max(40, width - padL - padR);
+    const rowH = (height - padT - padB) / bars.length;
+
+    bars.forEach((b, idx) => {
+      const y = padT + idx * rowH + rowH * 0.2;
+      const h = rowH * 0.6;
+      const w = Math.max(6, (b.bits / 128) * plotW);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '11px JetBrains Mono';
+      ctx.fillText(b.label, 8, y + h * 0.72);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(padL, y, plotW, h);
+
+      ctx.fillStyle = b.color;
+      ctx.fillRect(padL, y, w, h);
+
+      ctx.fillStyle = b.color;
+      ctx.font = 'bold 11px JetBrains Mono';
+      ctx.fillText(b.ops, padL + w + 8, y + h * 0.72);
+    });
+  }
+
+  document.querySelectorAll('.m5-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.m5Tab = btn.dataset.tab;
+      document.querySelectorAll('.m5-tab-btn').forEach(b => {
+        b.className = 'm5-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-bg text-slate-300 border border-studio-border hover:border-sky-400/50 transition';
+      });
+      btn.className = 'm5-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 transition';
+
+      document.getElementById('m5TabElGamal').classList.toggle('hidden', state.m5Tab !== 'elgamal');
+      document.getElementById('m5TabECDH').classList.toggle('hidden', state.m5Tab !== 'ecdh');
+    });
+  });
+
+  document.getElementById('m5GenSelect').addEventListener('change', (e) => {
+    state.m5GenIdx = parseInt(e.target.value, 10);
+    updateModule5All();
+  });
+
+  ['egDaInput', 'egMsgInput', 'egEncodingMode', 'egKInput', 'ecdhDaInput', 'ecdhDbInput', 'ecdhMsgInput'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateModule5All);
+    document.getElementById(id).addEventListener('change', updateModule5All);
+  });
+
+  document.getElementById('egRandDa').addEventListener('click', () => {
+    const n = state.pointOrders[state.m5GenIdx] || 10;
+    document.getElementById('egDaInput').value = 2 + Math.floor(Math.random() * Math.max(1, n - 3));
+    updateModule5All();
+  });
+  document.getElementById('egRandK').addEventListener('click', () => {
+    const n = state.pointOrders[state.m5GenIdx] || 10;
+    document.getElementById('egKInput').value = 2 + Math.floor(Math.random() * Math.max(1, n - 3));
+    updateModule5All();
+  });
+  document.getElementById('ecdhRandA').addEventListener('click', () => {
+    const n = state.pointOrders[state.m5GenIdx] || 10;
+    document.getElementById('ecdhDaInput').value = 2 + Math.floor(Math.random() * Math.max(1, n - 3));
+    updateModule5All();
+  });
+  document.getElementById('ecdhRandB').addEventListener('click', () => {
+    const n = state.pointOrders[state.m5GenIdx] || 10;
+    document.getElementById('ecdhDbInput').value = 2 + Math.floor(Math.random() * Math.max(1, n - 3));
+    updateModule5All();
+  });
+
+  // =========================================================================
+  // ԱՌԱՋԸՆԹԱՑԻ ՀԵՏԵՎՈՒՄ (SCROLL SPY)
+  // =========================================================================
+  const visitedModules = new Set([1]);
+  function updateNavProgress(activeMod) {
+    visitedModules.add(activeMod);
+    document.querySelectorAll('.nav-pill').forEach(pill => {
+      const m = parseInt(pill.dataset.mod, 10);
+      pill.classList.toggle('active', m === activeMod);
+      pill.classList.toggle('completed', visitedModules.has(m));
+    });
+    document.getElementById('progressLabel').textContent = `Մոդուլ ${activeMod} / 5`;
+    document.getElementById('progressBar').style.width = `${(activeMod / 5) * 100}%`;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const modNum = parseInt(entry.target.dataset.module, 10);
+        if (modNum) updateNavProgress(modNum);
+      }
+    });
+  }, { rootMargin: '-25% 0px -55% 0px' });
+
+  document.querySelectorAll('section[data-module]').forEach(sec => observer.observe(sec));
+
+  // =========================================================================
+  // ՄԵԿՆԱՐԿ ԵՎ ՊԱՏՈՒՀԱՆԻ ՉԱՓՍԻ ՓՈՓՈԽՈՒԹՅՈՒՆ
+  // =========================================================================
+  function initAll() {
+    updateModule1();
+    renderEuclidCalculator();
+    rebuildFiniteFieldCurve();
+  }
+
+  window.addEventListener('resize', () => {
+    renderCanvasMod1();
+    updateModule2();
+    updateModule3();
+    updateModule4();
+    renderSecurityChart();
+  });
+
+  initAll();
+})();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>
