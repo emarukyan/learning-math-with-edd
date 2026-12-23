@@ -1132,16 +1132,15 @@
     // =========================================================================
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     themeToggleBtn.addEventListener('click', () => {
-      const isLight = document.body.getAttribute('data-mode') === 'light';
-      if (isLight) {
-        document.body.removeAttribute('data-mode');
-        themeToggleBtn.textContent = '☀️ Light Mode';
-      } else {
-        document.body.setAttribute('data-mode', 'light');
-        themeToggleBtn.textContent = '🌙 Dark Mode';
-      }
-      renderAll();
+      const next = document.body.dataset.mode === 'light' ? 'dark' : 'light';
+      document.body.dataset.mode = next;
+      try { localStorage.setItem('edd-mode', next); } catch (e) {}
     });
+    // Runs for this button and for the site menu's theme button (nav.js)
+    new MutationObserver(() => {
+      themeToggleBtn.textContent = document.body.dataset.mode === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+      renderAll();
+    }).observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
 
     window.addEventListener('scroll', () => {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -2885,5 +2884,6 @@
     recomputeFiniteFieldCurve();
   })();
   </script>
+  <script src="nav.js"></script>
 </body>
 </html>

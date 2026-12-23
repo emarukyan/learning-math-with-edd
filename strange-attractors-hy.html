@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="hy" data-edd-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Տարօրինակ ատրակտորներ՝ հիմնական սկզբունքներից</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400&family=Noto+Serif+Armenian:wght@400;600&family=Noto+Sans+Armenian:wght@300;400&display=swap');
+
+  /*
+   * DARK THEME — enforced on html + body to prevent mobile browsers overriding.
+   * COLOR CONTRAST AUDIT (WCAG AA: ≥4.5:1 normal, ≥3:1 large text)
+   * All ratios measured against --bg (#0a0d12):
+   * --text    #d4dbe8  → 13.6:1  ✓
+   * --muted   #9aabca  →  8.2:1  ✓
+   * --accent  #60cbf8  →  9.1:1  ✓
+   * --orange  #ff8c42  →  8.6:1  ✓
+   * --warm    #ffd54f  → 14.9:1  ✓
+   * h1/h2     #edf2fa  → 16.1:1  ✓
+   */
+  :root {
+    --bg:       #0a0d12;
+    --surface:  #10141c;
+    --border:   #252f42;
+    --text:     #d4dbe8;   /* 13.6:1 on --bg */
+    --muted:    #9aabca;   /*  8.2:1 on --bg */
+    --accent:   #60cbf8;   /*  9.1:1 on --bg */
+    --orange:   #ff8c42;   /*  8.6:1 on --bg */
+    --warm:     #ffd54f;   /* 14.9:1 on --bg */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* Force dark theme — prevents iOS/Android browsers from imposing light backgrounds */
+  html {
+    background-color: #0a0d12 !important;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg) !important;
+    color: var(--text);
+    font-family: 'EB Garamond', 'Noto Serif Armenian', serif;
+    font-size: 17.5px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+  #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.8; }
+  .hero-content { position: relative; text-align: center; max-width: 700px; }
+  .hero-label {
+    font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: none;
+    color: var(--accent); margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 7vw, 5rem);
+    font-weight: 400; line-height: 1.1; margin-bottom: 1.5rem; color: #edf2fa;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1.1rem; font-style: italic; max-width: 500px; margin: 0 auto;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 2rem;
+    font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace;
+    font-size: 11px; letter-spacing: 0.2em;
+    color: var(--muted);   /* 7.8:1 ✓ */
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+  /* ── Sections ── */
+  section {
+    max-width: 860px; margin: 0 auto;
+    padding: 5rem 2rem; border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type { border-bottom: none; }
+  .section-num {
+    font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace; font-size: 11px;
+    color: var(--accent); letter-spacing: 0.25em; margin-bottom: 0.75rem; display: block;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400;
+    color: #edf2fa; margin-bottom: 1.5rem; line-height: 1.2;
+  }
+  h3 {
+    font-size: 1.1rem; color: var(--accent); margin: 2.5rem 0 0.75rem;
+    font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace; font-weight: 300; letter-spacing: 0.05em;
+  }
+  p { margin-bottom: 1.2rem; color: var(--text); }
+  em { color: var(--warm); font-style: italic; }
+  strong { color: #edf2fa; font-weight: 600; }
+
+  /* ── Canvas blocks ── */
+  .canvas-block {
+    margin: 2.5rem 0; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 4px;
+    overflow: hidden; position: relative;
+  }
+  .canvas-label {
+    position: absolute; top: 0.75rem; left: 0.75rem;
+    font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace; font-size: 11px;
+    color: var(--muted);   /* 7.8:1 ✓ */
+    letter-spacing: 0.04em; text-transform: none; z-index: 10;
+    background: rgba(12,15,20,0.75); padding: 2px 6px; border-radius: 2px;
+  }
+  .canvas-block canvas { display: block; width: 100%; }
+
+  /* ── Controls ── */
+  .controls {
+    display: flex; gap: 1rem; padding: 0.75rem 1rem;
+    background: #060910; border-top: 1px solid var(--border);
+    flex-wrap: wrap; align-items: center;
+  }
+  .controls label {
+    font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace; font-size: 11px;
+    color: var(--muted);   /* 7.8:1 ✓ */
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .controls input[type=range] { width: 100px; accent-color: var(--accent); }
+  .btn {
+    font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace; font-size: 11px;
+    letter-spacing: 0.1em; padding: 0.35rem 0.9rem; background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);   /* 7.8:1 ✓ */
+    cursor: pointer; transition: all 0.2s; border-radius: 2px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Equation & callout ── */
+  .equation {
+    font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace;
+    background: #10141c; border-left: 3px solid var(--accent);
+    padding: 1.25rem 1.5rem; margin: 1.5rem 0; font-size: 0.88rem;
+    color: #80d8ff;   /* 11.2:1 on #10141c ✓ */
+    border-radius: 0 4px 4px 0; overflow-x: auto; white-space: pre; line-height: 1.9;
+  }
+  .callout {
+    background: linear-gradient(135deg, rgba(96,203,248,0.07), rgba(96,203,248,0.02));
+    border: 1px solid rgba(96,203,248,0.3); border-radius: 4px;
+    padding: 1.5rem; margin: 2rem 0; font-style: italic;
+    color: #c2d8ec;   /* 7.4:1 on callout bg ✓ */
+    font-size: 1.05rem;
+  }
+
+  /* ── Grid layouts ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
+  @media(max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  .mini-canvas-wrap {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+  }
+  .mini-label {
+    padding: 0.5rem 0.75rem; font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace; font-size: 11px;
+    color: var(--muted);   /* 7.8:1 ✓ */
+    border-bottom: 1px solid var(--border); letter-spacing: 0.1em;
+  }
+
+  /* ── Pendulum grid ── */
+  .pend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2.5rem 0; }
+  @media(max-width: 640px) { .pend-grid { grid-template-columns: 1fr; } }
+  .pend-controls {
+    border: 1px solid var(--border); border-top: none;
+    border-radius: 0 0 4px 4px; background: #060910;
+    display: flex; gap: 1rem; padding: 0.75rem 1rem; flex-wrap: wrap; align-items: center;
+  }
+  .pend-controls label {
+    font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace; font-size: 11px;
+    color: var(--muted);   /* 7.8:1 ✓ */
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .val { color: #edf2fa; min-width: 3ch; }
+
+  /* ── Gallery tabs ── */
+  .tab-bar { display: flex; flex-wrap: wrap; padding-top: 2.4rem; border-bottom: 1px solid var(--border); }
+  .tab {
+    font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace; font-size: 11px; letter-spacing: 0.1em;
+    padding: 0.6rem 1.2rem; cursor: pointer;
+    color: var(--muted);   /* 7.8:1 ✓ */
+    border-bottom: 2px solid transparent; transition: all 0.2s;
+    background: transparent; border-top: none; border-left: none; border-right: none;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .attractor-info {
+    padding: 1rem; font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace; font-size: 11px;
+    color: var(--muted);   /* 7.8:1 ✓ */
+    line-height: 1.8; background: #060910; border-top: 1px solid var(--border); white-space: pre-wrap;
+  }
+
+  /* ── 3D figures ── */
+  .gl { cursor: grab; touch-action: pan-y; outline-offset: -2px; }
+  .gl:active { cursor: grabbing; }
+  .gl:focus-visible { outline: 2px solid var(--accent); }
+  .stage { position: relative; }
+  .stage canvas { display: block; width: 100%; }
+  .readout, .hint {
+    position: absolute; bottom: 0.6rem; font-family: 'JetBrains Mono', 'Noto Sans Armenian', monospace; font-size: 11px;
+    background: rgba(6,9,16,0.82); padding: 4px 8px; border-radius: 3px; pointer-events: none; line-height: 1.6;
+  }
+  .readout { left: 0.75rem; color: #edf2fa; }
+  .readout b { font-weight: 400; color: var(--warm); }
+  .hint { right: 0.75rem; color: var(--muted); }
+  @media(max-width: 640px) { .hint { bottom: 3.4rem; } .controls label, .pend-controls label { flex-wrap: wrap; } }
+  .canvas-block:fullscreen { display: flex; flex-direction: column; margin: 0; border: 0; }
+  .canvas-block:fullscreen .stage { flex: 1; min-height: 0; }
+  .canvas-block:fullscreen .stage canvas { height: 100% !important; }
+  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 46% 34% at 50% 50%, rgba(10,13,18,0.88), rgba(10,13,18,0.6) 55%, transparent 100%), linear-gradient(transparent 75%, #0a0d12); }
+  .hero-content, .scroll-hint { z-index: 1; }
+
+  .legend-dot { display: inline-block; width:10px; height:2px; vertical-align:middle; margin-right:4px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ HERO -->
+<div class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-label">Դինամիկ համակարգեր · Քաոսի տեսություն</div>
+    <h1>Տարօրինակ<br>ատրակտորներ</h1>
+    <p class="hero-sub">Քաոսի մեջ թաքնված կարգ։ Սահմանափակ անվերջություն։ Անկանխատեսելիի երկրաչափությունը։</p>
+  </div>
+  <div class="scroll-hint">↓ ոլորիր ներքև՝ սկսելու համար</div>
+</div>
+
+<!-- ══════════════════════════ S1: STATE SPACE & PENDULUM -->
+<section>
+  <span class="section-num">01 — ՀԻՄՆԱԿԱՆ ՍԿԶԲՈՒՆՔ</span>
+  <h2>Վիճակների տարածությունը և ճոճանակը</h2>
+
+  <p>Ամեն ինչ սկսվում է մի պարզ գաղափարից՝ <em>վիճակների տարածությունից</em>։ Որպեսզի հետևես համակարգին ժամանակի ընթացքում, նախ պետք է որոշես, թե ինչն է այն լիովին նկարագրում յուրաքանչյուր պահի։ Ճոճանակի համար բավական է երկու թիվ՝ <strong>θ</strong> անկյունը (որտեղ է գնդիկը) և <strong>θ̇</strong> անկյունային արագությունը (որքան արագ է այն ճոճվում)։ Այդ զույգը հենց <em>վիճակն</em> է։</p>
+
+  <p>Վիճակների տարածությունը բոլոր հնարավոր վիճակների բազմությունն է։ Ճոճանակի կյանքի ամեն պահը մեկ կետ է այս երկչափ հարթության վրա։ Ժամանակի ընթացքում այդ կետը շարժվում է և գծում <em>հետագիծ</em>։ Թե հատկապես ինչպես, ասում է շարժման հավասարումը.</p>
+
+  <div class="equation">θ̈ + (b/m)θ̇ + (g/L)sin(θ) = 0
+
+  θ  = շեղման անկյունը ուղղաձիգից (վիճակի 1-ին փոփոխական)
+  θ̇  = անկյունային արագություն (վիճակի 2-րդ փոփոխական)
+  b  = մարման գործակից (շփում)
+  g/L = վերադարձնող ուժ</div>
+
+  <p>Ներքևի չորս գծապատկերները ցույց են տալիս ճոճանակը չորս՝ իրար լրացնող տեսանկյունից։ Բոլորն էլ նույն սիմուլյացիան են. փոխիր մարումը կամ սկզբնական անկյունը և տես, թե ինչպես են չորսն էլ միասին թարմանում։</p>
+
+  <div class="pend-grid">
+    <div class="mini-canvas-wrap">
+      <div class="mini-label">ԳԾԱՊԱՏԿԵՐ Ա — ֆիզիկական շարժում</div>
+      <canvas id="c-pend-anim" height="230"></canvas>
+    </div>
+    <div class="mini-canvas-wrap">
+      <div class="mini-label">ԳԾԱՊԱՏԿԵՐ Բ — θ անկյունը ժամանակի ընթացքում</div>
+      <canvas id="c-pend-theta" height="230"></canvas>
+    </div>
+    <div class="mini-canvas-wrap">
+      <div class="mini-label">ԳԾԱՊԱՏԿԵՐ Գ — լրիվ էներգիան՝ E, ժամանակի ընթացքում</div>
+      <canvas id="c-pend-energy" height="230"></canvas>
+    </div>
+    <div class="mini-canvas-wrap">
+      <div class="mini-label">ԳԾԱՊԱՏԿԵՐ Դ — փուլային դիմանկար (θ և θ̇)</div>
+      <canvas id="c-pend-phase" height="230"></canvas>
+    </div>
+  </div>
+
+  <div class="pend-controls">
+    <label>մարում b. <input type="range" id="damp-slider" min="0" max="100" value="30"> <span id="damp-val" class="val">0.30</span></label>
+    <label>սկզբնական անկյուն. <input type="range" id="amp-slider" min="10" max="170" value="80"> <span id="amp-val" class="val">80°</span></label>
+    <button class="btn" id="pend-reset">վերսկսել</button>
+    <span style="margin-left:auto; font-family:'JetBrains Mono','Noto Sans Armenian',monospace; font-size: 11px; color:var(--muted);">
+      <span class="legend-dot" style="background:#60cbf8;"></span>չմարող
+      <span class="legend-dot" style="background:#ff8c42; margin-left:8px;"></span>մարող
+    </span>
+  </div>
+
+  <h3>Ինչպես կարդալ չորս գծապատկերները միասին</h3>
+
+  <p><strong>Գծապատկեր Ա (ֆիզիկական տեսք)։</strong> Այստեղ ուղղակի տեսնում ես ճոճանակի գնդիկը։ Չմարող ճոճանակը (կապույտ) անվերջ ճոճվում է հաստատուն ամպլիտուդով։ Մարող ճոճանակի (նարնջագույն) ամպլիտուդը ամեն ճոճքի հետ փոքրանում է, որովհետև էներգիան կորչում է շփման պատճառով։</p>
+
+  <p><strong>Գծապատկեր Բ (անկյունը ժամանակի ընթացքում)։</strong> Փոքր անկյունների դեպքում չմարող ճոճանակը գծում է գրեթե կատարյալ կոսինուս. մեծ անկյունների դեպքում պարբերությունը երկարում է, և գագաթները հարթվում են։ Մարող ճոճանակի շարժումը էքսպոնենցիալ մարող տատանում է՝ <em>θ(t) ≈ A e<sup>−γt</sup> cos(ωt)</em>։ Թույլ մարման դեպքում հաճախությունը գրեթե չի փոխվում, փոքրանում է միայն պարուրիչը։ Մարման արագությունն է՝ γ = b/2m։</p>
+
+  <p><strong>Գծապատկեր Գ (էներգիան ժամանակի ընթացքում)։</strong> Լրիվ մեխանիկական էներգիան է՝ E = ½mL²θ̇² + mgL(1−cosθ)։ Չմարող ճոճանակի էներգիան պահպանվում է. այն անընդհատ անցնում է կինետիկից (արագ շարժում ներքևում) պոտենցիալի (ակնթարթային կանգ վերևում) և հակառակը։ Մարող ճոճանակի էներգիան մոնոտոն նվազում է մինչև զրո. որքան այն իջել է սկզբնական արժեքից, այնքան ջերմություն է անջատվել շփումից։</p>
+
+  <p><strong>Գծապատկեր Դ (փուլային դիմանկար)։</strong> Սա գլխավոր ախտորոշիչ գործիքն է։ Չմարող ճոճանակը գծում է փակ օվալ՝ հավերժ նույն ճանապարհը. դա <em>կոնսերվատիվ ուղեծիր</em> է։ Մարող ճոճանակը պարույրով գնում է դեպի ներս և հասնում կոորդինատների սկզբնակետին՝ <em>անշարժ կետ ատրակտորին</em>։ Պարույրը սեղմվում է, որովհետև ամեն տատանում էներգիա է խլում։ Կենտրոնում հենց ատրակտորն է՝ հանգստի վիճակում գտնվող ճոճանակը։</p>
+
+  <div class="callout">
+    Փուլային դիմանկարը դինամիկ համակարգի մատնահետքն է։ Դրա ձևն անմիջապես հուշում է երկարաժամկետ վարքը՝ առանց սիմուլյացիան երկար աշխատեցնելու։ Փակ կորը նշանակում է հավերժական տատանում։ Պարույրը նշանակում է մարում դեպի հավասարակշռություն։ Տարօրինակ ատրակտորը նման չէ ո՛չ մեկին, ո՛չ մյուսին։
+  </div>
+</section>
+
+<!-- ══════════════════════════ S2: ATTRACTOR TYPES -->
+<section>
+  <span class="section-num">02 — ԴԱՍԱԿԱՐԳՈՒՄ</span>
+  <h2>Ատրակտորների կենդանաբանական այգին</h2>
+
+  <p>Մինչև տարօրինակ ատրակտորներին հասնելը տեսնենք, թե ինչ տեսք ունեն «սովորական» ատրակտորները։ Կա երկու հիմնական տիպ։</p>
+
+  <div class="two-col">
+    <div class="mini-canvas-wrap">
+      <div class="mini-label">ԱՆՇԱՐԺ ԿԵՏ — մարող համակարգ</div>
+      <canvas id="c-fixed" height="200"></canvas>
+    </div>
+    <div class="mini-canvas-wrap">
+      <div class="mini-label">ՍԱՀՄԱՆԱՅԻՆ ՑԻԿԼ — պարբերական տատանում</div>
+      <canvas id="c-cycle" height="200"></canvas>
+    </div>
+  </div>
+
+  <p><strong>Անշարժ կետ ատրակտորը</strong> մեկ վիճակ է, որին ի վերջո հանգում է համակարգը՝ կանգ առած ճոճանակ, կայուն հավասարակշռություն։ Բոլոր հետագծերը պարույրով գնում են դեպի այն։ <strong>Սահմանային ցիկլը</strong> փակ օղակ է. համակարգը հավերժ տատանվում է ճիշտ նույն կրկնվող պատկերով (սրտի զարկ, գիշատիչ-զոհ ցիկլ, վան դեր Պոլի տատանակ)։ Թե՛ օղակի ներսից, թե՛ դրսից սկսվող հետագծերը ձգտում են այդ օղակին։</p>
+
+  <p>Երկուսն էլ լիովին կանխատեսելի են։ Մոտավոր սկզբնական պայմանները տալիս են մոտավորապես ճիշտ երկարաժամկետ վարք։ <em>Տարօրինակ ատրակտորներն ամբողջովին խախտում են այս կանոնը։</em></p>
+</section>
+
+<!-- ══════════════════════════ S3: CHAOS -->
+<section>
+  <span class="section-num">03 — ԲԵԿՈՒՄԸ</span>
+  <h2>Զգայուն կախվածություն սկզբնական պայմաններից</h2>
+
+  <p>1961 թվականին Էդվարդ Լորենցը եղանակի սիմուլյացիա էր աշխատեցնում։ Նա հաշվարկը վերսկսեց կեսից՝ վիճակը մուտքագրելով տպված թերթից, բայց տպելիս 0.506127-ը կլորացվել էր մինչև 0.506։ Երբ սիմուլյացիայում անցավ մի քանի ամիս, երկու հետագծերն արդեն լիովին տարամիտվել էին։ Ոչ թե պարզապես շեղվել, այլ <em>պայթյունի պես հեռացել իրարից</em>։</p>
+
+  <p>Սա է քաոսի բնորոշ նշանը՝ <em>զգայուն կախվածությունը սկզբնական պայմաններից</em>։ Երկու հետագիծ, որոնք սկսվում են իրար կամայականորեն մոտ, տարամիտվում են էքսպոնենցիալ արագությամբ.</p>
+
+  <div class="equation">|δZ(t)| ≈ |δZ₀| · e^(λt)
+
+  λ = Լյապունովի ցուցիչ
+  λ > 0  →  քաոս (մոտ հետագծերը տարամիտվում են էքսպոնենցիալ)
+  λ = 0  →  չեզոք
+  λ < 0  →  կայուն (մոտ հետագծերը զուգամիտում են)</div>
+
+  <div class="canvas-block">
+    <div class="canvas-label">ՆԿ. 2 — երկու մոտ հետագիծ 3D-ում և նրանց հեռավորությունը</div>
+    <div class="stage"><canvas id="c-diverge" class="gl" height="360" tabindex="0" role="img" aria-label="Լորենցի երկու հետագիծ 3D-ում"></canvas><div class="readout" id="div-read"></div><div class="hint">քաշիր ու պտտիր</div></div>
+    <canvas id="c-logsep" height="170"></canvas>
+    <div class="controls">
+      <label>սկզբնական հեռավորություն. <input type="range" id="sep-slider" min="1" max="50" value="1"> <span id="sep-val" class="val">0.001</span></label>
+      <button class="btn" id="sep-reset">վերսկսել</button>
+    </div>
+  </div>
+
+  <div class="callout">
+    Համակարգը լիովին դետերմինացված է, պատահականություն ոչ մի տեղ չկա։ Ճիշտ նույն սկիզբը տալիս է ճիշտ նույն արդյունքը։ Բայց ցանկացած չափում ունի վերջավոր ճշտություն, և այդ փոքրիկ սխալն աճում է էքսպոնենցիալ, մինչև դառնում է ատրակտորի չափ մեծ։ Դետերմինացված լինելը դեռ չի նշանակում կանխատեսելի լինել։
+  </div>
+</section>
+
+<!-- ══════════════════════════ S4: LORENZ -->
+<section>
+  <span class="section-num">04 — ՆԱԽԱՏԻՊԸ</span>
+  <h2>Լորենցի ատրակտորը</h2>
+
+  <p>Լորենցի հավասարումները մթնոլորտում հոսունի կոնվեկցիայի խիստ պարզեցված մոդել էին.</p>
+
+  <div class="equation">dx/dt = σ(y − x)          σ = 10   (Պրանդտլի թիվ)
+dy/dt = x(ρ − z) − y      ρ = 28   (Ռելեյի թիվ)
+dz/dt = xy − βz           β = 8/3  (երկրաչափություն)</div>
+
+  <p>Երեք փոփոխական։ Երեք փոխկապված հավասարում։ Հետագիծը երբեք չի կրկնվում և երբեք չի հանդարտվում, սակայն, անվերջ երկարություն ունենալով, մնում է սահմանափակ տիրույթում։ Փորձիր ρ-ն իջեցնել մոտ 24-ից ցածր, և տարօրինակ ատրակտորը կանհետանա. համակարգը դրա փոխարեն կհանգի կայուն անշարժ կետի։</p>
+
+  <div class="canvas-block">
+    <div class="canvas-label">ՆԿ. 3 — Լորենցի ատրակտորը 3D-ում (գույնը՝ արագություն)</div>
+    <div class="stage"><canvas id="c-lorenz" class="gl" height="520" tabindex="0" role="img" aria-label="Լորենցի ատրակտորը 3D-ում"></canvas><div class="hint">քաշիր ու պտտիր</div></div>
+    <div class="controls">
+      <label>σ (սիգմա). <input type="range" id="sigma" min="5" max="20" value="10" step="0.5"> <span id="sigma-val" class="val">10</span></label>
+      <label>ρ (ռո). <input type="range" id="rho" min="10" max="50" value="28" step="0.5"> <span id="rho-val" class="val">28</span></label>
+      <button class="btn" id="lorenz-reset">սկզբից</button>
+      <button class="btn" id="lorenz-clear">մաքրել</button>
+      <label>մեծացում. <input type="range" id="lorenz-zoom" min="60" max="400" value="100"></label>
+      <button class="btn fs" type="button">ամբողջ էկրանով</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ S5: GEOMETRY -->
+<section>
+  <span class="section-num">05 — ԵՐԿՐԱՉԱՓՈՒԹՅՈՒՆԸ</span>
+  <h2>Ինչն է այն դարձնում տարօրինակ</h2>
+
+  <p>«Տարօրինակ» բառն այստեղ ճշգրիտ է, ոչ թե բանաստեղծական։ Այն վերաբերում է ատրակտորի <em>ֆրակտալ կառուցվածքին</em>։ Լորենցի ատրակտորի շերտերին լայնակի ուղիղ տար, և այն դրանք կհատի ոչ թե մի քանի կետում, այլ <strong>Կանտորի բազմությամբ</strong>՝ կետերի փոշիով, որը ցանկացած մասշտաբում անվերջ նուրբ կառուցվածք ունի։</p>
+
+  <p>Սովորական երկրաչափական մարմինների չափողականությունն ամբողջ թիվ է. գիծը միաչափ է, մակերևույթը՝ երկչափ, մարմինը՝ եռաչափ։ Լորենցի ատրակտորի Հաուսդորֆի չափողականությունը ≈ <strong>2.06</strong> է՝ մակերևույթից ավելի, մարմնից պակաս։ Ներքևի Հենոնի արտապատկերումը դա տեսանելի է դարձնում հարթության վրա։ Որտեղ էլ մեծացնես, կգտնես նույն ներդրված շերտերը՝ անվերջ կրկնվող։</p>
+
+  <div class="canvas-block">
+    <div class="canvas-label">ՆԿ. 4 — Հենոնի արտապատկերումը (երկչափ, մեծացվող)</div>
+    <canvas id="c-henon" height="380"></canvas>
+    <div class="controls">
+      <label>մեծացում. <input type="range" id="henon-zoom" min="1" max="100" value="1"> <span id="henon-zoom-val" class="val">1×</span></label>
+      <label>տեղաշարժ. <input type="range" id="henon-cx" min="-100" max="100" value="0"></label>
+      <button class="btn" id="henon-reset">սկզբից</button>
+    </div>
+  </div>
+
+  <h3>Տարօրինակ քաոսային ատրակտորի երեք հատկությունը</h3>
+  <p><strong>1. Զգայունություն։</strong> Լյապունովի դրական ցուցիչ։ Մոտ հետագծերը տարամիտվում են էքսպոնենցիալ։</p>
+  <p><strong>2. Սահմանափակություն։</strong> Թեև հետագծերը հեռանում են իրարից, յուրաքանչյուրը մնում է վերջավոր թակարդ-տիրույթի ներսում։ Հոսքը կարող է այնտեղ մտնել, բայց երբեք դուրս չի գալիս։</p>
+  <p><strong>3. Ֆրակտալ կառուցվածք։</strong> Հաուսդորֆի ոչ ամբողջ չափողականություն։ Հատույթները ցանկացած մասշտաբում բացահայտում են անվերջ ներդրված շերտեր։</p>
+</section>
+
+<!-- ══════════════════════════ S6: GALLERY -->
+<section>
+  <span class="section-num">06 — ՀԱՎԱՔԱԾՈՒՆ</span>
+  <h2>Այլ տարօրինակ ատրակտորներ</h2>
+
+  <p>Տարօրինակ ատրակտորները հազվադեպ պատահականություններ չեն. դրանք հայտնվում են բազմաթիվ պարզ հավասարումներում, և յուրաքանչյուրն ունի իր երկրաչափությունն ու բնավորությունը։</p>
+
+  <div class="canvas-block">
+    <div class="canvas-label">ՆԿ. 5 — ատրակտորների 3D պատկերասրահ</div>
+    <div class="tab-bar">
+      <button class="tab active" data-attractor="rossler">Ռյոսլեր</button>
+      <button class="tab" data-attractor="thomas">Թոմաս</button>
+      <button class="tab" data-attractor="dadras">Դադրաս</button>
+      <button class="tab" data-attractor="aizawa">Աիզավա</button>
+      <button class="tab" data-attractor="halvorsen">Հալվորսեն</button>
+      <button class="tab" data-attractor="chen">Չեն</button>
+    </div>
+    <div class="stage"><canvas id="c-gallery" class="gl" height="480" tabindex="0" role="img" aria-label="Ընտրված տարօրինակ ատրակտորը 3D-ում"></canvas><div class="hint">քաշիր ու պտտիր</div></div>
+    <div class="controls"><label>մեծացում. <input type="range" id="gallery-zoom" min="60" max="400" value="100"></label><button class="btn fs" type="button">ամբողջ էկրանով</button></div>
+    <div class="attractor-info" id="gallery-info"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ S7: CLOUD & SECTION -->
+<section>
+  <span class="section-num">07 — ՁԳԵԼ ԵՎ ԾԱԼԵԼ</span>
+  <h2>Քսան հազար թիթեռ</h2>
+
+  <p>Մեկ հետագիծը ցույց է տալիս ձևը։ Մի ամբողջ ամպը ցույց է տալիս մեխանիզմը։ Ներքևում 20 000 կետ սկսում են մի փոքրիկ գնդի ներսից և բոլորն էլ ենթարկվում են Լորենցի նույն հավասարումներին։ Յուրաքանչյուր կետ պահպանում է գնդի այն տեղի գույնը, որտեղից սկսել է։</p>
+
+  <div class="canvas-block">
+    <div class="canvas-label">ՆԿ. 6 — 20 000 սկզբնական պայման, մեկ ատրակտոր</div>
+    <div class="stage"><canvas id="c-swarm" class="gl" height="540" tabindex="0" role="img" aria-label="20 000 կետի ամպը տարածվում է Լորենցի ատրակտորի վրա"></canvas><div class="readout" id="swarm-read"></div><div class="hint">քաշիր ու պտտիր</div></div>
+    <div class="controls">
+      <label>գնդի շառավիղ. <input type="range" id="swarm-r" min="1" max="100" value="10"> <span id="swarm-r-val" class="val">0.10</span></label>
+      <label>արագություն. <input type="range" id="swarm-speed" min="1" max="6" value="2"></label>
+      <button class="btn" id="swarm-reset">վերսկսել</button>
+      <button class="btn fs" type="button">ամբողջ էկրանով</button>
+    </div>
+  </div>
+
+  <p>Սկզբում ամպը շարժվում է ինչպես մեկ կետ։ Հետո այն <em>ձգվում</em> է՝ դառնալով թել, <em>ծալվում</em> է ու նորից ձգվում, մինչև ծածկում է ամբողջ ատրակտորը, և բոլոր գույները խառնվում են։ Ձգվելը ոչնչացնում է կանխատեսումը։ Ծալվելը ամեն ինչ պահում է սահմանափակ։</p>
+
+  <p>Այդ ընթացքում ծավալն անհետանում է։ Լորենցի հոսքի դիվերգենցիան ամենուր նույնն է՝ −(σ + 1 + β) ≈ −13.67, ուստի վիճակների ցանկացած ամպի ծավալը ժամանակի յուրաքանչյուր միավորում փոքրանում է e<sup>13.67</sup> ≈ 860 000 անգամ։ Ահա թե ինչու ատրակտորն ինքը ունի <strong>զրոյական ծավալ</strong>։</p>
+
+  <h3>Կտրենք թիթեռը</h3>
+
+  <p>Հիմա ատրակտորի միջով հորիզոնական հարթություն տար և նշիր բոլոր այն կետերը, որտեղ հետագիծը հատում է այն վերևից ներքև։ Սա <em>Պուանկարեի հատույթն</em> է. այն եռաչափ հոսքը վերածում է երկչափ արտապատկերման։</p>
+
+  <div class="two-col">
+    <div class="mini-canvas-wrap">
+      <div class="mini-label">ՆԿ. 7Ա — հատող հարթությունը</div>
+      <div class="stage"><canvas id="c-cut" class="gl" height="360" tabindex="0" role="img" aria-label="Հորիզոնական հարթությունը հատում է Լորենցի ատրակտորը"></canvas><div class="hint">քաշիր ու պտտիր</div></div>
+    </div>
+    <div class="mini-canvas-wrap">
+      <div class="mini-label">ՆԿ. 7Բ — նշված կետերը վերևից (x, y)</div>
+      <div class="stage"><canvas id="c-section" height="360"></canvas><div class="readout" id="section-read"></div></div>
+    </div>
+  </div>
+  <div class="pend-controls" style="border-top:1px solid var(--border); border-radius:4px; margin-bottom:2rem;">
+    <label>հարթության բարձրությունը՝ z. <input type="range" id="cut-z" min="12" max="40" value="27" step="0.5"> <span id="cut-z-val" class="val">27</span></label>
+    <button class="btn" id="cut-reset">վերսկսել</button>
+  </div>
+
+  <p>Թվում է, թե կետերն ընկնում են մի քանի բարակ կորերի վրա։ Իրականում յուրաքանչյուր կոր անվերջ շատ կորերի շերտակույտ է, որոնք այնքան խիտ են սեղմված, որ աչքով չեն երևում։ Հատույթի չափողականությունը ≈ <strong>1.06</strong> է՝ ուղիղ մեկով պակաս ատրակտորի 2.06-ից։</p>
+</section>
+
+<!-- ══════════════════════════ S8: SIGNIFICANCE -->
+<section>
+  <span class="section-num">08 — ՆՇԱՆԱԿՈՒԹՅՈՒՆԸ</span>
+  <h2>Ինչու է սա կարևոր</h2>
+
+  <p>Տարօրինակ ատրակտորները խորը մի բան բացահայտեցին. <em>պարզ, դետերմինացված կանոնները կարող են ծնել վարք, որը գործնականում անկանխատեսելի է</em>։ Դա ճեղք բացեց այն համոզմունքի մեջ, թե բնության բարդությունն անպայման բարդ պատճառներ է պահանջում։</p>
+
+  <p>Որտեղ կա հետադարձ կապով և էներգիայի ցրումով ոչ գծային համակարգ, այնտեղ հնարավոր են տարօրինակ ատրակտորներ՝ սրտի առիթմիաներ, հոսունի տուրբուլենտ հոսք, պոպուլյացիաների դինամիկա, նեյրոնների ակտիվության պատկերներ, էլեկտրական շղթաներ, քիմիական տատանակներ, կլիմայական համակարգեր։ Այս բոլոր ոլորտներում ատրակտորը պարզապես հետաքրքիր երևույթ չէ. այն հենց համակարգի երկարաժամկետ կառուցվածքն է։</p>
+
+  <div class="callout">
+    Աշխարհը պատահական չէ, բայց պարզապես պարբերական էլ չէ։ Այն դետերմինացված քաոս է՝ երկրաչափությամբ սահմանափակ, բազմազանությամբ անսահման։ Տարօրինակ ատրակտորներն այդ քաոսի ձևն են։
+  </div>
+</section>
+
+<script>
+'use strict';
+
+// ── Shared utilities ────────────────────────────────────────────────
+function rk4(state, dt, deriv) {
+  const k1 = deriv(state);
+  const k2 = deriv(state.map((v,i)=>v+dt/2*k1[i]));
+  const k3 = deriv(state.map((v,i)=>v+dt/2*k2[i]));
+  const k4 = deriv(state.map((v,i)=>v+dt*k3[i]));
+  return state.map((v,i)=>v+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));
+}
+
+// Contrast-safe colors (all ≥8:1 on #0a0d12)
+const MUTED  = '#9aabca';
+const ACCENT = '#60cbf8';
+const ORANGE = '#ff8c42';
+const TEXT   = '#d4dbe8';
+const F11 = '11px "JetBrains Mono","Noto Sans Armenian",monospace';
+const F10 = '10px "JetBrains Mono","Noto Sans Armenian",monospace';
+
+function fitCanvas(canvas) {
+  canvas.width = canvas.parentElement.clientWidth;
+}
+
+// Only draw a figure while it is on screen
+function onScreen(canvas) {
+  const b = canvas.getBoundingClientRect();
+  return b.bottom > 0 && b.top < innerHeight;
+}
+
+// Run fn on resize only when the width changed (mobile address bars change the height while scrolling)
+function onWidthChange(fn) {
+  let w = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fn(); } });
+}
+
+// ── Small WebGL engine for glowing 3D curves and point clouds ────────
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GLSL_VIEW = `
+uniform vec4 uBox;   // centre xyz, radius
+uniform vec4 uCam;   // yaw, pitch, distance, focal length
+uniform vec2 uRes;
+vec4 view(vec3 p){
+  p=(p-uBox.xyz)/uBox.w;
+  float c=cos(uCam.x), s=sin(uCam.x), C=cos(uCam.y), S=sin(uCam.y);
+  float x=p.x*c-p.y*s, y=p.x*s+p.y*c;
+  return vec4(uCam.w*x*uRes.y/uRes.x, uCam.w*(p.z*C+y*S), 0., uCam.z+y*C-p.z*S);
+}
+float fog(float w){ return clamp(1.15-0.5*(w-uCam.z+1.)*.5*1.3,.35,1.15); }`;
+
+function Scene(canvas, o={}) {
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+  const H = +canvas.getAttribute('height') || 0;
+  if (H) canvas.style.height = H+'px';
+  const S = { yaw: o.yaw ?? 0.7, pitch: o.pitch ?? 0.15, spin: REDUCED ? 0 : (o.spin ?? 0.003), sway: o.sway || 0, phase: 0, zoom: 1, box: [0,0,0,1], ok: !!gl };
+  if (!gl) { canvas.style.background = '#10141c'; ['begin','ribbon','points'].forEach(k => S[k] = () => {}); return S; }
+
+  const prog = (vs, fs) => {
+    const p = gl.createProgram();
+    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, 'precision mediump float;'+fs]].forEach(([t, src]) => {
+      const sh = gl.createShader(t); gl.shaderSource(sh, src); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(p, sh);
+    });
+    gl.linkProgram(p);
+    const u = {}; ['uBox','uCam','uRes','uW','uA'].forEach(n => u[n] = gl.getUniformLocation(p, n));
+    return { p, u, a: n => gl.getAttribLocation(p, n) };
+  };
+  const RP = prog(GLSL_VIEW+`
+    attribute vec3 aP, aD; attribute float aS; attribute vec4 aC;
+    uniform float uW; varying float vS; varying vec4 vC;
+    void main(){
+      vec4 a=view(aP), b=view(aP+aD);
+      vec2 d=(b.xy/b.w-a.xy/a.w)*uRes; float l=length(d); d = l>1e-5 ? d/l : vec2(1.,0.);
+      a.xy += vec2(-d.y,d.x)*aS*uW/uRes*2.*a.w;
+      vS=aS; vC=vec4(aC.rgb, aC.a*fog(a.w)); gl_Position=a;
+    }`, `
+    varying float vS; varying vec4 vC;
+    void main(){ float v=abs(vS), k=smoothstep(.34,.06,v)+.2*(1.-v)*(1.-v); gl_FragColor=vec4(vC.rgb*vC.a*k,1.); }`);
+  const PP = prog(GLSL_VIEW+`
+    attribute vec3 aP; attribute vec4 aC; uniform float uW; varying vec4 vC;
+    void main(){ gl_Position=view(aP); gl_PointSize=uW*uCam.z/gl_Position.w; vC=vec4(aC.rgb,aC.a*fog(gl_Position.w)); }`, `
+    varying vec4 vC;
+    void main(){ float d=length(gl_PointCoord-.5)*2.; float k=smoothstep(1.,.2,d); gl_FragColor=vec4(vC.rgb,1.)*vC.a*k; }`);
+  const buf = gl.createBuffer();
+  let scratch = new Float32Array(0), dpr = 1;
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+
+  const setup = (P, w, alpha) => {
+    gl.useProgram(P.p);
+    const asp = canvas.width/canvas.height, D = 3.4, f = Math.sqrt(D*D-1)*Math.min(1, asp)*S.zoom*(o.fill||1.12);
+    gl.uniform4fv(P.u.uBox, S.box); gl.uniform4f(P.u.uCam, S.yaw, S.pitch, D, f);
+    gl.uniform2f(P.u.uRes, canvas.width, canvas.height); gl.uniform1f(P.u.uW, w*dpr);
+  };
+  const attribs = (P, list, stride) => {
+    for (let i=0; i<8; i++) gl.disableVertexAttribArray(i);
+    let off=0; list.forEach(([n,k]) => { const l=P.a(n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,k,gl.FLOAT,false,stride*4,off*4); off+=k; });
+  };
+
+  S.begin = () => {
+    dpr = Math.min(devicePixelRatio||1, 2);
+    const w=Math.round(canvas.clientWidth*dpr), h=Math.round(canvas.clientHeight*dpr);
+    if (canvas.width!==w || canvas.height!==h) { canvas.width=w; canvas.height=h; }
+    gl.viewport(0,0,w,h); gl.clearColor(0.024,0.031,0.055,1); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (performance.now() > S.hold) {
+      if (S.sway) { const a=Math.sin(S.phase); S.phase += S.spin; S.yaw += S.sway*(Math.sin(S.phase)-a); }   // rock, so a flat attractor never turns edge-on
+      else S.yaw += S.spin;
+    }
+  };
+  // Build ribbon vertices once (static curves) or every frame (live trails)
+  S.mesh = (xyz, n, color, out) => {
+    const need = n*22; if (!out || out.length < need) out = new Float32Array(need);
+    for (let i=0, k=0; i<n; i++) {
+      const a=Math.max(0,i-1)*3, b=Math.min(n-1,i+1)*3, c=color(i);
+      for (let e=-1; e<2; e+=2) {
+        out[k++]=xyz[i*3]; out[k++]=xyz[i*3+1]; out[k++]=xyz[i*3+2];
+        out[k++]=(xyz[b]-xyz[a])*.05; out[k++]=(xyz[b+1]-xyz[a+1])*.05; out[k++]=(xyz[b+2]-xyz[a+2])*.05;
+        out[k++]=e; out[k++]=c[0]; out[k++]=c[1]; out[k++]=c[2]; out[k++]=c[3];
+      }
+    }
+    return out;
+  };
+  S.store = (data, n) => { const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,n*22),gl.STATIC_DRAW); return { b, n }; };
+  const RL=[['aP',3],['aD',3],['aS',1],['aC',4]];
+  S.drawStored = (m, w) => { if (m.n<2) return; setup(RP,w); gl.bindBuffer(gl.ARRAY_BUFFER,m.b); attribs(RP,RL,11); gl.drawArrays(gl.TRIANGLE_STRIP,0,m.n*2); };
+  S.ribbon = (xyz, n, color, w=5) => {
+    if (n<2) return;
+    scratch = S.mesh(xyz,n,color,scratch); setup(RP,w);
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,scratch.subarray(0,n*22),gl.DYNAMIC_DRAW);
+    attribs(RP,RL,11); gl.drawArrays(gl.TRIANGLE_STRIP,0,n*2);
+  };
+  // data: x y z r g b a per point
+  S.points = (data, n, size, solid) => {
+    if (!n) return; setup(PP,size);
+    gl.blendFunc(gl.ONE, solid ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);   // solid: keep each point's own color
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,n*7),gl.DYNAMIC_DRAW);
+    attribs(PP,[['aP',3],['aC',4]],7); gl.drawArrays(gl.POINTS,0,n); gl.blendFunc(gl.ONE,gl.ONE);
+  };
+
+  // drag (touch: sideways rotates, up/down still scrolls the page) and arrow keys
+  S.hold = 0; let last=null;
+  if (o.drag !== false) {
+    const turn=(dx,dy)=>{ S.yaw+=dx; S.pitch=Math.max(-1.55,Math.min(1.55,S.pitch+dy)); S.hold=performance.now()+3000; };
+    canvas.addEventListener('pointerdown',e=>{ last=[e.clientX,e.clientY]; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove',e=>{ if(!last) return; turn((e.clientX-last[0])*.008,(e.clientY-last[1])*.008); last=[e.clientX,e.clientY]; });
+    ['pointerup','pointercancel'].forEach(t=>canvas.addEventListener(t,()=>{ last=null; }));
+    canvas.addEventListener('keydown',e=>{ const k={ArrowLeft:[-.08,0],ArrowRight:[.08,0],ArrowUp:[0,-.08],ArrowDown:[0,.08]}[e.key]; if(k){ e.preventDefault(); turn(...k); } });
+  }
+  return S;
+}
+
+// centre and radius of a set of states, so every attractor fills its frame
+function boxOf(samples) {
+  const lo=[Infinity,Infinity,Infinity], hi=[-Infinity,-Infinity,-Infinity];
+  samples.forEach(p=>p.forEach((v,j)=>{ lo[j]=Math.min(lo[j],v); hi[j]=Math.max(hi[j],v); }));
+  const c=lo.map((v,j)=>(v+hi[j])/2); let r=0;
+  samples.forEach(p=>{ r=Math.max(r,Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])); });
+  return [...c, r||1];
+}
+
+// slow -> fast
+const COOL=[[.13,.72,1],[.42,.45,1],[.80,.33,1],[1,.31,.60],[1,.72,.30]];
+function ramp(stops,t){ t=Math.max(0,Math.min(.9999,t))*(stops.length-1); const i=t|0,f=t-i,a=stops[i],b=stops[i+1]; return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]; }
+
+// A live trail: positions plus a colour taken from the speed at each point
+function Trail(cap, deriv, vmax, stops=COOL) {
+  const T={ n:0, xyz:new Float32Array(cap*3), rgb:new Float32Array(cap*3),
+    push(s){
+      if(T.n===cap){ const d=Math.max(3,(cap>>6)*3); T.xyz.copyWithin(0,d); T.rgb.copyWithin(0,d); T.n-=d/3; }
+      const v=deriv(s), c=ramp(stops,Math.sqrt(Math.hypot(v[0],v[1],v[2])/vmax)); T.xyz.set(s,T.n*3); T.rgb.set(c,T.n*3); T.n++;
+    },
+    color(i){ const a=.22+.6*(i/T.n)**2; return [T.rgb[i*3],T.rgb[i*3+1],T.rgb[i*3+2],a]; },
+    draw(S,w){ S.ribbon(T.xyz,T.n,T.color,w); if(T.n){ const k=T.n*3-3; S.points(new Float32Array([T.xyz[k],T.xyz[k+1],T.xyz[k+2],1,1,1,1]),1,16); } } };
+  return T;
+}
+const topSpeed=(samples,deriv)=>{ let m=0; samples.forEach(s=>{ const v=deriv(s); m=Math.max(m,Math.hypot(v[0],v[1],v[2])); }); return m; };
+const LORENZ=([x,y,z])=>[10*(y-x), x*(28-z)-y, x*y-8/3*z];
+function run3(state,n,dt,deriv){ const out=[]; for(let i=0;i<n;i++){ state=rk4(state,dt,deriv); out.push(state); } return out; }
+
+document.querySelectorAll('.fs').forEach(b=>{
+  if(!document.fullscreenEnabled){ b.remove(); return; }
+  const box=b.closest('.canvas-block');
+  b.addEventListener('click',()=>document.fullscreenElement?document.exitFullscreen():box.requestFullscreen());
+});
+
+// ════════════════════════════════════════════════════════════════════
+// HERO — rotating Lorenz attractor
+// ════════════════════════════════════════════════════════════════════
+(function(){
+  const canvas=document.getElementById('hero-canvas');
+  const S=Scene(canvas,{drag:false,spin:0.004,sway:0.8,yaw:-0.785,pitch:0.12,fill:1.45});
+  if(!S.ok) return;
+  const pts=run3(run3([0.1,0,0],3000,0.005,LORENZ).pop(),14000,0.004,LORENZ);
+  S.box=boxOf(pts);
+  const vm=topSpeed(pts,LORENZ), xyz=new Float32Array(pts.length*3), col=[];
+  pts.forEach((p,i)=>{ xyz.set(p,i*3); const v=LORENZ(p); col.push([...ramp(COOL,Math.sqrt(Math.hypot(...v)/vm)),.2]); });
+  const curve=S.store(S.mesh(xyz,pts.length,i=>col[i]),pts.length);
+  const K=7, LEN=260; let t=0;
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!onScreen(canvas)) return;
+    S.begin(); S.drawStored(curve,4);
+    if(!REDUCED) t+=3;
+    for(let k=0;k<K;k++){                       // comets running along the curve
+      const a=(t+k*2000)%(pts.length-LEN);
+      S.ribbon(xyz.subarray(a*3,(a+LEN)*3),LEN,i=>{ const c=col[a+i]; return [c[0],c[1],c[2],(i/LEN)**2*1.1]; },7);
+      const e=(a+LEN-1)*3; S.points(new Float32Array([xyz[e],xyz[e+1],xyz[e+2],1,1,1,1]),1,13);
+    }
+  }
+  frame();
+})();
+
+// ════════════════════════════════════════════════════════════════════
+// PENDULUM — 4 linked charts
+// ════════════════════════════════════════════════════════════════════
+(function(){
+  const cA = document.getElementById('c-pend-anim');
+  const cT = document.getElementById('c-pend-theta');
+  const cE = document.getElementById('c-pend-energy');
+  const cP = document.getElementById('c-pend-phase');
+  const ctxA=cA.getContext('2d'), ctxT=cT.getContext('2d'),
+        ctxE=cE.getContext('2d'), ctxP=cP.getContext('2d');
+
+  const g=9.81, L=1.0, m=1.0, DT=0.016, HIST=280;
+  let animId;
+
+  function getB(){ return parseFloat(document.getElementById('damp-slider').value)/100; }
+  function getTheta0(){ return parseFloat(document.getElementById('amp-slider').value)*Math.PI/180; }
+
+  document.getElementById('damp-slider').addEventListener('input',()=>{
+    document.getElementById('damp-val').textContent=getB().toFixed(2); });
+  document.getElementById('amp-slider').addEventListener('input',()=>{
+    document.getElementById('amp-val').textContent=parseFloat(document.getElementById('amp-slider').value)+'°'; });
+
+  function energy([th,dth]){ return 0.5*m*L*L*dth*dth + m*g*L*(1-Math.cos(th)); }
+
+  // Draw axes helper, returns padding object
+  function axes(ctx, xlabel, ylabel){
+    const w=ctx.canvas.width, h=ctx.canvas.height;
+    const P={l:38,r:10,t:14,b:26};
+    ctx.strokeStyle='#222a3a'; ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(P.l,P.t); ctx.lineTo(P.l,h-P.b);
+    ctx.moveTo(P.l,h-P.b); ctx.lineTo(w-P.r,h-P.b);
+    ctx.stroke();
+    ctx.fillStyle=MUTED; ctx.font=F11; ctx.textAlign='center';
+    ctx.fillText(xlabel,(P.l+w-P.r)/2,h-4);
+    ctx.save(); ctx.translate(11,(P.t+h-P.b)/2);
+    ctx.rotate(-Math.PI/2); ctx.fillText(ylabel,0,0); ctx.restore();
+    return P;
+  }
+
+  function drawSeries(ctx, seriesU, seriesD){
+    const w=ctx.canvas.width, h=ctx.canvas.height;
+    ctx.fillStyle='#10141c'; ctx.fillRect(0,0,w,h);
+    const P=axes(ctx,'ժամանակ','');
+    if(seriesU.length<2) return;
+    const all=[...seriesU,...seriesD];
+    const mn=Math.min(...all), mx=Math.max(...all), range=mx-mn||1;
+    const pw=w-P.l-P.r, ph=h-P.t-P.b;
+
+    // y-axis ticks
+    ctx.fillStyle=MUTED; ctx.font=F10; ctx.textAlign='right';
+    [mn,(mn+mx)/2,mx].forEach(v=>{
+      const y=P.t+ph-((v-mn)/range)*ph;
+      ctx.fillText(v.toFixed(2),P.l-3,y+3);
+      ctx.strokeStyle='#1e2a40'; ctx.lineWidth=0.5;
+      ctx.beginPath(); ctx.moveTo(P.l,y); ctx.lineTo(w-P.r,y); ctx.stroke();
+    });
+
+    [[seriesU,ACCENT],[seriesD,ORANGE]].forEach(([s,col])=>{
+      if(s.length<2) return;
+      ctx.beginPath();
+      s.forEach((v,i)=>{
+        const x=P.l+(i/(s.length-1))*pw;
+        const y=P.t+ph-((v-mn)/range)*ph;
+        i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      });
+      ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.stroke();
+    });
+  }
+
+  function drawPhase(histU, histD){
+    const ctx=ctxP, w=ctx.canvas.width, h=ctx.canvas.height;
+    ctx.fillStyle='rgba(10,13,18,0.2)'; ctx.fillRect(0,0,w,h);
+    const P=axes(ctx,'θ (անկյուն)','θ̇ (արագ.)');
+    const pw=w-P.l-P.r, ph=h-P.t-P.b;
+    const maxT=Math.PI*1.15, maxV=8;
+
+    function toXY([th,dth]){
+      return [P.l+(th+maxT)/(2*maxT)*pw, P.t+ph-(dth+maxV)/(2*maxV)*ph];
+    }
+
+    // Zero lines
+    ctx.strokeStyle='#1e2a3a'; ctx.lineWidth=0.7;
+    const [zx]=toXY([0,0]); const [,zy]=toXY([0,0]);
+    ctx.beginPath(); ctx.moveTo(zx,P.t); ctx.lineTo(zx,h-P.b);
+    ctx.moveTo(P.l,zy); ctx.lineTo(w-P.r,zy); ctx.stroke();
+
+    [[histU,ACCENT],[histD,ORANGE]].forEach(([hist,col])=>{
+      if(hist.length<2) return;
+      ctx.beginPath();
+      hist.forEach((st,i)=>{
+        const [x,y]=toXY(st); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      });
+      ctx.strokeStyle=col; ctx.lineWidth=1.4; ctx.stroke();
+    });
+
+    // Fixed-point marker
+    const [fpx,fpy]=toXY([0,0]);
+    ctx.beginPath(); ctx.arc(fpx,fpy,5,0,Math.PI*2);
+    ctx.fillStyle=ORANGE; ctx.fill();
+    ctx.fillStyle=ORANGE; ctx.font=F10; ctx.textAlign='right';
+    ctx.fillText('● անշարժ կետ',w-P.r-4,h-P.b-8);
+  }
+
+  function drawAnim(sU, sD){
+    const ctx=ctxA, w=ctx.canvas.width, h=ctx.canvas.height;
+    ctx.fillStyle='#10141c'; ctx.fillRect(0,0,w,h);
+
+    const pivot={x:w/2, y:h*0.47};
+    const r=Math.min(w*0.2,h*0.36);
+    const off=w*0.24;
+
+    function bob(state, col, label, dx){
+      const [th]=state;
+      const bx=pivot.x+dx+r*Math.sin(th), by=pivot.y+r*Math.cos(th);
+      // Trail ghost
+      ctx.beginPath(); ctx.moveTo(pivot.x+dx,pivot.y); ctx.lineTo(bx,by);
+      ctx.strokeStyle=col+'55'; ctx.lineWidth=1.5; ctx.stroke();
+      // Pivot
+      ctx.beginPath(); ctx.arc(pivot.x+dx,pivot.y,4,0,Math.PI*2);
+      ctx.fillStyle=MUTED; ctx.fill();
+      // Bob
+      ctx.beginPath(); ctx.arc(bx,by,10,0,Math.PI*2);
+      ctx.fillStyle=col; ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,0.15)'; ctx.lineWidth=1; ctx.stroke();
+      // Angle arc
+      if(Math.abs(th)>0.05){
+        ctx.beginPath();
+        ctx.arc(pivot.x+dx,pivot.y,24,Math.PI/2,Math.PI/2-th,th>0);
+        ctx.strokeStyle=col+'50'; ctx.lineWidth=1; ctx.stroke();
+      }
+      // Label
+      ctx.fillStyle=MUTED; ctx.font=F11; ctx.textAlign='center';
+      ctx.fillText(label,pivot.x+dx,pivot.y-12);
+    }
+
+    bob(sU,ACCENT,'չմարող',-off);
+    bob(sD,ORANGE,'մարող',   off);
+
+    // Angle readout
+    ctx.font=F11;
+    ctx.fillStyle=ACCENT; ctx.textAlign='left';
+    ctx.fillText(`θ=${(sU[0]*180/Math.PI).toFixed(1)}°`,8,h-14);
+    ctx.fillStyle=ORANGE; ctx.textAlign='right';
+    ctx.fillText(`θ=${(sD[0]*180/Math.PI).toFixed(1)}°`,w-8,h-14);
+  }
+
+  function run(){
+    cancelAnimationFrame(animId);
+    [cA,cT,cE,cP].forEach(c=>{ c.width=c.parentElement.clientWidth; });
+
+    const b=getB(), theta0=getTheta0();
+    let sU=[theta0,0], sD=[theta0,0];
+    const derivU=([th,dth])=>[dth,-(g/L)*Math.sin(th)];
+    const derivD=([th,dth])=>[dth,-(g/L)*Math.sin(th)-(b/m)*dth];
+
+    const hT={u:[],d:[]}, hE={u:[],d:[]}, hP={u:[],d:[]};
+
+    function frame(){
+      sU=rk4(sU,DT,derivU); sD=rk4(sD,DT,derivD);
+      hT.u.push(sU[0]); hT.d.push(sD[0]);
+      hE.u.push(energy(sU)); hE.d.push(energy(sD));
+      hP.u.push([...sU]); hP.d.push([...sD]);
+      if(hT.u.length>HIST){ hT.u.shift();hT.d.shift();hE.u.shift();hE.d.shift();hP.u.shift();hP.d.shift(); }
+      animId=requestAnimationFrame(frame);
+      if(!onScreen(cA)&&!onScreen(cP)) return;
+      drawAnim(sU,sD);
+      drawSeries(ctxT,hT.u,hT.d);
+      drawSeries(ctxE,hE.u,hE.d);
+      drawPhase(hP.u,hP.d);
+    }
+    frame();
+  }
+
+  document.getElementById('damp-slider').addEventListener('change', run);
+  document.getElementById('amp-slider').addEventListener('change', run);
+  document.getElementById('pend-reset').addEventListener('click', run);
+  onWidthChange(run);
+  run();
+})();
+
+// ════════════════════════════════════════════════════════════════════
+// FIXED POINT & LIMIT CYCLE
+// ════════════════════════════════════════════════════════════════════
+(function(){
+  const c1=document.getElementById('c-fixed');
+  c1.width=c1.parentElement.clientWidth;
+  const ctx=c1.getContext('2d'), w=c1.width, h=c1.height, cx=w/2, cy=h/2;
+  ctx.fillStyle='#10141c'; ctx.fillRect(0,0,w,h);
+
+  [[3.0,0.8],[2.3,1.5],[1.6,0.2],[2.9,-0.9],[1.1,2.1],[3.5,-0.5]].forEach(([r,a])=>{
+    ctx.beginPath();
+    let r2=r, first=true;
+    while(r2>0.04){
+      const x=cx+Math.cos(a)*r2*cx*0.26, y=cy-Math.sin(a)*r2*cy*0.27;
+      first?ctx.moveTo(x,y):ctx.lineTo(x,y); first=false; a+=0.1; r2*=0.97;
+    }
+    ctx.strokeStyle='rgba(96,203,248,0.42)'; ctx.lineWidth=1.3; ctx.stroke();
+  });
+  ctx.beginPath(); ctx.arc(cx,cy,6,0,Math.PI*2);
+  ctx.fillStyle=ORANGE; ctx.fill();
+  ctx.fillStyle=MUTED; ctx.font=F11; ctx.textAlign='left';
+  ctx.fillText('անշարժ կետ ատրակտոր',10,h-10);
+})();
+
+(function(){
+  const c2=document.getElementById('c-cycle');
+  c2.width=c2.parentElement.clientWidth;
+  const ctx=c2.getContext('2d'), w=c2.width, h=c2.height, cx=w/2, cy=h/2;
+  const R=Math.min(w,h)*0.31;
+  ctx.fillStyle='#10141c'; ctx.fillRect(0,0,w,h);
+
+  [0.3,0.55,1.7,1.45].forEach(rs=>{
+    ctx.beginPath();
+    let r=rs*R, a=Math.random()*Math.PI*2, first=true;
+    for(let i=0;i<400;i++){
+      const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
+      first?ctx.moveTo(x,y):ctx.lineTo(x,y); first=false; a+=0.12; r-=(r-R)*0.018;
+    }
+    ctx.strokeStyle='rgba(96,203,248,0.4)'; ctx.lineWidth=1.3; ctx.stroke();
+  });
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2);
+  ctx.strokeStyle=ORANGE; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.fillStyle=MUTED; ctx.font=F11; ctx.textAlign='left';
+  ctx.fillText('սահմանային ցիկլ ատրակտոր',10,h-10);
+})();
+
+// ════════════════════════════════════════════════════════════════════
+// FIG 2 — DIVERGING TRAJECTORIES
+// ════════════════════════════════════════════════════════════════════
+(function(){
+  const canvas=document.getElementById('c-diverge'), plot=document.getElementById('c-logsep'), px=plot.getContext('2d');
+  const S=Scene(canvas,{yaw:-0.785,sway:0.7,spin:0.008,pitch:0.1});
+  const read=document.getElementById('div-read');
+  const dt=0.008, TMAX=40, LAMBDA=0.906;
+  const start=run3([0.1,0,0],2000,dt,LORENZ).pop(), samples=run3(start,5000,dt,LORENZ);
+  S.box=boxOf(samples);
+  const BLUE=[.38,.80,.97], ORNG=[1,.55,.26], CAP=700;
+  let s1,s2,n,t,a,b,hist,sep;
+
+  // separation on a logarithmic axis: exponential growth is a straight line
+  function drawPlot(){
+    const w=plot.width, h=plot.height, L=52, R=12, T=26, B=26, X=v=>L+v/TMAX*(w-L-R), Y=v=>T+(2-v)/6*(h-T-B);
+    px.fillStyle='#0c1018'; px.fillRect(0,0,w,h);
+    px.font=F10; px.lineWidth=1;
+    [-4,-2,0,2].forEach(e=>{ px.strokeStyle='#1e2a40'; px.beginPath(); px.moveTo(L,Y(e)); px.lineTo(w-R,Y(e)); px.stroke();
+      px.fillStyle=MUTED; px.textAlign='right'; px.fillText({'-4':'0.0001','-2':'0.01','0':'1','2':'100'}[e],L-6,Y(e)+3); });
+    px.textAlign='center'; for(let k=0;k<TMAX;k+=10) px.fillText(k,X(k),h-10);
+    px.textAlign='right'; px.textAlign='right'; px.fillText('t = '+TMAX,w-R,h-10);
+    px.textAlign='left'; px.fillText(w<480?'հեռավորություն':'հեռավորություն (լոգարիթմական սանդղակ)',L,16);
+    px.fillStyle='#ffd54f'; px.textAlign='right'; px.fillText('- - e^(0.906 t)',w-R,16);
+    const l0=Math.log10(sep), tEnd=Math.min(TMAX,(Math.log(25/sep))/LAMBDA);
+    px.strokeStyle='#ffd54f'; px.setLineDash([5,5]); px.beginPath(); px.moveTo(X(0),Y(l0)); px.lineTo(X(tEnd),Y(l0+LAMBDA*tEnd/Math.LN10)); px.stroke(); px.setLineDash([]);
+    px.strokeStyle=ACCENT; px.lineWidth=1.8; px.beginPath();
+    hist.forEach((v,i)=>{ const x=X(i*4*dt), y=Y(Math.max(-4,Math.log10(v))); i?px.lineTo(x,y):px.moveTo(x,y); }); px.stroke();
+  }
+  function reset(){
+    sep=parseFloat(document.getElementById('sep-slider').value)*0.001;
+    document.getElementById('sep-val').textContent=sep.toFixed(3);
+    fitCanvas(plot);
+    s1=start; s2=[start[0]+sep,start[1],start[2]]; t=0; n=0; hist=[sep];
+    a=new Float32Array(CAP*3); b=new Float32Array(CAP*3);
+  }
+  const head=(arr,c)=>S.points(new Float32Array([arr[n*3-3],arr[n*3-2],arr[n*3-1],...c,1]),1,18);
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!onScreen(canvas)&&!onScreen(plot)) return;
+    for(let i=0;i<4;i++){
+      s1=rk4(s1,dt,LORENZ); s2=rk4(s2,dt,LORENZ); t+=dt;
+      if(n===CAP){ a.copyWithin(0,30); b.copyWithin(0,30); n-=10; }
+      a.set(s1,n*3); b.set(s2,n*3); n++;
+    }
+    const d=Math.hypot(s1[0]-s2[0],s1[1]-s2[1],s1[2]-s2[2]); hist.push(d);
+    S.begin();
+    const f=c=>i=>[...c,.1+.75*(i/n)**2];
+    S.ribbon(a,n,f(BLUE),5); S.ribbon(b,n,f(ORNG),5);
+    S.ribbon(new Float32Array([...s1,...s2]),2,()=>[1,.84,.31,.8],3);
+    head(a,BLUE); head(b,ORNG);
+    read.innerHTML=`t = ${t.toFixed(1)}<br>${'հեռավորություն'} = <b>${d.toFixed(4)}</b>`;
+    drawPlot();
+    if(t>TMAX) reset();
+  }
+  document.getElementById('sep-slider').addEventListener('input',reset);
+  document.getElementById('sep-reset').addEventListener('click',reset);
+  onWidthChange(()=>fitCanvas(plot));
+  reset(); frame();
+})();
+
+// ════════════════════════════════════════════════════════════════════
+// FIG 3 — LORENZ INTERACTIVE, 3D
+// ════════════════════════════════════════════════════════════════════
+(function(){
+  const canvas=document.getElementById('c-lorenz'), S=Scene(canvas,{yaw:-0.785,sway:0.9,spin:0.006,pitch:0.1});
+  const $=id=>document.getElementById(id);
+  let state, trail, sigma, rho;
+  const deriv=([x,y,z])=>[sigma*(y-x), x*(rho-z)-y, x*y-8/3*z];
+  function init(){
+    sigma=parseFloat($('sigma').value); rho=parseFloat($('rho').value);
+    $('sigma-val').textContent=sigma; $('rho-val').textContent=rho;
+    // no warm-up: for small ρ the spiral into the fixed point is the thing to see
+    state=[0.1,0,0];
+    const samples=run3(state,9000,0.006,deriv);
+    S.box=boxOf(samples); trail=Trail(7000,deriv,topSpeed(samples,deriv));
+  }
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!onScreen(canvas)) return;
+    for(let i=0;i<8;i++){ state=rk4(state,0.005,deriv); trail.push(state); }
+    S.begin(); trail.draw(S,5);
+  }
+  ['sigma','rho'].forEach(k=>$(k).addEventListener('input',init));
+  $('lorenz-reset').addEventListener('click',init);
+  $('lorenz-clear').addEventListener('click',()=>{ trail.n=0; });
+  $('lorenz-zoom').addEventListener('input',e=>{ S.zoom=e.target.value/100; });
+  init(); frame();
+})();
+
+// ════════════════════════════════════════════════════════════════════
+// FIG 4 — HÉNON MAP
+// ════════════════════════════════════════════════════════════════════
+(function(){
+  const canvas=document.getElementById('c-henon');
+  const ctx=canvas.getContext('2d');
+  // the zoom is centred on the map's fixed point, which lies on the attractor
+  const FX=0.6313544771, FY=0.1894063431;
+
+  function draw(){
+    fitCanvas(canvas);
+    const w=canvas.width, h=canvas.height;
+    ctx.fillStyle='#10141c'; ctx.fillRect(0,0,w,h);
+    const zoom=parseFloat(document.getElementById('henon-zoom').value);
+    const pan=parseFloat(document.getElementById('henon-cx').value)*0.02/zoom;
+    const cx=FX*(1-1/zoom)+pan, cy=FY*(1-1/zoom);
+    const sx=w/(3.5/zoom), sy=h/(2.0/zoom);
+    const ox=w/2-cx*sx, oy=h/2+cy*sy;
+    document.getElementById('henon-zoom-val').textContent=zoom.toFixed(0)+'×';
+
+    // iterate until enough points land in the window, so deep zooms stay sharp
+    ctx.fillStyle='rgba(96,203,248,0.35)';
+    let x=0, y=0, hits=0;
+    for(let i=0;i<12e6 && hits<120000;i++){
+      const xn=1-1.4*x*x+y; y=0.3*x; x=xn;
+      if(i<50) continue;
+      const px=x*sx+ox, py=oy-y*sy;
+      if(px>0&&px<w&&py>0&&py<h){ ctx.fillRect(px,py,1,1); hits++; }
+    }
+    ctx.fillStyle=MUTED; ctx.font=F11; ctx.textAlign='left';
+    ctx.fillText(`${zoom.toFixed(0)}×  —  նույն կառուցվածքն ամեն մասշտաբում`,10,h-10);
+  }
+
+  document.getElementById('henon-zoom').addEventListener('input',draw);
+  document.getElementById('henon-cx').addEventListener('input',draw);
+  document.getElementById('henon-reset').addEventListener('click',()=>{
+    document.getElementById('henon-zoom').value=1;
+    document.getElementById('henon-cx').value=0;
+    draw();
+  });
+  draw();
+})();
+
+// ════════════════════════════════════════════════════════════════════
+// FIG 5 — GALLERY
+// ════════════════════════════════════════════════════════════════════
+(function(){
+  const canvas=document.getElementById('c-gallery'), S=Scene(canvas,{yaw:0.6,pitch:0.35,fill:0.98});
+  const infoEl=document.getElementById('gallery-info');
+  let A, state, trail;
+
+  const attractors={
+    rossler:{
+      init:[0.1,0,0], dt:0.02,
+      deriv:([x,y,z])=>[-(y+z), x+0.2*y, 0.2+z*(x-5.7)],
+      info:'Ռյոսլեր (1976)  |  dx=-y-z  dy=x+0.2y  dz=0.2+z(x-5.7)\na=0.2  b=0.2  c=5.7  |  չափողականություն ≈ 2.01\nՄեկ թևով ժապավենաձև տոպոլոգիա՝ ավելի պարզ, քան Լորենցինը',
+      w:5000
+    },
+    thomas:{
+      init:[0.1,0,0], dt:0.05,
+      deriv:([x,y,z])=>[Math.sin(y)-0.208*x, Math.sin(z)-0.208*y, Math.sin(x)-0.208*z],
+      info:"Թոմաս (1999)  |  ցիկլիկ համաչափ սինուսային կապ  b=0.208\n3-րդ կարգի պտտական համաչափություն  |  չափողականություն ≈ 2.02\nՔաոսն այստեղ նոր է սկսվում. երբ b → 0, ուղեծիրը թափառում է ամբողջ եռաչափ տարածությունով",
+      w:3000
+    },
+    dadras:{
+      init:[1,2,3], dt:0.01,
+      deriv:([x,y,z])=>[y-3*x+2.7*y*z, 2.7*y-x*z+z, 2.7*x*y-8.4*z],
+      info:'Դադրաս–Մոմենի (2009)  |  եռաչափ քառակուսային համակարգ\nՔառաթև թիթեռի տոպոլոգիա  |  չափողականություն ≈ 2.1\nՀայտնաբերվել է հաշվարկով, ֆիզիկական հիմք չունի',
+      w:3000
+    },
+    aizawa:{
+      init:[0.1,0,0], dt:0.02,
+      deriv:([x,y,z])=>{
+        const a=0.95,b=0.7,c=0.6,d=3.5,e=0.25,f=0.1;
+        return [(z-b)*x-d*y, d*x+(z-b)*y, c+a*z-z*z*z/3-(x*x+y*y)*(1+e*z)+f*z*x*x*x];
+      },
+      info:'Աիզավա (1994)  |  տորոիդային (բլիթաձև) տոպոլոգիա\nՀազվադեպ է եռաչափ ավտոնոմ համակարգերում  |  բարդ պարամետրական տարածություն\nԿենտրոնի անցքը տոպոլոգիապես էական է',
+      w:4000
+    },
+    halvorsen:{
+      init:[-1.48,-1.51,2.04], dt:0.004,
+      deriv:([x,y,z])=>[-1.4*x-4*y-4*z-y*y, -1.4*y-4*z-4*x-z*z, -1.4*z-4*x-4*y-x*x],
+      info:'Հալվորսեն  |  dx=-ax-4y-4z-y²  և ցիկլիկ տեղափոխությունները  a=1.4\n3-րդ կարգի պտտական համաչափություն  |  չափողականություն ≈ 2.14\nԵրեք թև, որոնցից յուրաքանչյուրը սնում է հաջորդին',
+      w:5000
+    },
+    chen:{
+      init:[1,1,20], dt:0.002,
+      deriv:([x,y,z])=>[35*(y-x), -7*x-x*z+28*y, x*y-3*z],
+      info:'Չեն (1999)  |  dx=35(y-x)  dy=-7x-xz+28y  dz=xy-3z\nԼորենցի ազգականը՝ թևերի այլ կառուցվածքով  |  չափողականություն ≈ 2.17\nԳտնվել է Լորենցի համակարգին հետադարձ կապով կառավարում ավելացնելով',
+      w:5000
+    }
+  };
+  const PAL={
+    rossler:[[.1,.75,1],[.45,.45,1],[1,.35,.75],[1,.75,.35]], thomas:[[.05,.55,.95],[.1,.9,.75],[.65,1,.45]],
+    dadras:[[.45,.35,1],[.95,.3,.95],[1,.45,.4]], aizawa:[[1,.35,.3],[1,.65,.2],[1,.95,.5]],
+    halvorsen:[[.1,.85,.8],[.3,.55,1],[.85,.4,1]], chen:[[.2,.6,1],[1,.3,.55],[1,.8,.35]]
+  };
+
+  function run(name){
+    A=attractors[name]; infoEl.textContent=A.info;
+    state=run3(A.init,A.w,A.dt,A.deriv).pop();
+    const samples=run3(state,14000,A.dt,A.deriv);
+    S.box=boxOf(samples); trail=Trail(9000,A.deriv,topSpeed(samples,A.deriv),PAL[name]);
+    for(let i=0;i<2500;i++){ state=rk4(state,A.dt,A.deriv); trail.push(state); }
+  }
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!onScreen(canvas)) return;
+    for(let i=0;i<8;i++){ state=rk4(state,A.dt,A.deriv); trail.push(state); }
+    S.begin(); trail.draw(S,5);
+  }
+  document.getElementById('gallery-zoom').addEventListener('input',e=>{ S.zoom=e.target.value/100; });
+
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      run(tab.dataset.attractor);
+    });
+  });
+  run('rossler'); frame();
+})();
+// ════════════════════════════════════════════════════════════════════
+// FIG 6 — A CLOUD OF INITIAL CONDITIONS
+// ════════════════════════════════════════════════════════════════════
+(function(){
+  const canvas=document.getElementById('c-swarm'), S=Scene(canvas,{yaw:-0.785,sway:0.9,spin:0.005,pitch:0.12});
+  const $=id=>document.getElementById(id), N=20000, H=0.005;
+  const data=new Float32Array(N*7);
+  const ref=run3(run3([0.1,0,0],3000,0.005,LORENZ).pop(),9000,0.005,LORENZ);
+  S.box=boxOf(ref);
+  let ghost=null;
+  if(S.ok){ const xyz=new Float32Array(ref.length*3); ref.forEach((p,i)=>xyz.set(p,i*3)); ghost=S.store(S.mesh(xyz,ref.length,()=>[.3,.42,.75,.07]),ref.length); }
+  let t;
+  function reset(){
+    const R=$('swarm-r').value/100, c=ref[0]; $('swarm-r-val').textContent=R.toFixed(2); t=0;
+    for(let i=0;i<N;i++){
+      let x,y,z; do{ x=Math.random()*2-1; y=Math.random()*2-1; z=Math.random()*2-1; }while(x*x+y*y+z*z>1);
+      const q=ramp(COOL,(x*1.35+1)/2); data.set([c[0]+R*x,c[1]+R*y,c[2]+R*z,q[0],q[1],q[2],.9],i*7);
+    }
+  }
+  function step(h){                              // RK4, written out for speed
+    for(let k=0;k<N*7;k+=7){
+      const x=data[k],y=data[k+1],z=data[k+2],B=8/3;
+      const a1=10*(y-x),b1=x*(28-z)-y,c1=x*y-B*z;
+      let X=x+h/2*a1,Y=y+h/2*b1,Z=z+h/2*c1; const a2=10*(Y-X),b2=X*(28-Z)-Y,c2=X*Y-B*Z;
+      X=x+h/2*a2;Y=y+h/2*b2;Z=z+h/2*c2; const a3=10*(Y-X),b3=X*(28-Z)-Y,c3=X*Y-B*Z;
+      X=x+h*a3;Y=y+h*b3;Z=z+h*c3; const a4=10*(Y-X),b4=X*(28-Z)-Y,c4=X*Y-B*Z;
+      data[k]=x+h/6*(a1+2*a2+2*a3+a4); data[k+1]=y+h/6*(b1+2*b2+2*b3+b4); data[k+2]=z+h/6*(c1+2*c2+2*c3+c4);
+    }
+    t+=h;
+  }
+  function spread(){                             // rms distance from the centre of the cloud
+    let a=0,b=0,c=0,q=0; for(let k=0;k<N*7;k+=7){ a+=data[k]; b+=data[k+1]; c+=data[k+2]; } a/=N;b/=N;c/=N;
+    for(let k=0;k<N*7;k+=7) q+=(data[k]-a)**2+(data[k+1]-b)**2+(data[k+2]-c)**2; return Math.sqrt(q/N);
+  }
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!onScreen(canvas)) return;
+    for(let i=0;i<+$('swarm-speed').value;i++) step(H);
+    S.begin(); if(ghost) S.drawStored(ghost,4); S.points(data,N,2.6,true);
+    $('swarm-read').innerHTML=`t = ${t.toFixed(1)}<br>${'ամպի չափը'} = <b>${spread().toFixed(2)}</b>`;
+  }
+  $('swarm-r').addEventListener('input',reset); $('swarm-reset').addEventListener('click',reset);
+  reset(); frame();
+})();
+
+// ════════════════════════════════════════════════════════════════════
+// FIG 7 — POINCARÉ SECTION
+// ════════════════════════════════════════════════════════════════════
+(function(){
+  const canvas=document.getElementById('c-cut'), S=Scene(canvas,{yaw:-0.785,sway:0.6,spin:0.006,pitch:0.42,fill:1});
+  const flat=document.getElementById('c-section'), cx=flat.getContext('2d');
+  const $=id=>document.getElementById(id), MAX=12000, H=0.004;
+  const ref=run3([0.1,0,0],12000,0.005,LORENZ).slice(3000); S.box=boxOf(ref);
+  let curve=null;
+  if(S.ok){ const xyz=new Float32Array(ref.length*3), vm=topSpeed(ref,LORENZ); ref.forEach((p,i)=>xyz.set(p,i*3));
+    curve=S.store(S.mesh(xyz,ref.length,i=>[...ramp(COOL,Math.sqrt(Math.hypot(...LORENZ(ref[i]))/vm)),.13]),ref.length); }
+  const marks=new Float32Array(MAX*7); let n, z0, s, W, HH, dpr;
+  let LIM=26; const colour=x=>x<0?[.38,.80,.97]:[1,.55,.26];
+  function reset(){
+    z0=parseFloat($('cut-z').value); $('cut-z-val').textContent=z0; n=0; s=ref[ref.length-1];
+    LIM=0; for(let i=1;i<ref.length;i++) if(ref[i-1][2]>z0&&ref[i][2]<=z0) LIM=Math.max(LIM,Math.abs(ref[i][0]),Math.abs(ref[i][1])); LIM=(LIM||20)*1.25;
+    dpr=Math.min(devicePixelRatio||1,2); W=flat.clientWidth; HH=360; flat.style.height=HH+'px'; flat.width=W*dpr; flat.height=HH*dpr;
+    cx.setTransform(dpr,0,0,dpr,0,0); cx.fillStyle='#0c1018'; cx.fillRect(0,0,W,HH);
+    cx.strokeStyle='#26334d'; cx.beginPath(); cx.moveTo(W/2,10); cx.lineTo(W/2,HH-10); cx.moveTo(10,HH/2); cx.lineTo(W-10,HH/2); cx.stroke();
+    cx.fillStyle=MUTED; cx.font=F11; cx.textAlign='left'; cx.fillText('y',W/2+6,20); cx.textAlign='right'; cx.fillText('x',W-10,HH/2-6);
+  }
+  const k=()=>Math.min(W,HH)/2/LIM*.94;
+  function mark(p){
+    const c=colour(p[0]); marks.set([p[0],p[1],z0,...c,.95],n*7); n++;
+    cx.fillStyle=`rgb(${c.map(v=>Math.round(v*255))})`; cx.fillRect(W/2+p[0]*k()-.6,HH/2-p[1]*k()-.6,1.2,1.2);
+  }
+  function plane(){
+    const L=26, g=[.55,.68,1,.2];
+    for(let i=-4;i<=4;i++){ const a=i*L/4, e=Math.abs(i)===4?.55:.16;
+      S.ribbon(new Float32Array([a,-L,z0,a,L,z0]),2,()=>[g[0],g[1],g[2],e],4); S.ribbon(new Float32Array([-L,a,z0,L,a,z0]),2,()=>[g[0],g[1],g[2],e],4); }
+  }
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!onScreen(canvas)&&!onScreen(flat)) return;
+    for(let i=0;i<900&&n<MAX;i++){
+      const q=rk4(s,H,LORENZ);
+      if(s[2]>z0&&q[2]<=z0){ const f=(s[2]-z0)/(s[2]-q[2]); mark([s[0]+f*(q[0]-s[0]),s[1]+f*(q[1]-s[1])]); }
+      s=q;
+    }
+    S.begin(); if(curve) S.drawStored(curve,4); plane(); S.points(marks,n,3.6,true);
+    $('section-read').innerHTML=`${'կետեր'}: <b>${n}</b>`;
+  }
+  $('cut-z').addEventListener('input',reset); $('cut-reset').addEventListener('click',reset); onWidthChange(reset);
+  reset(); frame();
+})();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

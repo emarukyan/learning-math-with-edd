@@ -8,7 +8,9 @@ const LESSONS = [
   { sym: 'Q', en: { t: 'JEPA: why separate encoders see the same world', h: 'jepa-platonic-explorer.html' },
               hy: { t: 'JEPA. ինչու են առանձին կոդավորիչները տեսնում նույն աշխարհը', h: 'jepa-platonic-explorer-hy.html' } },
   { sym: 'E', en: { t: 'Elliptic curves & cryptography', h: 'elliptic-curves-explorer.html' },
-              hy: { t: 'Էլիպտիկ կորեր և կրիպտոգրաֆիա', h: 'elliptic-curves-explorer-hy.html' } }
+              hy: { t: 'Էլիպտիկ կորեր և կրիպտոգրաֆիա', h: 'elliptic-curves-explorer-hy.html' } },
+  { sym: 'λ', en: { t: 'Strange attractors & chaos', h: 'strange-attractors.html' },
+              hy: { t: 'Տարօրինակ ատրակտորներ և քաոս', h: 'strange-attractors-hy.html' } }
 ];
 const UI = {
   en: { home: 'All lessons', lessons: 'Lessons', more: 'More lessons', other: 'Հայերեն', you: 'you are here' },

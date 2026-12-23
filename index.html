@@ -154,6 +154,16 @@ function ecThumb(){
   <text x="26" y="240" fill="#ecebe6" font-size="34" font-family="STIX Two Text,serif" font-style="italic">n·G mod 17</text></svg>`;
 }
 
+function chaosThumb(){
+  // Lorenz attractor (sigma=10, rho=28, beta=8/3), seen along x+y with z up
+  let x=.1,y=0,z=0;const p=[];
+  for(let i=0;i<9000;i++){const dt=.005,dx=10*(y-x),dy=x*(28-z)-y,dz=x*y-8/3*z;x+=dx*dt;y+=dy*dt;z+=dz*dt;if(i>1500&&i%3===0)p.push([385+(x+y)*4.1,244-z*4.6])}
+  let g='';for(let i=0;i<p.length-1;i+=50)g+=`<polyline points="${p.slice(i,i+51).map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ')}" stroke="hsl(${Math.round(188+142*i/p.length)},90%,66%)"/>`;
+  return `<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice"><rect width="640" height="260" fill="#05070d"/>
+  <g fill="none" stroke-width="1.4" stroke-linejoin="round" opacity=".9">${g}</g>
+  <text x="26" y="240" fill="#ecebe6" font-size="34" font-family="STIX Two Text,serif" font-style="italic">λ &gt; 0</text></svg>`;
+}
+
 // ---- topics: add a new object here to add a new topic ----
 const topics=[
  {id:'zeta',thumb:zetaThumb,
@@ -168,6 +178,9 @@ const topics=[
  {id:'ec',thumb:ecThumb,
   en:{title:'Elliptic curves & cryptography',href:'elliptic-curves-explorer.html',text:'An interactive 5-module studio: real curves and the discriminant, the chord-and-tangent group law, finite fields 𝔽ₚ, scalar multiplication, and an encrypt/decrypt playground — plus a rotatable 3D torus view. Every number is live and nothing is skipped.',tags:['group law','finite fields 𝔽ₚ','double-and-add','ECDH / ElGamal'],go:'Open the studio'},
   hy:{title:'Էլիպտիկ կորեր և կրիպտոգրաֆիա',href:'elliptic-curves-explorer-hy.html',text:'Ինտերակտիվ ստուդիա հինգ մոդուլով. իրական կորեր և դիսկրիմինանտ, լարի-ու-շոշափողի խմբային օրենք, վերջավոր դաշտեր 𝔽ₚ, սկալյար բազմապատկում և գաղտնագրման/վերծանման հարթակ, գումարած պտտվող եռաչափ տորուսի տեսք։ Ամեն թիվ կենդանի է, ոչ մի քայլ բաց չի թողնված։',tags:['խմբի օրենք','վերջավոր դաշտեր 𝔽ₚ','կրկնապատկիր-և-գումարիր','ECDH / ElGamal'],go:'Բացել ստուդիան'}},
+ {id:'chaos',thumb:chaosThumb,
+  en:{title:'Strange attractors & chaos',href:'strange-attractors.html',text:'From a swinging pendulum to the Lorenz butterfly: state space, fixed points and limit cycles, sensitive dependence on initial conditions, and the fractal geometry that makes an attractor strange. Rotate seven attractors in glowing 3D and watch a cloud of 20,000 points stretch and fold.',tags:['phase portrait','Lyapunov exponent','Lorenz attractor','Hénon map'],go:'Open the lesson'},
+  hy:{title:'Տարօրինակ ատրակտորներ և քաոս',href:'strange-attractors-hy.html',text:'Ճոճանակից մինչև Լորենցի թիթեռը. վիճակների տարածություն, անշարժ կետեր և սահմանային ցիկլեր, զգայուն կախվածություն սկզբնական պայմաններից և այն ֆրակտալ երկրաչափությունը, որն ատրակտորը դարձնում է տարօրինակ։ Պտտիր յոթ ատրակտոր լուսավոր 3D-ում և տես, թե ինչպես է 20 000 կետի ամպը ձգվում ու ծալվում։',tags:['փուլային դիմանկար','Լյապունովի ցուցիչ','Լորենցի ատրակտոր','Հենոնի արտապատկերում'],go:'Բացել դասը'}},
 ];
 const UI={en:{h:'Interactive math lessons',back:'Language'},hy:{h:'Մաթեմատիկայի ինտերակտիվ դասեր',back:'Լեզու'}};
 const $=id=>document.getElementById(id);
