@@ -37,7 +37,8 @@ sup,sub{line-height:0;font-size:.7em}
 <script>try{document.body.dataset.mode=localStorage.getItem("edd-mode")||"dark"}catch(e){}</script>
 
 <style>
-.open{padding-top:20px;--blue:light-dark(#1f5fbf,#8cc4ff)}
+header.open{padding-top:20px}
+.open{--blue:light-dark(#1f5fbf,#8cc4ff)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,4vw,56px);margin-top:28px}
 @media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
 .duo h2{font-size:18px;line-height:1.3;font-stretch:100%;font-weight:750;margin-bottom:4px}
@@ -50,6 +51,55 @@ sup,sub{line-height:0;font-size:.7em}
   <div class="pair">
     <h1 class="en">Why Σ 1/n has no limit but Σ 1/n<sup>2</sup> does</h1>
     <h1 class="hy" lang="hy">Ինչու Σ 1/n-ը սահման չունի, իսկ Σ 1/n<sup>2</sup>-ն ունի</h1>
+    <p class="en">This page is an attempt to make it very easy and intuitive to see what it means to have a limit and to have none.</p>
+    <p class="hy" lang="hy">Այս էջը փորձ է՝ շատ հեշտ և ինտուիտիվ հասկանալու, թե ինչ է նշանակում սահման ունենալ և սահման չունենալ։</p>
+  </div>
+</header>
+
+<style>
+.def{background:light-dark(#fff3d1,#231a0a);--blue:light-dark(#1f5fbf,#8cc4ff)}
+.def h2+*{margin-top:0}
+.big{font-size:clamp(20px,3.1vw,32px);line-height:1.35;font-weight:800;margin:18px 0 14px;max-width:none}
+.def .duo svg{height:270px}
+.def .duo p{min-height:3.1em;margin-top:8px}
+.def h3{font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:36px 0 0}
+</style>
+<section class="band def" id="definition">
+  <div class="pair"><h2 class="en">What a limit is</h2><h2 class="hy" lang="hy">Ինչ է սահմանը</h2></div>
+  <p class="big">lim a<sub>n</sub> = L &nbsp;⇔&nbsp; ∀ε &gt; 0 &nbsp;∃N &nbsp;∀n &gt; N: &nbsp;<span style="white-space:nowrap">|a<sub>n</sub> − L| &lt; ε</span></p>
+  <div class="pair">
+    <div class="en"><p><strong>Definition.</strong> The number L is the limit of the sequence a<sub>n</sub> if for every positive number ε there exists a number N such that for all n &gt; N, <span style="white-space:nowrap">|a<sub>n</sub> − L| &lt; ε</span>.</p><p>In plain words: choose any margin ε, however small. From some point on, the sequence stays within that margin of L and never leaves it again.</p></div>
+    <div class="hy" lang="hy"><p><strong>Սահմանում։</strong> L թիվը a<sub>n</sub> հաջորդականության սահմանն է, եթե ցանկացած դրական ε թվի համար գոյություն ունի այնպիսի N թիվ, որ բոլոր n &gt; N համարների դեպքում <span style="white-space:nowrap">|a<sub>n</sub> − L| &lt; ε</span>։</p><p>Պարզ ասած՝ ընտրիր ցանկացած ε շեղում, որքան ուզես փոքր։ Ինչ-որ տեղից սկսած՝ հաջորդականությունը L-ից ավելի հեռու, քան ε-ը, այլևս չի գնում։</p></div>
+  </div>
+  <div class="duo">
+    <div><h2 class="b">Σ 1/n<sup>2</sup></h2><svg id="eYes" role="img" aria-label="Sums of 1/n squared entering a band of width epsilon around their limit and staying inside"></svg>
+      <div class="pair" id="yesMsg"><p class="en"></p><p class="hy" lang="hy"></p></div></div>
+    <div><h2 class="r">Σ 1/n</h2><svg id="eNo" role="img" aria-label="Sums of 1/n crossing a band around any candidate limit and leaving it for good"></svg>
+      <div class="pair" id="noMsg"><p class="en"></p><p class="hy" lang="hy"></p></div></div>
+  </div>
+  <div class="sl">
+    <div><label class="lab" for="eps"><span class="en">Margin ε</span><span class="hy" lang="hy">Շեղում ε</span><output id="epsOut" class="num"></output></label><input type="range" id="eps" min="0.02" max="0.5" step="0.01" value="0.15"></div>
+    <div><label class="lab" for="Lc"><span class="en">Your guess L for Σ 1/n</span><span class="hy" lang="hy">Քո ընտրած L-ը Σ 1/n-ի համար</span><output id="LcOut" class="num"></output></label><input type="range" id="Lc" min="1.5" max="4" step="0.1" value="3"></div>
+  </div>
+
+  <div class="pair"><h3 class="en">What it means to have no limit</h3><h3 class="hy" lang="hy">Ինչ է նշանակում սահման չունենալ</h3></div>
+  <ol class="steps" style="margin-top:14px">
+    <li><p class="f">∀L &nbsp;∃ε &gt; 0 &nbsp;∀N &nbsp;∃n &gt; N: &nbsp;|a<sub>n</sub> − L| ≥ ε</p><div class="pair"><p class="en">The definition turned around: whatever L you name, there is a margin ε that the sequence keeps breaking, however far along you go.</p><p class="hy" lang="hy">Նույն սահմանումը՝ շրջված․ ինչ L էլ ասես, կա այնպիսի ε շեղում, որը հաջորդականությունը նորից ու նորից խախտում է, որքան էլ առաջ գնաս։</p></div></li>
+    <li><p class="f">lim a<sub>n</sub> = ∞ &nbsp;⇔&nbsp; ∀M &nbsp;∃N &nbsp;∀n &gt; N: &nbsp;a<sub>n</sub> &gt; M</p><div class="pair"><p class="en">One way to have no finite limit is to grow past every number M and stay above it. This is what Σ 1/n does.</p><p class="hy" lang="hy">Վերջավոր սահման չունենալու ձևերից մեկը՝ անցնել ցանկացած M թիվ և այլևս դրանից չիջնել։ Հենց այդպես է վարվում Σ 1/n-ը։</p></div></li>
+  </ol>
+
+  <div class="pair"><h3 class="en">Other definitions that say the same</h3><h3 class="hy" lang="hy">Այլ սահմանումներ, որոնք նույնն են ասում</h3></div>
+  <ol class="steps" style="margin-top:14px">
+    <li><p class="f">a<sub>n</sub> ∈ (L − ε, L + ε)</p><div class="pair"><p class="en"><strong>By neighbourhoods.</strong> Every interval around L, however narrow, contains all terms of the sequence except finitely many.</p><p class="hy" lang="hy"><strong>Շրջակայքերով։</strong> L-ի ցանկացած շրջակայք, որքան էլ նեղ լինի, պարունակում է հաջորդականության բոլոր անդամները, բացի վերջավոր թվով անդամներից։</p></div></li>
+    <li><p class="f">∀ε &gt; 0 &nbsp;∃N &nbsp;∀m, n &gt; N: &nbsp;|a<sub>m</sub> − a<sub>n</sub>| &lt; ε</p><div class="pair"><p class="en"><strong>By Cauchy.</strong> The terms get as close to each other as you like. It tells you that a limit exists without naming L. For Σ 1/n it fails: S<sub>2N</sub> − S<sub>N</sub> ≥ 1/2 for every N.</p><p class="hy" lang="hy"><strong>Ըստ Կոշիի։</strong> Անդամները որքան ուզես մոտենում են իրար։ Սա ասում է, որ սահման կա, առանց L-ը նշելու։ Σ 1/n-ի համար այն խախտվում է՝ S<sub>2N</sub> − S<sub>N</sub> ≥ 1/2 ցանկացած N-ի դեպքում։</p></div></li>
+    <li><p class="f">lim sup a<sub>n</sub> = lim inf a<sub>n</sub> = L</p><div class="pair"><p class="en"><strong>By upper and lower limits.</strong> The largest and the smallest value that the sequence keeps returning near are the same finite number.</p><p class="hy" lang="hy"><strong>Վերին և ստորին սահմաններով։</strong> Ամենամեծ և ամենափոքր արժեքները, որոնց մոտ հաջորդականությունն անվերջ վերադառնում է, նույն վերջավոր թիվն են։</p></div></li>
+    <li><p class="f">a<sub>n₁</sub>, a<sub>n₂</sub>, a<sub>n₃</sub>, … → L</p><div class="pair"><p class="en"><strong>By subsequences.</strong> Whichever infinite part of the sequence you pick, it has the same limit L.</p><p class="hy" lang="hy"><strong>Ենթահաջորդականություններով։</strong> Հաջորդականության որ անվերջ մասն էլ վերցնես, այն ունի նույն L սահմանը։</p></div></li>
+  </ol>
+</section>
+
+<section class="band open">
+  <div class="pair">
+    <h2 class="en">The two sums side by side</h2><h2 class="hy" lang="hy">Երկու գումարը՝ կողք կողքի</h2>
     <p class="en">In both sums the terms shrink to 0. The terms 1/n shrink too slowly for the sum to stay bounded, while 1/n<sup>2</sup> shrinks fast enough.</p>
     <p class="hy" lang="hy">Երկու գումարում էլ անդամները ձգտում են 0-ի։ 1/n-ը նվազում է չափազանց դանդաղ, և գումարը սահմանափակ չի մնում, իսկ 1/n<sup>2</sup>-ն նվազում է բավականաչափ արագ։</p>
   </div>
@@ -65,7 +115,7 @@ sup,sub{line-height:0;font-size:.7em}
       <p class="en">Group k adds at most 1/2<sup>k</sup>, so the sum never passes 2. Its limit is π<sup>2</sup>/6 ≈ 1.645.</p>
       <p class="hy" lang="hy">k-րդ խումբն ավելացնում է ամենաշատը 1/2<sup>k</sup>, ուստի գումարը երբեք չի անցնում 2-ը։ Սահմանը π<sup>2</sup>/6 ≈ 1.645 է։</p></div>
   </div>
-</header>
+</section>
 
 
 <style>
@@ -338,11 +388,32 @@ function intro(){
 const need=[1,2,3,4,5].map(L=>{let s=0,n=0;while(s<=2*L)s+=1/++n;return[L,n]});
 $('need').innerHTML=need.map(([L,n])=>`<div>${L}<i style="width:${Math.log(n)/Math.log(need[4][1])*100}%">${n.toLocaleString('en-US')}</i></div>`).join('');
 
+/* ---- definition: epsilon band ---- */
+const S2=Math.PI**2/6,SUM=p=>{let s=0;return Array.from({length:60},(_,i)=>s+=(i+1)**-p)},Q2=SUM(2),Q1=SUM(1);
+function band(id,v,L,e,lo,hi,col,cut){
+  const s=$(id),W=s.clientWidth,l=50,t=22,b=236,X=n=>l+6+(n-1)*(W-l-14)/59,Y=q=>b-(q-lo)/(hi-lo)*(b-t),up=Y(L+e),dn=Y(L-e);
+  let o=`<rect x="${l}" y="${up}" width="${W-l}" height="${dn-up}" fill="${col}" opacity=".2"/><path d="M${l} ${up}H${W}M${l} ${dn}H${W}" stroke="${col}" stroke-dasharray="5 4"/><path d="M${l} ${Y(L)}H${W}" stroke="${col}" stroke-width="2"/><path d="M${l} ${b}H${W}" stroke="var(--line)"/>`;
+  o+=T(l-8,Y(L)+5,'L','text-anchor="end" font-weight="800"');
+  if(dn-up>34)o+=T(l-8,up+5,'L + ε','text-anchor="end"')+T(l-8,dn+5,'L − ε','text-anchor="end"');
+  for(const n of[1,20,40,60])o+=T(X(n),b+20,n,`text-anchor="${n===60?'end':'middle'}"`);
+  o+=v.map((q,i)=>`<circle cx="${X(i+1)}" cy="${Y(q)}" r="3.4" fill="${Math.abs(q-L)<e?col:'none'}" stroke="${col}" stroke-width="1.6"/>`).join('');
+  if(cut)o+=`<path d="M${X(cut+.5)} ${t-4}V${b}" stroke="var(--ink)" stroke-width="2"/>`+T(X(cut+.5)+(cut>45?-7:7),t+8,'N = '+cut,`font-weight="800" text-anchor="${cut>45?'end':'start'}"`);
+  s.innerHTML=o;
+}
+function limits(){
+  const e=+$('eps').value,L=+$('Lc').value,N=Q2.filter(q=>S2-q>=e).length,M=Q1.filter(q=>q<L+e).length;
+  $('epsOut').textContent=e.toFixed(2);$('LcOut').textContent=L.toFixed(1);
+  band('eYes',Q2,S2,e,.9,2.2,'var(--blue)',N);band('eNo',Q1,L,e,.8,5,'var(--red)',M);
+  say('yesMsg',`Has a limit, L = π<sup>2</sup>/6. For ε = ${e.toFixed(2)} take N = ${N}: every later sum is inside the band. A smaller ε only needs a larger N.`,`Սահման ունի՝ L = π<sup>2</sup>/6։ ε = ${e.toFixed(2)}-ի համար վերցրու N = ${N}․ դրանից հետո բոլոր գումարները շերտի մեջ են։ Ավելի փոքր ε-ին պարզապես ավելի մեծ N է պետք։`);
+  say('noMsg',`Has no limit. With L = ${L.toFixed(1)}, every sum after N = ${M} is above the band and never comes back. Any other L fails too.`,`Սահման չունի։ Եթե L = ${L.toFixed(1)}, ապա N = ${M}-ից հետո բոլոր գումարները շերտից վերև են և այլևս չեն վերադառնում։ Ցանկացած այլ L էլ չի հարմարվի։`);
+}
+$('eps').oninput=$('Lc').oninput=limits;
+
 /* ---- both languages side by side, boot ---- */
 $('both').onclick=()=>{const on=document.body.dataset.lang!=='both';document.body.dataset.lang=on?'both':document.documentElement.lang;$('both').setAttribute('aria-pressed',on)};
 $('K').value=st.K;$('p').value=st.p;$('lv').value=st.lv;
-setN(st.n);groups();lever();intro();
-const ro=new ResizeObserver(()=>{kick();lever();intro()});ro.observe(svg);ro.observe($('lever'));ro.observe($('cSum'));
+setN(st.n);groups();lever();intro();limits();
+const ro=new ResizeObserver(()=>{kick();lever();intro();limits()});ro.observe(svg);ro.observe($('lever'));ro.observe($('cSum'));ro.observe($('eYes'));
 }
 </script>
 <script src="nav.js"></script>
