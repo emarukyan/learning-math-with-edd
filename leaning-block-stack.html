@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harmonic series &amp; the leaning block stack</title>
+<meta name="description" content="Why the harmonic series diverges and the sum of 1/n² converges, shown with a stack of blocks you can lean over a table edge until it falls.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wdth,wght@62.5..100,100..900&family=Noto+Sans:wdth,wght@62.5..100,100..900&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffc531,#33240a);--bg:light-dark(#ffffff,#171208);--ink:light-dark(#1f1708,#fff1cf);--soft:light-dark(#5a4a2a,#d9c79c);--red:light-dark(#b8231a,#ff9a8c);--table:light-dark(#7a4a1e,#a8713a);--table2:light-dark(#55310f,#6f4820);--line:light-dark(#d9cba8,#574622)}
+:root:has(body[data-mode=light]){color-scheme:light}:root:has(body[data-mode=dark]){color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans","Noto Sans Armenian",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(16px,calc((100% - 1160px)/2),4vw)}
+.sun{background:var(--sun)}
+h1,h2{font-stretch:80%;font-weight:850;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:66ch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(20px,4vw,56px)}
+body[data-lang=en] .hy,body[data-lang=hy] .en{display:none}
+body:not([data-lang=both]) .pair{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
+button{font-family:inherit;font-size:15px;font-weight:650;line-height:1.25;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--ink);color:var(--bg)}
+button span+span,.lab span+span{margin-inline-start:.6em}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer}
+.lab{display:block;font-weight:650;font-size:15px}
+.lab output{font-weight:850;font-size:20px;margin-inline-start:.5em}
+svg{display:block;width:100%}svg text{font-family:inherit;fill:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+sup,sub{line-height:0;font-size:.7em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-lang="en" data-mode="dark">
+<script>try{document.body.dataset.mode=localStorage.getItem("edd-mode")||"dark"}catch(e){}</script>
+
+<style>
+.open{padding-top:20px;--blue:light-dark(#1f5fbf,#8cc4ff)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,4vw,56px);margin-top:28px}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo h2{font-size:18px;line-height:1.3;font-stretch:100%;font-weight:750;margin-bottom:4px}
+.duo svg{height:290px;margin-top:10px}
+.duo .f{font-size:clamp(20px,2.8vw,28px);line-height:1.25;font-weight:800;margin-bottom:10px}
+.r{color:var(--red)}.b{color:var(--blue)}
+</style>
+<header class="band open">
+  <div class="langs"><button id="both" aria-pressed="false" lang="en">Show English and Armenian side by side</button></div>
+  <div class="pair">
+    <h1 class="en">Why Σ 1/n has no limit but Σ 1/n<sup>2</sup> does</h1>
+    <h1 class="hy" lang="hy">Ինչու Σ 1/n-ը սահման չունի, իսկ Σ 1/n<sup>2</sup>-ն ունի</h1>
+    <p class="en">In both sums the terms shrink to 0. The terms 1/n shrink too slowly for the sum to stay bounded, while 1/n<sup>2</sup> shrinks fast enough.</p>
+    <p class="hy" lang="hy">Երկու գումարում էլ անդամները ձգտում են 0-ի։ 1/n-ը նվազում է չափազանց դանդաղ, և գումարը սահմանափակ չի մնում, իսկ 1/n<sup>2</sup>-ն նվազում է բավականաչափ արագ։</p>
+  </div>
+  <div class="duo">
+    <div><h2 class="en">Sum of the first N terms, N doubling each step</h2><h2 class="hy" lang="hy">Առաջին N անդամների գումարը, N = 1, 2, 4, 8, …</h2>
+      <svg id="cSum" role="img" aria-label="Line chart. From 1 to 1024 terms the sum of 1/n climbs steadily to 7.51, while the sum of 1/n squared flattens at 1.64."></svg></div>
+    <div><h2 class="en">Sum of group k, the terms n = 2<sup>k</sup> to 2<sup>k+1</sup> − 1</h2><h2 class="hy" lang="hy">k-րդ խմբի գումարը՝ n&nbsp;=&nbsp;2<sup>k</sup>-ից մինչև 2<sup>k+1</sup> − 1</h2>
+      <svg id="cGrp" role="img" aria-label="Bar chart for groups 0 to 6. Groups of 1/n stay above one half, falling from 1 to 0.70. Groups of 1/n squared fall from 1 to 0.01."></svg></div>
+    <div><p class="f r">Σ 1/n ≥ 1/2 + 1/2 + 1/2 + … = ∞</p>
+      <p class="en">Every doubling adds at least 1/2, so the sum passes any number. It is slow, about ln N + 0.577: passing 10 takes 12,367 terms.</p>
+      <p class="hy" lang="hy">Ամեն կրկնապատկում ավելացնում է առնվազն 1/2, ուստի գումարը գերազանցում է ցանկացած թիվ։ Աճը դանդաղ է՝ մոտ ln N + 0.577․ 10-ը գերազանցելու համար պետք է 12,367 անդամ։</p></div>
+    <div><p class="f b">Σ 1/n<sup>2</sup> ≤ 1 + 1/2 + 1/4 + … = 2</p>
+      <p class="en">Group k adds at most 1/2<sup>k</sup>, so the sum never passes 2. Its limit is π<sup>2</sup>/6 ≈ 1.645.</p>
+      <p class="hy" lang="hy">k-րդ խումբն ավելացնում է ամենաշատը 1/2<sup>k</sup>, ուստի գումարը երբեք չի անցնում 2-ը։ Սահմանը π<sup>2</sup>/6 ≈ 1.645 է։</p></div>
+  </div>
+</header>
+
+
+<style>
+.top{padding-bottom:0}
+.langs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+#scene{height:clamp(380px,56vh,500px);overflow:visible;clip-path:inset(-400px 0 0 0);user-select:none;-webkit-user-select:none}
+.block{cursor:grab;touch-action:pan-y}.block:active{cursor:grabbing}.block:focus-visible{outline:none}.block:focus-visible .face{stroke:var(--ink);stroke-width:4}
+.block text{fill:#fff;font-weight:750;pointer-events:none}
+.deck{padding-top:22px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ctl .grow{flex:1 1 240px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:24px 0 18px}
+.facts b{display:block;font-size:clamp(30px,6vw,56px);line-height:1.05;font-weight:850;font-stretch:80%}
+.facts span{display:block;font-size:14px;line-height:1.35}
+#msg{min-height:3.1em;font-weight:600}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr);gap:12px}.facts div{display:grid;grid-template-columns:3.1em minmax(0,1fr);column-gap:12px;align-items:center;font-size:30px}.facts b{font-size:38px;grid-row:1/3}body:not([data-lang=both]) .facts b{grid-row:1}}
+</style>
+<header class="band sun top">
+  <div class="pair">
+    <h2 class="en">Stack blocks with no glue and the lean has no limit</h2>
+    <h2 class="hy" lang="hy">Աղյուսներ առանց սոսնձի․ թեքումը սահման չունի</h2>
+  </div>
+</header>
+<div class="sun"><svg id="scene" role="group" aria-label="Stack of blocks on a table edge. Drag a block sideways, or focus it and use the arrow keys."></svg></div>
+<section class="band sun deck">
+  <div class="pair" id="msg" aria-live="polite"><p class="en"></p><p class="hy" lang="hy"></p></div>
+  <div class="ctl">
+    <div class="grow"><label class="lab" for="n"><span class="en">Blocks</span><span class="hy" lang="hy">Աղյուսներ</span><output id="nOut" class="num">9</output></label>
+    <input type="range" id="n" min="1" max="40" value="9"></div>
+    <button id="play" class="go"><span class="en">Build up</span><span class="hy" lang="hy">Կառուցել</span></button>
+    <button id="flat"><span class="en">Line up</span><span class="hy" lang="hy">Հավասարեցնել</span></button>
+    <button id="best"><span class="en">Set shifts</span><span class="hy" lang="hy">Ըստ կանոնի</span></button>
+  </div>
+  <div class="facts num">
+    <div><b id="fOver"></b><span class="en">block lengths past the edge now</span><span class="hy" lang="hy">աղյուսի երկարություն՝ եզրից դուրս</span></div>
+    <div><b id="fMax"></b><span class="en">the most this many blocks can reach</span><span class="hy" lang="hy">առավելագույնը այսքան աղյուսով</span></div>
+    <div><b id="fOut"></b><span class="en">blocks entirely past the edge</span><span class="hy" lang="hy">աղյուս՝ ամբողջությամբ եզրից դուրս</span></div>
+  </div>
+  <div class="ctl" role="group" aria-label="Shift rule">
+    <span class="lab" style="flex:1 1 100%"><span class="en">Shift of block n, counted from the top</span><span class="hy" lang="hy">Վերևից n-րդ աղյուսի շեղումը</span></span>
+    <button id="m1" aria-pressed="true">1/(2n)</button><button id="m2" aria-pressed="false">1/(2n<sup>2</sup>)</button>
+  </div>
+</section>
+
+<style>
+.two{display:grid;gap:24px}
+#lever{height:262px;margin:12px 0}
+.eq{font-size:clamp(20px,3.2vw,30px);font-weight:750;margin:14px 0;max-width:none}
+</style>
+<section class="band">
+  <div class="pair">
+    <div class="en"><h2>Why the shift is 1/(2n)</h2></div><div class="hy" lang="hy"><h2>Ինչու է շեղումը 1/(2n)</h2></div>
+    <div class="en"><p>A stack stands while the centre of mass of everything above an edge stays behind that edge. At the limit it sits exactly on it.</p><p>Slide block n under the n − 1 blocks already balanced. Their weight, n − 1, acts at its right end. Its own weight, 1, acts half a length further in. The balance point of the two is 1/(2n) from the end.</p></div>
+    <div class="hy" lang="hy"><p>Աշտարակը կանգուն է, քանի դեռ եզրից վերև գտնվող աղյուսների ընդհանուր զանգվածի կենտրոնը չի անցել այդ եզրը։ Սահմանային դեպքում այն ուղիղ եզրի վրա է։</p><p>Արդեն հավասարակշռված n − 1 աղյուսների տակ դնենք n-րդը։ Նրանց կշիռը՝ n − 1, ազդում է նրա աջ ծայրին, իսկ սեփական կշիռը՝ 1, կես երկարությամբ ավելի ներս։ Երկուսի հավասարակշռության կետը աջ ծայրից 1/(2n) հեռավորության վրա է։</p></div>
+  </div>
+  <svg id="lever" role="img" aria-label="Block n as a lever: weight n minus 1 at its right end, weight 1 at its middle, support between them"></svg>
+  <label class="lab" for="lv">n <output id="lvOut" class="num"></output></label>
+  <input type="range" id="lv" min="1" max="12" value="4">
+  <p class="eq num" id="lvEq"></p>
+  <div class="pair">
+    <p class="en">Add the shifts and you get half the harmonic series: ½(1 + 1/2 + 1/3 + … + 1/n). Four blocks give 25/24 ≈ 1.04, so the top one is already clear of the table.</p>
+    <p class="hy" lang="hy">Գումարելով շեղումները՝ ստանում ենք հարմոնիկ շարքի կեսը՝ ½(1 + 1/2 + 1/3 + … + 1/n)։ Չորս աղյուսի դեպքում այն 25/24 ≈ 1.04 է, այսինքն՝ վերևինն արդեն ամբողջությամբ սեղանից դուրս է։</p>
+  </div>
+</section>
+
+<style>
+.night{background:light-dark(#3b1410,#2a0f0c);color:#fff3e6;--ink:#fff3e6;--soft:#f1c9b8;--red:#ffc531;--line:#80483f}
+.track{margin:20px 0}
+.track div.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-weight:700}
+.track .head b{font-size:22px}
+.bar{position:relative;display:flex;height:46px;margin-top:6px;background:#0003;border-radius:6px;overflow:hidden}
+.bar i{flex:none;height:100%;border-inline-end:2px solid #3b1410}
+.bar em{position:absolute;top:0;bottom:0;border-inline-start:3px dashed #fff}
+.note{font-size:14px;color:var(--soft)}
+.sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px}
+@media(max-width:600px){.sl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band night">
+  <div class="pair">
+    <h2 class="en">Doubling the terms: one sum keeps gaining, the other runs dry</h2>
+    <h2 class="hy" lang="hy">Կրկնապատկենք անդամները․ մի գումարն աճում է անվերջ, մյուսը՝ ոչ</h2>
+    <p class="en">Each segment is one group of terms: 1 term, then 2, 4, 8 and so on. Add groups, and try your own power p.</p>
+    <p class="hy" lang="hy">Յուրաքանչյուր հատված անդամների մեկ խումբ է՝ 1 անդամ, ապա 2, 4, 8 և այլն։ Ավելացրու խմբեր և փորձիր քո p ցուցիչը։</p>
+  </div>
+  <div id="tracks" class="num"></div>
+  <div class="sl">
+    <div><label class="lab" for="K"><span class="en">Groups</span><span class="hy" lang="hy">Խմբեր</span><output id="KOut" class="num"></output></label><input type="range" id="K" min="1" max="14" value="7"></div>
+    <div><label class="lab" for="p"><span class="en">Power p</span><span class="hy" lang="hy">p ցուցիչ</span><output id="pOut" class="num"></output></label><input type="range" id="p" min="0.5" max="3" step="0.05" value="1.5"></div>
+  </div>
+  <div class="pair" id="pMsg" aria-live="polite"><p class="en"></p><p class="hy" lang="hy"></p></div>
+  <div class="pair note"><p class="en">The dashed line is the ceiling given by the geometric series. It is drawn only where one exists.</p><p class="hy" lang="hy">Կետագիծը երկրաչափական շարքի տված վերին սահմանն է։ Այն կա միայն զուգամետ դեպքում։</p></div>
+</section>
+
+<style>
+.steps{list-style:none;margin:28px 0 0;padding:0}
+.steps li{border-top:1px solid var(--line);padding:20px 0}
+.steps .f{font-size:clamp(18px,2.6vw,25px);font-weight:750;margin:0 0 8px;max-width:none}
+.steps p{margin-bottom:0}
+</style>
+<section class="band">
+  <div class="pair"><h2 class="en">The proof, step by step</h2><h2 class="hy" lang="hy">Ապացույցը՝ քայլ առ քայլ</h2></div>
+  <ol class="steps">
+    <li><p class="f">S<sub>N</sub> = a<sub>1</sub> + a<sub>2</sub> + … + a<sub>N</sub></p><div class="pair"><p class="en">A series converges when its partial sums S<sub>N</sub> have a finite limit.</p><p class="hy" lang="hy">Շարքը զուգամետ է, եթե S<sub>N</sub> մասնակի գումարներն ունեն վերջավոր սահման։</p></div></li>
+    <li><p class="f">1/n → 0, 1/n<sup>2</sup> → 0</p><div class="pair"><p class="en">Terms going to 0 is necessary but not sufficient. Both series pass this test, so the speed of the decrease decides.</p><p class="hy" lang="hy">Անդամների ձգտելը 0-ի անհրաժեշտ է, բայց ոչ բավարար։ Երկու շարքն էլ բավարարում է դրան, ուստի որոշիչը նվազման արագությունն է։</p></div></li>
+    <li><p class="f">n = 2<sup>k</sup>, …, 2<sup>k+1</sup> − 1</p><div class="pair"><p class="en">Group the terms this way. Group k has exactly 2<sup>k</sup> terms: 1, then 2 and 3, then 4 to 7.</p><p class="hy" lang="hy">Խմբավորենք անդամներն այսպես։ k-րդ խմբում կա ուղիղ 2<sup>k</sup> անդամ՝ 1, ապա 2 և 3, ապա 4-ից 7։</p></div></li>
+    <li><p class="f">Σ 1/n: &nbsp;2<sup>k</sup> · 1/2<sup>k+1</sup> = 1/2</p><div class="pair"><p class="en">In group k, n &lt; 2<sup>k+1</sup>, so each group adds more than 1/2. K groups add more than K/2, which passes any number. The series diverges.</p><p class="hy" lang="hy">k-րդ խմբում n &lt; 2<sup>k+1</sup>, ուստի ամեն խումբ ավելացնում է 1/2-ից ավելի։ K խումբը տալիս է K/2-ից ավելի, ինչը գերազանցում է ցանկացած թիվ։ Շարքը տարամետ է։</p></div></li>
+    <li><p class="f">Σ 1/(2n): &nbsp;+1/4</p><div class="pair"><p class="en">In the stack, each new group of blocks moves the top more than a quarter length further. No distance is out of reach.</p><p class="hy" lang="hy">Աշտարակում աղյուսների ամեն նոր խումբ վերևինը տեղաշարժում է քառորդ երկարությունից ավելի։ Ուստի ցանկացած հեռավորություն հասանելի է։</p></div></li>
+    <li><p class="f">Σ 1/n<sup>2</sup>: &nbsp;2<sup>k</sup> · 1/4<sup>k</sup> = 1/2<sup>k</sup></p><div class="pair"><p class="en">In group k, n ≥ 2<sup>k</sup>, so each group adds at most 1/2<sup>k</sup>. Together: 1 + 1/2 + 1/4 + … = 2.</p><p class="hy" lang="hy">k-րդ խմբում n ≥ 2<sup>k</sup>, ուստի խումբն ավելացնում է ամենաշատը 1/2<sup>k</sup>։ Միասին՝ 1 + 1/2 + 1/4 + … = 2։</p></div></li>
+    <li><p class="f">Σ 1/n<sup>2</sup> = π<sup>2</sup>/6 ≈ 1.645</p><div class="pair"><p class="en">The partial sums increase and stay below 2, so they have a finite limit. The series converges.</p><p class="hy" lang="hy">Մասնակի գումարներն աճում են և մնում 2-ից փոքր, ուստի ունեն վերջավոր սահման։ Շարքը զուգամետ է։</p></div></li>
+    <li><p class="f">Σ 1/n<sup>p</sup>: &nbsp;r = 2<sup>1−p</sup></p><div class="pair"><p class="en">For p &gt; 0, group k lies between 2<sup>−p</sup>r<sup>k</sup> and r<sup>k</sup>. The series converges exactly when r &lt; 1, that is, when p &gt; 1.</p><p class="hy" lang="hy">Երբ p &gt; 0, k-րդ խմբի գումարը 2<sup>−p</sup>r<sup>k</sup> և r<sup>k</sup> թվերի միջև է։ Շարքը զուգամետ է այն և միայն այն դեպքում, երբ r &lt; 1, այսինքն՝ p &gt; 1։</p></div></li>
+  </ol>
+</section>
+
+<style>
+.need{display:grid;gap:10px;margin:24px 0}
+.need div{display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:center;gap:10px;font-weight:850;font-size:24px}
+.need i{display:block;font-style:normal;background:#b8231a;color:#fff;padding:7px 12px;border-radius:6px;text-align:end;min-width:64px}
+</style>
+<section class="band sun">
+  <div class="pair">
+    <h2 class="en">No limit, but a steep price</h2><h2 class="hy" lang="hy">Սահման չկա, բայց գինը մեծ է</h2>
+    <p class="en">Blocks needed to pass 1 to 5 lengths. Each extra length takes about e<sup>2</sup> ≈ 7.4 times as many. Bars use a logarithmic scale.</p>
+    <p class="hy" lang="hy">Քանի աղյուս է պետք 1-ից 5 երկարությունն անցնելու համար։ Ամեն հաջորդ երկարությունը պահանջում է մոտ e<sup>2</sup> ≈ 7.4 անգամ ավելի։ Սանդղակը լոգարիթմական է։</p>
+  </div>
+  <div class="need num" id="need"></div>
+  <div class="pair">
+    <div class="en"><p>With shifts 1/(2n<sup>2</sup>) even infinitely many blocks reach only π<sup>2</sup>/12 ≈ 0.82, so no block ever clears the table.</p><p>These limits are for one block per level. With several blocks per level used as counterweights, the reach grows faster, like the cube root of n.</p></div>
+    <div class="hy" lang="hy"><p>1/(2n<sup>2</sup>) շեղումների դեպքում նույնիսկ անվերջ թվով աղյուսները հասնում են միայն π<sup>2</sup>/12 ≈ 0.82-ի, ուստի ոչ մի աղյուս ամբողջությամբ դուրս չի գա սեղանից։</p><p>Այս սահմանները ճիշտ են, երբ ամեն շերտում մեկ աղյուս է։ Եթե շերտում մի քանի աղյուս ծառայի որպես հակակշիռ, հեռավորությունն ավելի արագ է աճում՝ n-ի խորանարդ արմատի կարգով։</p></div>
+  </div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL=['#c4302b','#1f5fbf','#0d7356','#7a3fa8','#a84a08','#0b6b86','#a3286b'];
+const say=(id,en,hy)=>{const [a,b]=$(id).children;a.innerHTML=en;b.innerHTML=hy};
+const harm=n=>{let s=0;for(let i=n;i;i--)s+=1/i;return s};
+const rule=(n,m)=>Array.from({length:n},(_,i)=>1/(2*(i+1)**m));
+const st={n:9,m:1,K:7,p:1.5,lv:4};
+let d=[],good=[],blocks=[],fall=null,timer=0,raf=0,cur=null,focus=-1,drag=null;
+
+/* ---- stack ---- */
+const svg=$('scene'),back=document.createElementNS(NS,'g'),pile=document.createElementNS(NS,'g'),marks=document.createElementNS(NS,'g');
+marks.setAttribute('pointer-events','none');svg.append(back,pile,marks);
+const tips=a=>{const t=[];let s=0;for(let i=a.length-1;i>=0;i--)t[i]=s+=a[i];return t};
+const com=(t,i)=>{let s=0;for(let j=0;j<=i;j++)s+=t[j]-.5;return s/(i+1)};
+function check(a){const t=tips(a);let w=null;t.forEach((_,i)=>{const last=i===t.length-1,R=last?0:t[i+1],L=last?-99:R-1,c=com(t,i),v=Math.max(c-R,L-c);if(v>1e-6&&(!w||v>w.v))w={i,v,side:c>R?1:-1,piv:c>R?R:L}});return w}
+function geom(){const W=svg.clientWidth,H=svg.clientHeight,ty=H-84,reach=Math.max(.5,harm(st.n)/2),U=Math.min(330,(W-32)/(1.15+reach));
+  return{W,H,ty,h:Math.min(40,(ty-64)/st.n),U,x0:16+U+(W-32-U*(1.15+reach))/2}}
+function sync(){
+  while(blocks.length>st.n)blocks.pop().g.remove();
+  while(blocks.length<st.n){const i=blocks.length,g=document.createElementNS(NS,'g');
+    g.setAttribute('class','block');g.setAttribute('tabindex','0');g.setAttribute('role','slider');g.setAttribute('aria-valuemin','-0.95');g.setAttribute('aria-valuemax','0.95');g.setAttribute('aria-label','Block '+(i+1)+' from the top, shift');
+    g.innerHTML=`<rect class="face" rx="4" fill="${COL[i%7]}"/><rect class="lite" rx="2" fill="#fff" opacity=".28"/><rect class="dark" rx="2" fill="#000" opacity=".22"/><text></text>`;
+    g.addEventListener('pointerdown',e=>{if(fall)return;stop();drag={i,x:e.clientX,d:d[i]};focus=i;g.setPointerCapture(e.pointerId);kick()});
+    g.addEventListener('pointermove',e=>{if(drag&&drag.i===i)move(i,drag.d+(e.clientX-drag.x)/geom().U)});
+    for(const x of['pointerup','pointercancel'])g.addEventListener(x,()=>{if(drag){drag=null;focus=-1;kick()}});
+    g.addEventListener('keydown',e=>{const s={ArrowRight:.02,ArrowLeft:-.02}[e.key];if(s&&!fall){e.preventDefault();stop();move(i,d[i]+s)}});
+    pile.append(g);blocks.push({g,x:null,y:null})}
+}
+function move(i,v){
+  if(fall)return;
+  const a=[...d],t=tips(a),lim=t[i]-com(t,i);
+  v=Math.max(-.95,Math.min(.95,v));if(Math.abs(v-lim)<.014)v=lim;if(Math.abs(v)<.01)v=0;
+  a[i]=v;d=a;const w=check(a);
+  if(w)topple(w);else{good=[...a];free()}
+  facts();kick();
+}
+function free(){const mx=harm(st.n)/2,now=Math.max(...tips(d));
+  now>mx-.0005?say('msg','That is the maximum: every centre of mass sits exactly on its edge. Push anything right and it falls.','Սա առավելագույնն է․ ամեն զանգվածի կենտրոն ուղիղ իր եզրի վրա է։ Որևէ աղյուս աջ հրիր, և աշտարակը կփլվի։')
+  :say('msg',`Still standing, ${(mx-now).toFixed(2)} short of the maximum.`,`Կանգուն է․ մինչև առավելագույնը մնում է ${(mx-now).toFixed(2)}։`)}
+function topple(w){
+  drag=null;focus=-1;const k=w.i+1;
+  say('msg',`It fell. The centre of mass of the top ${k===1?'block':k+' blocks'} went past ${w.side>0?'its supporting edge':'the left end of its support'}.`,`Փլվեց։ Վերևի ${k===1?'աղյուսի':k+' աղյուսների'} զանգվածի կենտրոնն անցավ հենարանի ${w.side>0?'եզրը':'ձախ ծայրը'}։`);
+  if(calm){d=[...good];facts();return}
+  fall={...w,t0:performance.now()};
+}
+function facts(){const now=Math.max(0,...tips(d));
+  $('fOver').textContent=now.toFixed(2);$('fMax').textContent=(harm(st.n)/2).toFixed(2);$('fOut').textContent=tips(d).filter(x=>x-1>1e-9).length;
+  $('nOut').textContent=st.n;$('n').value=st.n;$('m1').setAttribute('aria-pressed',st.m===1);$('m2').setAttribute('aria-pressed',st.m===2)}
+function setN(n){fall=null;st.n=n;d=rule(n,st.m);good=[...d];sync();facts();
+  st.m===1?say('msg','Drag any block sideways. The dashed line marks the centre of mass of the stack, right above the table edge.','Քաշիր ցանկացած աղյուս աջ կամ ձախ։ Կետագիծը ցույց է տալիս աշտարակի զանգվածի կենտրոնը՝ ուղիղ սեղանի եզրի վրա։')
+  :say('msg','These shifts shrink too fast. However many blocks you add, the reach stays below 0.83.','Այս շեղումները չափազանց արագ են փոքրանում։ Որքան էլ աղյուս ավելացնես, հեռավորությունը 0.83-ից փոքր կմնա։');
+  kick()}
+function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+function tick(now){
+  raf=0;const G=geom(),t=tips(d);let busy=false;
+  const ez=(a,b,e)=>{if(a==null||calm)return b;const r=a+(b-a)*(drag?.6:.2);if(Math.abs(b-r)<e)return b;busy=true;return r};
+  cur=cur&&cur.W===G.W?{...G,U:ez(cur.U,G.U,.2),h:ez(cur.h,G.h,.1),x0:ez(cur.x0,G.x0,.2)}:{...G};
+  let ang=0,drop=0;
+  if(fall){const s=(now-fall.t0)/1000;ang=fall.side*Math.min(115,300*s*s+8*s);drop=1500*Math.max(0,s-.4)**2;busy=true;if(s>1.25){fall=null;d=[...good];facts();ang=drop=0}}
+  const {U,h,x0,ty}=cur;
+  blocks.forEach((b,i)=>{
+    b.x=ez(b.x??t[i]-.8,t[i],.001);b.y=ez(b.y??st.n-i-1,st.n-i,.01);
+    const X=x0+(b.x-1)*U,Y=ty-b.y*h,T=fall&&i<=fall.i?`translate(0 ${drop}) rotate(${ang} ${x0+fall.piv*U} ${ty-(st.n-fall.i-1)*h}) `:'';
+    b.g.setAttribute('transform',T+`translate(${X} ${Y})`);b.g.setAttribute('aria-valuenow',d[i].toFixed(2));
+    const [f,l,k,tx]=b.g.children,set=(e,o)=>{for(const q in o)e.setAttribute(q,o[q])};
+    set(f,{width:U,height:Math.max(2,h-1)});set(l,{x:3,y:1.5,width:Math.max(0,U-6),height:h*.13});set(k,{x:1,y:h*.82,width:U-2,height:Math.max(0,h*.18-1)});
+    const den=2*(i+1)**st.m;set(tx,{x:10,y:h*.63,'font-size':Math.min(17,h*.5)});
+    tx.textContent=h<19?'':(Math.abs(d[i]-1/den)<1e-9?'1/'+den:d[i].toFixed(2));
+  });
+  back.innerHTML=`<rect x="-10" y="${ty}" width="${x0+10}" height="22" fill="var(--table)"/><rect x="-10" y="${ty+16}" width="${x0+10}" height="6" fill="var(--table2)"/><rect x="${x0-74}" y="${ty+22}" width="30" height="80" fill="var(--table2)"/>`;
+  let m='';
+  if(!fall){
+    const tip=Math.max(...blocks.map(b=>b.x)),ay=ty-st.n*h-20,a=x0,z=x0+tip*U,i=focus<0?st.n-1:focus,c=com(t,i),cx=x0+c*U,base=ty-(st.n-i-1)*h,cy=(ty-st.n*h+base)/2;
+    if(tip>.03)m+=`<path d="M${a} ${ay-6}V${ty}M${z} ${ay-6}V${ty}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 5" opacity=".55"/><path d="M${a} ${ay}H${z}M${a+7} ${ay-5}L${a} ${ay}l7 5M${z-7} ${ay-5}L${z} ${ay}l-7 5" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="${(a+z)/2}" y="${ay-9}" text-anchor="middle" font-size="22" font-weight="850">${tip.toFixed(2)}</text>`;
+    m+=`<path d="M${cx} ${cy}V${base+10}" stroke="#fff" stroke-width="5"/><path d="M${cx} ${cy}V${base+10}" stroke="#1f1708" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="${cx}" cy="${cy}" r="10" fill="#fff" stroke="#1f1708" stroke-width="2.5"/><path d="M${cx} ${cy}v-10a10 10 0 0 1 10 10zM${cx} ${cy}v10a10 10 0 0 1-10-10z" fill="#1f1708"/>`;
+  }
+  marks.innerHTML=m;if(busy)kick();
+}
+const label=on=>{$('play').innerHTML=on?'<span class="en">Pause</span><span class="hy" lang="hy">Դադար</span>':'<span class="en">Build up</span><span class="hy" lang="hy">Կառուցել</span>'};
+function stop(){if(timer){clearInterval(timer);timer=0;label(false)}}
+$('play').onclick=()=>{if(timer)return stop();if(st.n>=40||st.n===9)setN(1);label(true);timer=setInterval(()=>{setN(st.n+1);if(st.n>=40)stop()},650)};
+$('n').oninput=e=>{stop();setN(+e.target.value)};
+$('best').onclick=()=>{stop();setN(st.n)};
+$('flat').onclick=()=>{stop();fall=null;d=d.map(()=>0);good=[...d];facts();free();kick()};
+const mode=m=>()=>{st.m=m;setN(st.n)};$('m1').onclick=mode(1);$('m2').onclick=mode(2);
+
+/* ---- lever ---- */
+function lever(){
+  const s=$('lever'),W=s.clientWidth,n=st.lv,L=Math.min(W*.62,560),x=W/2-L*.62,e=x+L,y=168,f=e-L/(2*n);
+  $('lvOut').textContent=n;
+  let o='';for(let i=0;i<n-1;i++)o+=`<rect x="${e-L*.22}" y="${y-12*(i+1)}" width="${L*.44}" height="11" rx="2" fill="${COL[i%7]}"/>`;
+  o+=`<rect x="${x}" y="${y}" width="${L}" height="34" rx="4" fill="${COL[(n-1)%7]}"/><path d="M${f} ${y+34}l-15 26h30z" fill="var(--ink)"/>`;
+  o+=`<path d="M${x+L/2} ${y-34}v28m-6-8l6 8l6-8" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="${x+L/2}" y="${y-42}" text-anchor="middle" font-size="20" font-weight="800">1</text>`;
+  if(n>1)o+=`<text x="${e}" y="${y-12*(n-1)-10}" text-anchor="middle" font-size="20" font-weight="800">${n-1}</text>`;
+  o+=`<path d="M${e} ${y+34}v40M${f} ${y+62}v12M${f} ${y+70}H${e}" stroke="var(--red)" stroke-width="2.5" fill="none"/><text x="${e+8}" y="${y+76}" font-size="20" font-weight="800" style="fill:var(--red)">1/${2*n}</text>`;
+  s.innerHTML=o;$('lvEq').innerHTML=`(${n-1} · 0 + 1 · ½) / ${n} = 1/${2*n} ≈ ${(1/(2*n)).toFixed(3)}`;
+}
+$('lv').oninput=e=>{st.lv=+e.target.value;lever()};
+
+/* ---- groups ---- */
+const grp=(k,p)=>{let s=0;for(let n=2**k;n<2**(k+1);n++)s+=n**-p;return s};
+function groups(){
+  const {K,p}=st,all=[[1,'Σ 1/n',['#ff8a7a','#ffb3a6']],[2,'Σ 1/n<sup>2</sup>',['#6fc3ff','#a9dcff']],[p,`Σ 1/n<sup>${p.toFixed(2)}</sup>`,['#ffc531','#ffe08a']]]
+    .map(([q,name,c])=>({q,name,c,g:Array.from({length:K},(_,k)=>grp(k,q))}));
+  const top=Math.max(3,all[0].g.reduce((a,b)=>a+b)*1.06);
+  $('KOut').textContent=K;$('pOut').textContent=p.toFixed(2);
+  $('tracks').innerHTML=all.map(({q,name,c,g})=>{const s=g.reduce((a,b)=>a+b),cap=q>1?1/(1-2**(1-q)):0;
+    return`<div class="track"><div class="head"><span>${name}, n ≤ ${(2**K-1).toLocaleString('en-US')}</span><b>${s.toFixed(2)}${s>top?' →':''}</b></div><div class="bar">${g.map((v,k)=>`<i style="width:${v/top*100}%;background:${c[k%2]}"></i>`).join('')}${cap&&cap<top?`<em style="left:${cap/top*100}%"></em>`:''}</div></div>`}).join('');
+  const r=2**(1-p),R=r.toFixed(2);
+  p>1?say('pMsg',`p = ${p.toFixed(2)}: each group is about ${R} times the one before. The sum converges.`,`p = ${p.toFixed(2)}․ ամեն խումբ նախորդի մոտ ${R} մասն է։ Շարքը զուգամետ է։`)
+  :say('pMsg',`p = ${p.toFixed(2)}: each group is about ${R} times the one before, so groups do not die out. The sum diverges.`,`p = ${p.toFixed(2)}․ ամեն խումբ նախորդի մոտ ${R}-ապատիկն է, ուստի խմբերը չեն մարում։ Շարքը տարամետ է։`);
+}
+$('K').oninput=e=>{st.K=+e.target.value;groups()};$('p').oninput=e=>{st.p=+e.target.value;groups()};
+
+/* ---- opening charts ---- */
+const part=(N,p)=>{let s=0;for(let n=N;n;n--)s+=n**-p;return s};
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="14" ${o}>${t}</text>`,SQ='1/n<tspan dy="-6" font-size="11">2</tspan>';
+function intro(){
+  const a=$('cSum'),W=a.clientWidth,l=26,t=24,b=250,X=i=>l+8+i*(W-l-26)/10,Y=v=>b-v*(b-t)/8;
+  let o='';for(const v of[0,2,4,6,8])o+=`<path d="M${l} ${Y(v)}H${W}" stroke="var(--line)"/>`+T(l-8,Y(v)+5,v,'text-anchor="end"');
+  for(let i=0;i<11;i+=2)o+=T(X(i),b+22,2**i,'text-anchor="middle"');
+  o+=T(W-4,b+38,'N','text-anchor="end" font-weight="700"');
+  for(const [p,c,n] of[[1,'var(--red)','Σ 1/n'],[2,'var(--blue)','Σ '+SQ]]){
+    const v=Array.from({length:11},(_,i)=>part(2**i,p));
+    o+=`<polyline points="${v.map((q,i)=>X(i)+','+Y(q)).join(' ')}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>`+v.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q)}" r="4.5" fill="${c}"><title>N = ${2**i}: ${q.toFixed(3)}</title></circle>`).join('');
+    o+=`<text x="${X(10)-(p===1?14:0)}" y="${Y(v[10])-(p===1?2:14)}" text-anchor="end" font-size="17" font-weight="800" style="fill:${c}">${n}<tspan${p===2?' dy="6"':''}> = ${v[10].toFixed(2)}</tspan></text>`}
+  a.innerHTML=o;
+  const g=$('cGrp'),V=g.clientWidth,y=v=>b-v*(b-t)/1.2,w=(V-l)/7,bw=Math.min(34,w*.42);
+  o=`<path d="M${l} ${b}H${V}" stroke="var(--line)"/>`+T(l-8,b+5,0,'text-anchor="end"')+T(l-6,y(.5)+5,'1/2','text-anchor="end"');
+  for(let k=0;k<7;k++){const m=l+w*(k+.5);o+=T(m,b+22,k,'text-anchor="middle"');
+    [[1,'var(--red)',-bw],[2,'var(--blue)',1]].forEach(([p,c,dx])=>{const v=grp(k,p);o+=`<rect x="${m+dx}" y="${y(v)}" width="${bw-1}" height="${b-y(v)}" fill="${c}"/>`+`<text x="${m+dx+bw/2}" y="${y(v)-6}" text-anchor="middle" font-size="13" font-weight="700">${k?v.toFixed(2).slice(1):1}</text>`})}
+  o+=`<path d="M${l} ${y(.5)}H${V}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`+T(V-4,b+38,'k','text-anchor="end" font-weight="700"');
+  o+=`<text x="${V-62}" y="${t+2}" text-anchor="end" font-size="17" font-weight="800" style="fill:var(--red)">1/n</text><text x="${V-14}" y="${t+2}" text-anchor="end" font-size="17" font-weight="800" style="fill:var(--blue)">${SQ}</text>`;
+  g.innerHTML=o;
+}
+
+/* ---- cost ---- */
+const need=[1,2,3,4,5].map(L=>{let s=0,n=0;while(s<=2*L)s+=1/++n;return[L,n]});
+$('need').innerHTML=need.map(([L,n])=>`<div>${L}<i style="width:${Math.log(n)/Math.log(need[4][1])*100}%">${n.toLocaleString('en-US')}</i></div>`).join('');
+
+/* ---- both languages side by side, boot ---- */
+$('both').onclick=()=>{const on=document.body.dataset.lang!=='both';document.body.dataset.lang=on?'both':document.documentElement.lang;$('both').setAttribute('aria-pressed',on)};
+$('K').value=st.K;$('p').value=st.p;$('lv').value=st.lv;
+setN(st.n);groups();lever();intro();
+const ro=new ResizeObserver(()=>{kick();lever();intro()});ro.observe(svg);ro.observe($('lever'));ro.observe($('cSum'));
+}
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -164,6 +164,17 @@ function chaosThumb(){
   <text x="26" y="240" fill="#ecebe6" font-size="34" font-family="STIX Two Text,serif" font-style="italic">λ &gt; 0</text></svg>`;
 }
 
+function stackThumb(){
+  // 9 blocks, block k (from the top) shifted by 1/(2k): the overhang is half the harmonic number H9
+  const C=['#ff4f9a','#fbbf24','#43d3e0','#a78bfa','#34d399','#ff8a5c','#60a5fa','#f472b6','#22d3ee'],L=150,h=19,edge=330,base=214;
+  let tip=0,g='';for(let k=9;k>=1;k--){tip+=1/(2*k);g+=`<rect x="${(edge+(tip-1)*L).toFixed(1)}" y="${base-(10-k)*h}" width="${L}" height="${h-3}" rx="3" fill="${C[k-1]}"/>`}
+  const x=(edge+tip*L).toFixed(1);
+  return `<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice"><rect width="640" height="260" fill="#05070d"/>
+  <rect x="0" y="${base}" width="${edge}" height="10" fill="#8b90a8"/>
+  <path d="M${edge} 28V${base}M${x} 28V${base}" stroke="#ecebe6" stroke-dasharray="3 6" opacity=".6"/><path d="M${edge} 28H${x}" stroke="#ecebe6" stroke-width="2"/>${g}
+  <text x="26" y="252" fill="#ecebe6" font-size="30" font-family="STIX Two Text,serif" font-style="italic">½(1 + ½ + ⅓ + …) → ∞</text></svg>`;
+}
+
 // ---- topics: add a new object here to add a new topic ----
 const topics=[
  {id:'zeta',thumb:zetaThumb,
@@ -181,6 +192,9 @@ const topics=[
  {id:'chaos',thumb:chaosThumb,
   en:{title:'Strange attractors & chaos',href:'strange-attractors.html',text:'From a swinging pendulum to the Lorenz butterfly: state space, fixed points and limit cycles, sensitive dependence on initial conditions, and the fractal geometry that makes an attractor strange. Rotate seven attractors in glowing 3D and watch a cloud of 20,000 points stretch and fold.',tags:['phase portrait','Lyapunov exponent','Lorenz attractor','Hénon map'],go:'Open the lesson'},
   hy:{title:'Տարօրինակ ատրակտորներ և քաոս',href:'strange-attractors-hy.html',text:'Ճոճանակից մինչև Լորենցի թիթեռը. վիճակների տարածություն, անշարժ կետեր և սահմանային ցիկլեր, զգայուն կախվածություն սկզբնական պայմաններից և այն ֆրակտալ երկրաչափությունը, որն ատրակտորը դարձնում է տարօրինակ։ Պտտիր յոթ ատրակտոր լուսավոր 3D-ում և տես, թե ինչպես է 20 000 կետի ամպը ձգվում ու ծալվում։',tags:['փուլային դիմանկար','Լյապունովի ցուցիչ','Լորենցի ատրակտոր','Հենոնի արտապատկերում'],go:'Բացել դասը'}},
+ {id:'stack',thumb:stackThumb,
+  en:{title:'Harmonic series & the leaning block stack',href:'leaning-block-stack.html',text:'Why Σ 1/n grows without limit while Σ 1/n² stops at π²/6. Drag blocks over a table edge until the stack falls, find the balance point with a lever, and follow the proof step by step.',tags:['harmonic series','convergence','centre of mass','p-series'],go:'Open the lesson'},
+  hy:{title:'Հարմոնիկ շարքը և թեքվող աշտարակը',href:'leaning-block-stack-hy.html',text:'Ինչու է Σ 1/n գումարն աճում անսահման, իսկ Σ 1/n²-ն կանգ առնում π²/6-ի վրա։ Քաշիր աղյուսները սեղանի եզրից դուրս, մինչև աշտարակը փլվի, գտիր հավասարակշռության կետը լծակով և հետևիր ապացույցին քայլ առ քայլ։',tags:['հարմոնիկ շարք','զուգամիտություն','զանգվածի կենտրոն','p-շարք'],go:'Բացել դասը'}},
 ];
 const UI={en:{h:'Interactive math lessons',back:'Language'},hy:{h:'Մաթեմատիկայի ինտերակտիվ դասեր',back:'Լեզու'}};
 const $=id=>document.getElementById(id);

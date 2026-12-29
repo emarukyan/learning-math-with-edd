@@ -10,7 +10,9 @@ const LESSONS = [
   { sym: 'E', en: { t: 'Elliptic curves & cryptography', h: 'elliptic-curves-explorer.html' },
               hy: { t: 'Էլիպտիկ կորեր և կրիպտոգրաֆիա', h: 'elliptic-curves-explorer-hy.html' } },
   { sym: 'λ', en: { t: 'Strange attractors & chaos', h: 'strange-attractors.html' },
-              hy: { t: 'Տարօրինակ ատրակտորներ և քաոս', h: 'strange-attractors-hy.html' } }
+              hy: { t: 'Տարօրինակ ատրակտորներ և քաոս', h: 'strange-attractors-hy.html' } },
+  { sym: 'Σ', en: { t: 'Harmonic series & the leaning block stack', h: 'leaning-block-stack.html' },
+              hy: { t: 'Հարմոնիկ շարքը և թեքվող աշտարակը', h: 'leaning-block-stack-hy.html' } }
 ];
 const UI = {
   en: { home: 'All lessons', lessons: 'Lessons', more: 'More lessons', other: 'Հայերեն', you: 'you are here' },
