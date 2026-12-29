@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>Strange Attractors — From First Principles</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400&display=swap');
 
   /*
    * DARK THEME — enforced on html + body to prevent mobile browsers overriding.
@@ -41,9 +41,9 @@
   body {
     background: var(--bg) !important;
     color: var(--text);
-    font-family: 'EB Garamond', serif;
-    font-size: 19px;
-    line-height: 1.75;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
     overflow-x: hidden;
   }
 
@@ -65,6 +65,8 @@
     font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
     color: var(--accent); margin-bottom: 1.5rem;
   }
+  .m { font-family: 'EB Garamond', 'STIX Two Text', 'Times New Roman', serif; font-size: 1.12em; }  /* dotted Greek letters: Inter misplaces the dot */
+  h1, h2 { font-family: 'EB Garamond', serif; }
   h1 {
     font-size: clamp(2.5rem, 7vw, 5rem);
     font-weight: 400; line-height: 1.1; margin-bottom: 1.5rem; color: #edf2fa;
@@ -242,7 +244,7 @@
   <span class="section-num">01 — FIRST PRINCIPLE</span>
   <h2>State Space &amp; the Pendulum</h2>
 
-  <p>Everything starts with a simple idea: <em>state space</em>. To track a system over time, you first need to define what completely describes it at any moment. For a pendulum, two numbers suffice: the angle <strong>θ</strong> (where the bob is) and the angular velocity <strong>θ̇</strong> (how fast it is swinging). That pair is the <em>state</em>.</p>
+  <p>Everything starts with a simple idea: <em>state space</em>. To track a system over time, you first need to define what completely describes it at any moment. For a pendulum, two numbers suffice: the angle <strong>θ</strong> (where the bob is) and the angular velocity <strong><span class="m">θ̇</span></strong> (how fast it is swinging). That pair is the <em>state</em>.</p>
 
   <p>State space is the set of all possible states. Every moment in the pendulum's life is a single point in this 2D plane. As time passes that point moves — tracing a <em>trajectory</em>. The equation of motion tells us exactly how:</p>
 
@@ -290,7 +292,7 @@
 
   <p><strong>Chart B (angle vs time).</strong> For small angles the undamped pendulum traces an almost perfect cosine; at large angles the period lengthens and the peaks flatten. The damped pendulum is an exponentially-decaying oscillation — <em>θ(t) ≈ A e<sup>−γt</sup> cos(ωt)</em>. With light damping the frequency barely changes; only the envelope shrinks. The rate of decay is γ = b/2m.</p>
 
-  <p><strong>Chart C (energy vs time).</strong> Total mechanical energy E = ½mL²θ̇² + mgL(1−cosθ). For the undamped pendulum, energy is conserved — it bounces between kinetic (moving fast at the bottom) and potential (momentarily still at the top). For the damped pendulum, energy decays monotonically to zero — the drop below its starting value is the heat lost to friction.</p>
+  <p><strong>Chart C (energy vs time).</strong> Total mechanical energy E = ½mL²<span class="m">θ̇</span>² + mgL(1−cosθ). For the undamped pendulum, energy is conserved — it bounces between kinetic (moving fast at the bottom) and potential (momentarily still at the top). For the damped pendulum, energy decays monotonically to zero — the drop below its starting value is the heat lost to friction.</p>
 
   <p><strong>Chart D (phase portrait).</strong> This is the key diagnostic. The undamped pendulum traces a closed oval — the same path forever, a <em>conservative orbit</em>. The damped pendulum spirals inward, collapsing onto the origin: the <em>fixed-point attractor</em>. The spiral tightens because each oscillation removes energy. At the center sits the attractor itself — the resting pendulum.</p>
 

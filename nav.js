@@ -50,7 +50,7 @@ a{color:inherit;text-decoration:none}
 .fc{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #2a2e46;border-radius:12px;background:rgba(255,255,255,.03);transition:border-color .15s,transform .15s}
 .fc:hover{border-color:#43d3e0;transform:translateY(-2px)}
 .fc b{font:italic 700 26px "STIX Two Text",Georgia,serif;color:#a78bfa;width:38px;text-align:center}
-.fc span{font:600 15px/1.3 "STIX Two Text",Georgia,serif}
+.fc span{font:600 15px/1.4 Inter,"Noto Sans Armenian",system-ui,sans-serif}
 .fc.cur{opacity:.55;pointer-events:none}
 .links{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;color:#43d3e0}
 @media(max-width:560px){.brand span{display:none}}

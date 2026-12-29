@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learning math with Edd</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Armenian:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark}
 body[data-mode=light]{--bg:#fbfbf9;--panel:#f1f2f5;--line:#d9dbe2;--ink:#15161b;--mute:#585b6a;--cy:#0a7f8f;--mg:#c8236b;--card:#fff}
 body[data-mode=dark]{--bg:#0e0f13;--panel:#16181f;--line:#2a2d38;--ink:#ecebe6;--mute:#9a9caa;--cy:#43d3e0;--mg:#ff4f9a;--card:#14161d}
 html{background:#fbfbf9}html:has(body[data-mode=dark]){background:#0e0f13}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Noto Sans Armenian",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{width:100%;max-width:100%;padding:clamp(14px,1.6vw,26px) clamp(16px,3.5vw,48px)}
 h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:clamp(12px,1.6vw,22px)}
@@ -30,7 +30,7 @@ h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:700;line-height:1
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s}
 .card:hover,.card:focus-within{border-color:var(--cy)}
 .links{display:flex;flex-direction:column;flex:1;padding:4px 0}
-.links a{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-height:44px;padding:5px 14px;color:var(--ink);text-decoration:none;font:700 17px/1.2 "STIX Two Text",Georgia,serif}
+.links a{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-height:44px;padding:5px 14px;color:var(--ink);text-decoration:none;font:600 16px/1.3 Inter,"Noto Sans Armenian",system-ui,sans-serif}
 .links a+a{border-top:1px solid var(--line)}
 .links a:hover,.links a:focus-visible{color:var(--cy);text-decoration:underline;text-underline-offset:3px;outline:none}
 .links a:focus-visible{box-shadow:inset 0 0 0 3px var(--cy)}
@@ -66,7 +66,7 @@ body[data-mode=dark]{--bg:#04050b;--card:rgba(14,16,26,.62);--panel:rgba(30,33,4
  .grid{grid-template-columns:minmax(0,1fr);gap:8px}
  .card{display:grid;grid-template-columns:92px minmax(0,1fr)}
  .thumb{aspect-ratio:auto;height:100%;max-height:none;border-bottom:0;border-inline-end:1px solid var(--line)}
- .links{padding:0}.links a{padding:5px 10px;font-size:15px;line-height:1.15;gap:6px}.links small{width:30px}
+ .links{padding:0}.links a{padding:5px 10px;font-size:14.5px;line-height:1.25;gap:6px}.links small{width:30px}
  .row{grid-template-columns:minmax(0,1fr)}
 }
 </style>
