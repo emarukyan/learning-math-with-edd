@@ -13,40 +13,41 @@ body[data-mode=dark]{--bg:#0e0f13;--panel:#16181f;--line:#2a2d38;--ink:#ecebe6;-
 html{background:#fbfbf9}html:has(body[data-mode=dark]){background:#0e0f13}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{width:100%;max-width:100%;padding:clamp(20px,3.5vw,48px) clamp(16px,3.5vw,48px)}
+.wrap{width:100%;max-width:100%;padding:clamp(14px,1.6vw,26px) clamp(16px,3.5vw,48px)}
 h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:clamp(18px,3vw,32px)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:clamp(12px,1.6vw,22px)}
 .mark{font-family:"STIX Two Text",serif;font-size:32px;font-style:italic;color:var(--cy)}
 .top b{font-weight:600;font-size:19px}
-.seg{margin-inline-start:auto;display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.seg button{border:0;min-height:38px;padding:0 13px;background:var(--bg);color:var(--ink);font:500 14px Inter;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.lang{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,32px);margin:clamp(10px,4vw,40px) 0}
-.lang button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:clamp(22px,3vw,36px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;cursor:pointer;transition:border-color .15s,transform .15s}
-.lang button:hover,.lang button:focus-visible{border-color:var(--cy);transform:translateY(-2px);outline:none}
-.lang .big{font:700 clamp(30px,4.5vw,54px)/1.05 "STIX Two Text",Georgia,serif}
-.lang .sub{color:var(--mute);font-size:15px}
-.lang .go{margin-top:8px}
-.tnames{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.tnames li{display:grid;grid-template-columns:auto 1fr 1fr;gap:clamp(10px,2vw,28px);align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
-.tnames .n{font:600 13px Inter;color:var(--cy);letter-spacing:.06em}
-.tnames .t{font:600 clamp(17px,1.8vw,21px)/1.25 "STIX Two Text",serif}
-.sect{font:600 13px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
-.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;min-height:38px;padding:0 13px;font:500 14px Inter;cursor:pointer;margin-bottom:clamp(16px,3vw,28px)}
-.back:hover{border-color:var(--cy)}
-.lhead{font-size:clamp(30px,4.2vw,52px);margin-bottom:clamp(18px,3vw,30px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:clamp(16px,3vw,32px)}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
-.card:hover,.card:focus-visible{border-color:var(--cy);transform:translateY(-2px);outline:none}
-.thumb{aspect-ratio:16/7;background:#05070d;border-bottom:1px solid var(--line)}
+.top{flex-wrap:wrap}
+.home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;margin-inline-end:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button,.seg a{display:flex;align-items:center;border:0;min-height:40px;padding:0 13px;background:transparent;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.seg [aria-pressed=true],.seg [aria-current]{background:var(--ink);color:var(--bg)}
+.seg :focus-visible{outline:3px solid var(--cy);outline-offset:-3px}
+.lhead{font-size:clamp(25px,3vw,40px);margin-bottom:clamp(12px,1.6vw,22px)}
+/* every lesson link sits on the first screen: 3 x 2 cards on a laptop, 6 slim rows on a phone */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,22px)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s}
+.card:hover,.card:focus-within{border-color:var(--cy)}
+.links{display:flex;flex-direction:column;flex:1;padding:4px 0}
+.links a{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-height:44px;padding:5px 14px;color:var(--ink);text-decoration:none;font:700 17px/1.2 "STIX Two Text",Georgia,serif}
+.links a+a{border-top:1px solid var(--line)}
+.links a:hover,.links a:focus-visible{color:var(--cy);text-decoration:underline;text-underline-offset:3px;outline:none}
+.links a:focus-visible{box-shadow:inset 0 0 0 3px var(--cy)}
+.links small{flex:none;width:32px;font:600 12px Inter,system-ui,sans-serif;color:var(--cy)}
+.links a::after{content:"→";margin-inline-start:auto;color:var(--cy);font-family:Inter,sans-serif}
+#about{margin-top:clamp(32px,5vw,64px)}
+#about h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:12px}
+#aboutList{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 clamp(16px,2vw,28px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px clamp(16px,3vw,44px);padding:20px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row h3{font-size:clamp(20px,1.8vw,25px)}
+.row h3 a{color:var(--cy);text-underline-offset:4px;text-decoration-thickness:1px}
+.row p{margin:0;font-size:16px;max-width:75ch}
+.thumb{display:block;width:100%;aspect-ratio:640/260;max-height:17vh;background:#05070d;border-bottom:1px solid var(--line)}
 .thumb svg{width:100%;height:100%;display:block}
-.body{padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;flex:1}
-.card h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:.35em}
-.card p{color:var(--mute);font-size:15.5px;margin:.1em 0 0;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .tag{font-size:12.5px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.go{margin-top:16px;font-weight:600;color:var(--cy);font-size:15px}
-.go::after{content:" →"}
 footer{margin-top:clamp(20px,4vw,44px);padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 footer a{color:var(--cy);text-decoration:none}
 
@@ -55,43 +56,35 @@ body[data-mode=light]{--bg:#eef0f6;--card:rgba(255,255,255,.72);--panel:rgba(241
 body[data-mode=dark]{--bg:#04050b;--card:rgba(14,16,26,.62);--panel:rgba(30,33,46,.7)}
 #cosmos{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;pointer-events:none}
 .wrap{position:relative;z-index:1}
-.card,.lang button,.tnames,.back,.seg{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
-.lang button,.card{box-shadow:0 10px 40px -18px rgba(67,211,224,.35)}
-.lang button:hover,.card:hover{box-shadow:0 14px 60px -14px rgba(255,79,154,.45)}
-.tnames{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 20px}
-.tnames li:last-child{border-bottom:0}
-.seg button,.back{background:transparent}
-.hero{text-align:center;padding:clamp(24px,7vh,90px) 0 clamp(10px,3vh,30px)}
-.hero h1{font-size:clamp(40px,7vw,96px);font-style:italic;letter-spacing:-.01em;background:linear-gradient(100deg,var(--cy),#a78bfa 45%,var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(67,211,224,.25))}
-.hero .eq{margin-top:14px;font:italic 500 clamp(17px,2vw,22px) "STIX Two Text",serif;color:var(--mute);letter-spacing:.04em}
+.card,#aboutList,.seg{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+.card{box-shadow:0 10px 40px -18px rgba(67,211,224,.35)}
 .top b{opacity:.9}
 [hidden]{display:none!important}
-@media(max-width:700px){.lang{grid-template-columns:1fr}.tnames li{grid-template-columns:auto 1fr}.tnames li .t+.t{grid-column:2}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .wrap{padding-top:12px}.top{gap:8px}.home{flex:1 1 100%}.langs{margin-inline-end:auto}
+ .grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .card{display:grid;grid-template-columns:92px minmax(0,1fr)}
+ .thumb{aspect-ratio:auto;height:100%;max-height:none;border-bottom:0;border-inline-end:1px solid var(--line)}
+ .links{padding:0}.links a{padding:5px 10px;font-size:15px;line-height:1.15;gap:6px}.links small{width:30px}
+ .row{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body data-mode="dark">
 <script>try{document.body.dataset.mode=localStorage.getItem("edd-mode")||"dark"}catch(e){document.body.dataset.mode="dark"}</script>
 <canvas id="cosmos" aria-hidden="true"></canvas>
 <div class="wrap">
- <div class="top"><span class="mark">ζ</span><b>Learning math with Edd</b>
-  <div class="seg" role="group" aria-label="Theme"><button id="thL" aria-pressed="true">Light</button><button id="thD" aria-pressed="false">Dark</button></div>
- </div>
+ <header class="top"><a class="home" href="#all"><span class="mark">ζ</span><b>Learning math with Edd</b></a>
+  <nav class="seg langs" aria-label="Language · Լեզու"><a href="#all" data-l="all">EN + ՀԱՅ</a><a href="#en" data-l="en" lang="en">English</a><a href="#hy" data-l="hy" lang="hy">Հայերեն</a></nav>
+  <div class="seg" role="group" aria-label="Theme"><button id="thL" aria-pressed="true" aria-label="Light mode" title="Light mode">☀</button><button id="thD" aria-pressed="false" aria-label="Dark mode" title="Dark mode">☾</button></div>
+ </header>
 
- <section id="home">
-  <div class="hero"><h1>Learning math with Edd</h1><div class="eq">e<sup>iπ</sup> + 1 = 0 &nbsp;·&nbsp; ζ(s) = Σ n<sup>−s</sup> &nbsp;·&nbsp; ∮ f(z) dz = 2πi Σ Res</div></div>
-  <div class="lang">
-   <button data-l="en" lang="en"><span class="big">English</span><span class="sub">Interactive math lessons</span><span class="go">Choose</span></button>
-   <button data-l="hy" lang="hy"><span class="big">Հայերեն</span><span class="sub">Մաթեմատիկայի ինտերակտիվ դասեր</span><span class="go">Ընտրել</span></button>
-  </div>
-  <p class="sect">Topics · Թեմաներ</p>
-  <ul class="tnames" id="tnames"></ul>
- </section>
-
- <section id="lessons" hidden>
-  <button class="back" id="back">← <span id="backTxt"></span></button>
+ <main>
   <h1 class="lhead" id="lhead"></h1>
   <div class="grid" id="list"></div>
- </section>
+  <section id="about" hidden><h2 id="aboutH"></h2><div id="aboutList"></div></section>
+ </main>
 
  <footer>
   <a href="https://github.com/emarukyan/learning-math-with-edd" data-fl="en" lang="en">Add your comments or contributions here</a>
@@ -196,23 +189,25 @@ const topics=[
   en:{title:'Harmonic series & the leaning block stack',href:'leaning-block-stack.html',text:'Why Σ 1/n grows without limit while Σ 1/n² stops at π²/6. Drag blocks over a table edge until the stack falls, find the balance point with a lever, and follow the proof step by step.',tags:['harmonic series','convergence','centre of mass','p-series'],go:'Open the lesson'},
   hy:{title:'Հարմոնիկ շարքը և թեքվող աշտարակը',href:'leaning-block-stack-hy.html',text:'Ինչու է Σ 1/n գումարն աճում անսահման, իսկ Σ 1/n²-ն կանգ առնում π²/6-ի վրա։ Քաշիր աղյուսները սեղանի եզրից դուրս, մինչև աշտարակը փլվի, գտիր հավասարակշռության կետը լծակով և հետևիր ապացույցին քայլ առ քայլ։',tags:['հարմոնիկ շարք','զուգամիտություն','զանգվածի կենտրոն','p-շարք'],go:'Բացել դասը'}},
 ];
-const UI={en:{h:'Interactive math lessons',back:'Language'},hy:{h:'Մաթեմատիկայի ինտերակտիվ դասեր',back:'Լեզու'}};
+const UI={all:{h:'Interactive math lessons'},en:{h:'Interactive math lessons',a:'What is in each lesson'},hy:{h:'Մաթեմատիկայի ինտերակտիվ դասեր',a:'Ինչ կա ամեն դասում'}};
+const TAG={en:'EN',hy:'ՀԱՅ'};
 const $=id=>document.getElementById(id);
-$('tnames').innerHTML=topics.map((t,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t" lang="en">${t.en.title}</span><span class="t" lang="hy">${t.hy?t.hy.title:'Շուտով'}</span></li>`).join('');
-const card=(t,l,c)=>`<a class="card" href="${c.href}" lang="${l}"><div class="thumb">${t.thumb()}</div><div class="body"><h3>${c.title}</h3><p>${c.text}</p><div class="tags">${c.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div><div class="go">${c.go}</div></div></a>`;
+const link=(t,l,tag)=>`<a href="${t[l].href}" lang="${l}">${tag?`<small>${TAG[l]}</small>`:''}<span>${t[l].title}</span></a>`;
+// home (#all): every lesson, linked straight to its English and Armenian page; #en and #hy: one language, plus descriptions
 function route(){
-  const l=location.hash.slice(1);
-  const ok=l==='en'||l==='hy';
-  $('home').hidden=ok;$('lessons').hidden=!ok;
-  document.documentElement.lang=ok?l:'en';
-  document.querySelectorAll('[data-fl]').forEach(a=>a.hidden=ok&&a.dataset.fl!==l);
-  if(!ok)return;
-  $('lhead').textContent=UI[l].h;$('backTxt').textContent=UI[l].back;
-  $('list').innerHTML=topics.filter(t=>t[l]).map(t=>card(t,l,t[l])).join('');
+  const h=location.hash.slice(1),l=h==='en'||h==='hy'?h:'all',ls=l==='all'?['en','hy']:[l];
+  document.documentElement.lang=l==='all'?'en':l;
+  document.querySelectorAll('.langs a').forEach(a=>a.dataset.l===l?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('[data-fl]').forEach(a=>a.hidden=l!=='all'&&a.dataset.fl!==l);
+  const show=topics.filter(t=>ls.some(k=>t[k]));
+  $('lhead').textContent=UI[l].h;
+  const fit=svg=>innerWidth>620?svg.replace('slice','meet'):svg; // whole picture on wide screens, cropped square on phones
+  $('list').innerHTML=show.map(t=>{const av=ls.filter(k=>t[k]);return `<article class="card"><a class="thumb" href="${t[av[0]].href}" tabindex="-1" aria-hidden="true">${fit(t.thumb())}</a><div class="links">${av.map(k=>link(t,k,l==='all')).join('')}</div></article>`}).join('');
+  $('about').hidden=l==='all';
+  if(l!=='all'){$('aboutH').textContent=UI[l].a;
+    $('aboutList').innerHTML=show.map(t=>`<div class="row"><h3><a href="${t[l].href}">${t[l].title}</a></h3><div><p>${t[l].text}</p><div class="tags">${t[l].tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></div>`).join('')}
   window.scrollTo(0,0);
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.l});
-$('back').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);route()};
 window.addEventListener('hashchange',route);route();
 
 // ---- cosmos: starfield, orbits, Lorenz attractor, drifting symbols ----

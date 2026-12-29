@@ -11,11 +11,16 @@
 
 ## Topics
 
-- [Mathematics topics](https://math-education-by-edd.marukyan.com/#en)
+- [Riemann zeta — a lesson](https://math-education-by-edd.marukyan.com/Riemann%20zeta_%20a%20lesson-english.html) · [Ռիմանի զետա ֆունկցիա՝ դաս](https://math-education-by-edd.marukyan.com/%D5%8C%D5%AB%D5%B4%D5%A1%D5%B6%D5%AB%20%D5%A6%D5%A5%D5%BF%D5%A1%20%D6%86%D5%B8%D6%82%D5%B6%D5%AF%D6%81%D5%AB%D5%A1%D5%9D%20%D5%A4%D5%A1%D5%BD.html)
+- [The Invariant Subspace Problem on ℓ²](https://math-education-by-edd.marukyan.com/invariant_subspace_l2_complete-v8.html) · [Ինվարիանտ ենթատարածության խնդիրը ℓ²-ում](https://math-education-by-edd.marukyan.com/invariant_subspace_l2_complete-v9-hy.html)
+- [JEPA: why separate encoders see the same world](https://math-education-by-edd.marukyan.com/jepa-platonic-explorer.html) · [JEPA. ինչու են առանձին կոդավորիչները տեսնում նույն աշխարհը](https://math-education-by-edd.marukyan.com/jepa-platonic-explorer-hy.html)
+- [Elliptic curves & cryptography](https://math-education-by-edd.marukyan.com/elliptic-curves-explorer.html) · [Էլիպտիկ կորեր և կրիպտոգրաֆիա](https://math-education-by-edd.marukyan.com/elliptic-curves-explorer-hy.html)
+- [Strange attractors & chaos](https://math-education-by-edd.marukyan.com/strange-attractors.html) · [Տարօրինակ ատրակտորներ և քաոս](https://math-education-by-edd.marukyan.com/strange-attractors-hy.html)
+- [Harmonic series & the leaning block stack](https://math-education-by-edd.marukyan.com/leaning-block-stack.html) · [Հարմոնիկ շարքը և թեքվող աշտարակը](https://math-education-by-edd.marukyan.com/leaning-block-stack-hy.html)
 
 ## Source and contributions
 
-- [GitHub contributions](https://math-education-by-edd.marukyan.com/)
+- [GitHub contributions](https://github.com/emarukyan/learning-math-with-edd)
 
 ## About
 
